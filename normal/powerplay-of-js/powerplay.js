@@ -39,7 +39,56 @@ for (let i = 1; i <= 100; i++) {
 // 6.
 console.log('\n06. Find the sum of numbers from 1 to 100.');
 let sum = 0;
+
 for (let i = 1; i <= 100; i++) {
     sum += i;
 }
 console.log(sum);
+
+                    // Basic Condition Checking
+// 12.
+console.log('\n12. Find the largest of two numbers.');
+let large1 = 10;
+let large2 = 20;
+
+if (large1 > large2) {
+    console.log(`${large1} is the largest number than ${large2}`);
+} else {
+    console.log(`${large2} is the largest number than ${large1}`);
+}
+
+// 13.
+console.log('\n13. Find the largest of three numbers.');
+let large3 = 10;
+let large4 = 20;
+let large5 = 30;
+
+if (large3 > large4 && large3 > large5) {
+    console.log(`${large3} is the largest number than ${large4} and ${large5}`);
+} else if (large4 > large3 && large4 > large5) {
+    console.log(`${large4} is the largest number than ${large3} and ${large5}`);
+} else {
+    console.log(`${large5} is the largest number than ${large3} and ${large4}`);
+}
+
+// 14.
+console.log('\n14. Check whether a number is positive, negative, or zero.');
+let number = 1;
+
+if (number > 0) {
+    console.log(`${number} is a positive number`);
+} else if (number < 0) {
+    console.log(`${number} is a negative number`);
+} else {
+    console.log(`${number} is a zero`);
+}
+
+// 15.
+console.log('\n15. Check whether a number is even or odd using a function (or IF).');
+let number1 = 1;
+
+if (number1 % 2 === 0) {
+    console.log(`${number1} is a even number`);
+} else {
+    console.log(`${number1} is a odd number`);
+}
