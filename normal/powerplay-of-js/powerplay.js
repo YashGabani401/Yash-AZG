@@ -38,7 +38,7 @@ for (let i = 1; i <= 100; i++) {
 
 // 6.
 console.log('\n06. Find the sum of numbers from 1 to 100.');
-let sum = 0;
+let sum = null;
 
 for (let i = 1; i <= 100; i++) {
     sum += i;
@@ -46,15 +46,16 @@ for (let i = 1; i <= 100; i++) {
 console.log(sum);
 
 // 7.
-// console.log('\n07. Count the number of digits in an integer.');
-// let digits = 123456;
-// let totaldigits = 0;
+console.log('\n07. Count the number of digits in an integer.');
+let digits = 123456;
+let total = null;
 
-// do {
-//     digits / 10;
-//     totaldigits++;
-// } while (digits === 0);
-// console.log(totaldigits);
+do {
+    digits /= 10;
+    digits--;
+    total++
+} while (digits > 0);
+console.log(total);
 
                     // Basic Condition Checking
 // 12.
