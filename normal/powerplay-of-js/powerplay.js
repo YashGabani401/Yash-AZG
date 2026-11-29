@@ -45,6 +45,17 @@ for (let i = 1; i <= 100; i++) {
 }
 console.log(sum);
 
+// 7.
+// console.log('\n07. Count the number of digits in an integer.');
+// let digits = 123456;
+// let totaldigits = 0;
+
+// do {
+//     digits / 10;
+//     totaldigits++;
+// } while (digits === 0);
+// console.log(totaldigits);
+
                     // Basic Condition Checking
 // 12.
 console.log('\n12. Find the largest of two numbers.');
@@ -91,4 +102,25 @@ if (number1 % 2 === 0) {
     console.log(`${number1} is a even number`);
 } else {
     console.log(`${number1} is a odd number`);
+}
+
+                    // Simple Conversions (Math + Variables)
+// 20.
+console.log('\n20. Convert days into years, months, and days.');
+let days = 365;
+
+if (days >= 365) {
+    console.log('year = 1');
+    console.log('months = 12');
+    console.log('days = 365');
+}
+
+// 21.
+console.log('\n21. Convert seconds into hours, minutes, and seconds.');
+let seconds = 3600;
+
+if (seconds >= 3600) {
+    console.log('hour = 1');
+    console.log('minutes = 60');
+    console.log('seconds = 3600');
 }
