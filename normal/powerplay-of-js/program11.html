@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program 11</title>
+    <style>
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <script>
+    // 11.
+    console.log('\n11. Find the factorial of a number.');
+    let factorialNum = 4;
+    let result = 1;
+
+    if (typeof factorialNum !== 'number') {
+        console.log('error: invalid value');
+    } else {
+        for (let i = 1; i <= factorialNum; i++) {
+            result *= i;
+        }
+        console.log(`factorial number of ${factorialNum} is ${result}`);
+    }
+    </script>
+</body>
+</html>

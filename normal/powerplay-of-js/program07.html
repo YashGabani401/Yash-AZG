@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program 07</title>
+    <style>
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <script>
+    // 7.
+    console.log('\n07. Count the number of digits in an integer.');
+    let digits = 123456;
+    let total = null;
+
+    do {
+        digits /= 10;
+        digits--;
+        total++
+    } while (digits > 0);
+    console.log(`total digits is ${total}`);
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program 08</title>
+    <style>
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <script>
+    // 8.
+    console.log('\n08. Reverse the digits of a number.');
+    let digits2 = 123456;
+    let reverseDigits = null;
+
+    do {
+        let lastDigit = digits2 % 10;
+        reverseDigits = reverseDigits * 10 + lastDigit;
+        digits2 = Math.floor(digits2 / 10);
+    } while (digits2 > 0);
+    console.log(`reversed digits is ${reverseDigits}`);
+    </script>
+</body>
+</html>
