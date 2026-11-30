@@ -43,7 +43,7 @@ let sum = null;
 for (let i = 1; i <= 100; i++) {
     sum += i;
 }
-console.log(sum);
+console.log(`sum of numbers from 1 to 100 is ${sum}`);
 
 // 7.
 console.log('\n07. Count the number of digits in an integer.');
@@ -55,7 +55,19 @@ do {
     digits--;
     total++
 } while (digits > 0);
-console.log(total);
+console.log(`total digits is ${total}`);
+
+// 8.
+console.log('\n08. Reverse the digits of a number.');
+let digits2 = 123456;
+let reverseDigits = null;
+
+do {
+    let lastDigit = digits2 % 10;
+    reverseDigits = reverseDigits * 10 + lastDigit;
+    digits2 = Math.floor(digits2 / 10);
+} while (digits2 > 0);
+console.log(`reversed digits is ${reverseDigits}`);
 
                     // Basic Condition Checking
 // 12.
