@@ -85,12 +85,27 @@ do {
     reversePalindrome = reversePalindrome * 10 + lastPalindrome;
     palindrome = Math.floor(palindrome / 10);
 } while (palindrome > 0);
+
 if (typeof reversePalindrome === 'number') {
     if (defaultPalindrome === reversePalindrome) {
         console.log(`${defaultPalindrome} is a palindrome number`);
     } else {
         console.log(`${defaultPalindrome} is not a palindrome number`);
     }
+}
+
+// 11.
+console.log('\n11. Find the factorial of a number.');
+let factorialNum = 4;
+let result = 1;
+
+if (typeof factorialNum !== 'number') {
+    console.log('error: invalid value');
+} else {
+    for (let i = 1; i <= factorialNum; i++) {
+        result *= i;
+    }
+    console.log(result);
 }
 
                     // Basic Condition Checking
