@@ -69,6 +69,30 @@ do {
 } while (digits2 > 0);
 console.log(`reversed digits is ${reverseDigits}`);
 
+// 9.
+console.log('\n09. Check if a number is a palindrome.');
+let palindrome = 2002;
+let lastPalindrome = null;
+let reversePalindrome = null;
+let defaultPalindrome = palindrome;
+
+do {
+    if (typeof palindrome !== 'number') {
+        console.log('error: invalid value');
+        break;
+    }
+    lastPalindrome = palindrome % 10;
+    reversePalindrome = reversePalindrome * 10 + lastPalindrome;
+    palindrome = Math.floor(palindrome / 10);
+} while (palindrome > 0);
+if (typeof reversePalindrome === 'number') {
+    if (defaultPalindrome === reversePalindrome) {
+        console.log(`${defaultPalindrome} is a palindrome number`);
+    } else {
+        console.log(`${defaultPalindrome} is not a palindrome number`);
+    }
+}
+
                     // Basic Condition Checking
 // 12.
 console.log('\n12. Find the largest of two numbers.');
