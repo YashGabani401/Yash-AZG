@@ -18,10 +18,14 @@
     console.log('\n21. Convert seconds into hours, minutes, and seconds.');
     let seconds = 3600;
 
-    if (seconds >= 3600) {
-        console.log('hour = 1');
-        console.log('minutes = 60');
-        console.log('seconds = 3600');
+    if (typeof seconds !== 'number') {
+        console.log('error: invalid value');
+    } else {
+        if (seconds >= 3600) {
+            console.log('hour = 1');
+            console.log('minutes = 60');
+            console.log('seconds = 3600');
+        }
     }
     </script>
 </body>

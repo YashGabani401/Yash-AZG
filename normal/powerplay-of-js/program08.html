@@ -19,12 +19,16 @@
     let digits2 = 123456;
     let reverseDigits = null;
 
-    do {
-        let lastDigit = digits2 % 10;
-        reverseDigits = reverseDigits * 10 + lastDigit;
-        digits2 = Math.floor(digits2 / 10);
-    } while (digits2 > 0);
-    console.log(`reversed digits is ${reverseDigits}`);
+    if (typeof digits2 !== 'number') {
+        console.log('error: invalid value');
+    } else {
+        do {
+            let lastDigit = digits2 % 10;
+            reverseDigits = reverseDigits * 10 + lastDigit;
+            digits2 = Math.floor(digits2 / 10);
+        } while (digits2 > 0);
+        console.log(`reversed digits is ${reverseDigits}`);
+    }
     </script>
 </body>
 </html>

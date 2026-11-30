@@ -20,12 +20,16 @@
     let large4 = 20;
     let large5 = 30;
 
-    if (large3 > large4 && large3 > large5) {
-        console.log(`${large3} is the largest number than ${large4} and ${large5}`);
-    } else if (large4 > large3 && large4 > large5) {
-        console.log(`${large4} is the largest number than ${large3} and ${large5}`);
+    if (typeof large3 !== 'number' || typeof large4 !== 'number' || typeof large5 !== 'number') {
+        console.log('error: invalid value');
     } else {
-        console.log(`${large5} is the largest number than ${large3} and ${large4}`);
+        if (large3 > large4 && large3 > large5) {
+            console.log(`${large3} is the largest number than ${large4} and ${large5}`);
+        } else if (large4 > large3 && large4 > large5) {
+            console.log(`${large4} is the largest number than ${large3} and ${large5}`);
+        } else {
+            console.log(`${large5} is the largest number than ${large3} and ${large4}`);
+        }
     }
     </script>
 </body>

@@ -19,12 +19,16 @@
     let digits = 123456;
     let total = null;
 
-    do {
-        digits /= 10;
-        digits--;
-        total++
-    } while (digits > 0);
-    console.log(`total digits is ${total}`);
+    if (typeof digits !== 'number') {
+        console.log('error: invalid value');
+    } else {
+        do {
+            digits /= 10;
+            digits--;
+            total++
+        } while (digits > 0);
+        console.log(`total digits is ${total}`);
+    }
     </script>
 </body>
 </html>

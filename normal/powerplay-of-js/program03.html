@@ -18,8 +18,12 @@
     console.log('\n03. Print the multiplication table of 5 using a loop.');
     let table = 5;
 
-    for (let i = 1; i <= 10; i++) {
-        console.log(`5 * ${i} = ${table * i}`);
+    if (typeof table !== 'number') {
+        console.log('error: invalid value');
+    } else {
+        for (let i = 1; i <= 10; i++) {
+            console.log(`5 * ${i} = ${table * i}`);
+        }
     }
     </script>
 </body>

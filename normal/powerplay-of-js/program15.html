@@ -18,10 +18,14 @@
     console.log('\n15. Check whether a number is even or odd using a function (or IF).');
     let number1 = 1;
 
-    if (number1 % 2 === 0) {
-        console.log(`${number1} is a even number`);
+    if (typeof number1 !== 'number') {
+        console.log('error: invalid value');
     } else {
-        console.log(`${number1} is a odd number`);
+        if (number1 % 2 === 0) {
+            console.log(`${number1} is a even number`);
+        } else {
+            console.log(`${number1} is a odd number`);
+        }
     }
     </script>
 </body>

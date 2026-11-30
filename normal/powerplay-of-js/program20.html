@@ -19,10 +19,14 @@
     console.log('\n20. Convert days into years, months, and days.');
     let days = 365;
 
-    if (days >= 365) {
-        console.log('year = 1');
-        console.log('months = 12');
-        console.log('days = 365');
+    if (typeof days !== 'number') {
+        console.log('error: invalid value');
+    } else {
+        if (days >= 365) {
+            console.log('year = 1');
+            console.log('months = 12');
+            console.log('days = 365');
+        }
     }
     </script>
 </body>

@@ -20,10 +20,14 @@
     let large1 = 10;
     let large2 = 20;
 
-    if (large1 > large2) {
-        console.log(`${large1} is the largest number than ${large2}`);
+    if (typeof large1 !== 'number' || typeof large2 !== 'number') {
+        console.log('error: invalid value');
     } else {
-        console.log(`${large2} is the largest number than ${large1}`);
+        if (large1 > large2) {
+            console.log(`${large1} is the largest number than ${large2}`);
+        } else {
+            console.log(`${large2} is the largest number than ${large1}`);
+        }
     }
     </script>
 </body>
