@@ -84,3 +84,33 @@ if (zCheck === true) {
 } else {
     console.log('character not found');
 }
+
+// 11.
+console.log('\n11. Write a program to get the first 3 characters of the string "programming" using slice() and substring().');
+let getFIrst3Char = 'programming';
+
+console.log(getFIrst3Char.substring(0, 3));
+
+// 12.
+console.log('\n12. Write a program to get the last 3 characters of the string "programming" using a negative index.');
+let getLast3Char = 'programming';
+
+console.log(getLast3Char.slice(-3));
+
+// 13.
+console.log('\n13. Write a program to extract the username from the email "dhruvin@gmail.com".');
+let extractUsername = 'dhruvin@gmail.com';
+
+console.log(extractUsername.replace('@gmail.com', ''));
+
+// 14.
+console.log('\n14. Write a program to extract the domain name from the email "dhruvin@gmail.com".');
+let extractDomain = 'dhruvin@gmail.com';
+
+console.log(extractDomain.replace('dhruvin@', ''));
+
+// 15.
+console.log('\n15. Write a program to extract the word "Script" from the string "JavaScript" using substr().');
+let extractScript = 'JavaScript';
+
+console.log(extractScript.substring(4, 10));
