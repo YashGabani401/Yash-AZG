@@ -80,7 +80,7 @@ let checkExist = 'hello';
 let zCheck = checkExist.includes('z');
 
 if (zCheck === true) {
-    console.log(checkExist.indexOf('z'));
+    console.log(`position of z: ${checkExist.indexOf('z')}`);
 } else {
     console.log('character not found');
 }
@@ -89,28 +89,85 @@ if (zCheck === true) {
 console.log('\n11. Write a program to get the first 3 characters of the string "programming" using slice() and substring().');
 let getFIrst3Char = 'programming';
 
-console.log(getFIrst3Char.substring(0, 3));
+console.log(`first 3 characters of ${getFIrst3Char}: ${getFIrst3Char.substring(0, 3)}`);
 
 // 12.
 console.log('\n12. Write a program to get the last 3 characters of the string "programming" using a negative index.');
 let getLast3Char = 'programming';
 
-console.log(getLast3Char.slice(-3));
+console.log(`last 3 characters of ${getLast3Char}: ${getLast3Char.slice(-3)}`);
 
 // 13.
 console.log('\n13. Write a program to extract the username from the email "dhruvin@gmail.com".');
 let extractUsername = 'dhruvin@gmail.com';
 
-console.log(extractUsername.replace('@gmail.com', ''));
+console.log(`username: ${extractUsername.replace('@gmail.com', '')}`);
 
 // 14.
 console.log('\n14. Write a program to extract the domain name from the email "dhruvin@gmail.com".');
 let extractDomain = 'dhruvin@gmail.com';
 
-console.log(extractDomain.replace('dhruvin@', ''));
+console.log(`domain name: ${extractDomain.replace('dhruvin@', '')}`);
 
 // 15.
 console.log('\n15. Write a program to extract the word "Script" from the string "JavaScript" using substr().');
 let extractScript = 'JavaScript';
 
-console.log(extractScript.substring(4, 10));
+console.log('extracted word: ' + extractScript.substring(4, 10));
+
+// 16.
+console.log('\n16. Write a program to count the number of words in the sentence "I am learning JavaScript".');
+let countWord = 'I am learning JavaScript';
+
+countWord = countWord.replaceAll(' ', ',');
+countWord = countWord.split(',');
+countWord = countWord.indexOf('JavaScript');
+console.log(`number of words: ${countWord + 1}`);
+
+// 17.
+console.log('\n17. Write a program to reverse the string "hello".');
+let getReversed = 'hello';
+
+let charLast = getReversed.charAt(4);
+let charFourth = getReversed.charAt(3);
+let charThird = getReversed.charAt(2);
+let charSecond = getReversed.charAt(1);
+let charFirst = getReversed.charAt(0);
+
+console.log('reversed string: ' + charLast + charFourth + charThird + charSecond + charFirst);
+
+// 18.
+console.log('\n18. Write a program to check whether the string "madam" is a palindrome.');
+let checkPalindrome = 'madam';
+
+let lastPalindrome = checkPalindrome.charAt(4);
+let fourthPalindrome = checkPalindrome.charAt(3);
+let thirdPalindrome = checkPalindrome.charAt(2);
+let secondPalindrome = checkPalindrome.charAt(1);
+let firstPalindrome = checkPalindrome.charAt(0);
+
+let finalPalindrome = lastPalindrome + fourthPalindrome + thirdPalindrome + secondPalindrome + firstPalindrome;
+
+if (finalPalindrome === checkPalindrome) {
+    console.log(`yes, ${checkPalindrome} is a palindrome string`);
+} else {
+    console.log(`no, ${checkPalindrome} is not a palindrome string`);
+}
+
+// 19.
+console.log('\n19. Write a program to replace only the first "apple" and then all "apple" words with "mango" in the string "I like apple, apple is tasty".');
+let replaceApple = 'I like apple, apple is tasty';
+
+replaceApple = replaceApple.replace('apple', 'mango');
+console.log(replaceApple);
+
+replaceApple = replaceApple.replaceAll('apple', 'mango');
+console.log(replaceApple);
+
+// 20.
+console.log('\n20. Write a program to remove the extra spaces from the input " dhruvin " and print its length before and after cleaning.');
+let removeSpace = ' dhruvin ';
+
+console.log('length before: ' + removeSpace.length);
+removeSpace = removeSpace.trim();
+console.log('length after: ' + removeSpace.length);
