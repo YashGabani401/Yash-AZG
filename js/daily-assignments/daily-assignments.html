@@ -140,19 +140,51 @@
         console.log('\n                                     4. function');
         // 1.
         console.log('1. Write a function to calculate the square of a number.');
-        function calcSquare (square = 'invalid value') {
+        function calcSquare (square) {
+            if (typeof square === 'undefined') return 'error: no input has been given';
             if (typeof square !== 'number') return 'error: invalid value';
             const msg = `${square ** 2}`;
             return msg;
         }
         const storeSquare = calcSquare(5);
         console.log(storeSquare);
+        
+        // 2.
+        console.log('\n2. Create a function that takes two numbers and returns the larger one.');
+        function returnLarger (larger1, larger2) {
+            if (typeof larger1 === 'undefined' || typeof larger2 === 'undefined') return 'error: one of the two input is missing';
+            if (typeof larger1 !== 'number' || typeof larger2 !== 'number') return 'error: invalid value';
+            if (larger1 > larger2) {
+                const msg = `${larger1} is the larger number`;
+                return msg;
+            } else {
+                const msg = `${larger2} is the larger number`;
+                return msg;
+            }
+        }
+        const storeLarger = returnLarger(10, 7);
+        console.log(storeLarger);
+
+        // 3.
+        console.log('\n3. Write a function isEven(num) that returns true if the number is even, otherwise false.');
+        function isEven (even) {
+            if (typeof even === 'undefined') return 'error: no input has been given';
+            if (typeof even !== 'number') return 'error: invalid value';
+            if (even % 2 === 0) {
+                const msg = 'true';
+                return msg;
+            } else {
+                const msg = 'false';
+                return msg;
+            }
+        }
+        const storeEven = isEven(10);
+        console.log(storeEven);
 
         // 4.
         console.log('\n4. Create a function that greets the user with their name. If no name is provided, greet them as "Guest".');
         function greetMsg (name = 'Guest') {
             if (typeof name !== 'string' || Number(name)) return 'error: invalid value';
-            
             const msg = `Hello, Good Morning, ${name}!`;
             return msg;
         }
