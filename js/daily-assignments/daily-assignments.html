@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <script>
+                                                //   ===== JavaScript Assignments =====
+                            // 1. js-introduction
+        console.log('\n                                     1. js-introduction');
+        // 1.
+        console.log('1. alert');
+        console.log('UNCOMMENT THIS');
+        // alert('Welcome to JavaScript Class');
+
+        // 2.
+        console.log('\n2. print name, age, city');
+        let name = 'yash';
+        let age = 21;
+        let city = 'surat';
+
+        console.log('name: ' + name);
+        console.log('age: ' + age);
+        console.log('city: ' + city);
+
+                            // 2. variables-datatype
+        console.log('\n                                     2. variables-datatype');
+        // 1, 2.
+        console.log('1. declare 5 variables, 2. reassigning');
+        let name1 = 'yash';
+        let age1 = 21;
+        let isStudent = true;
+        let marks = 72;
+        let city1 = 'surat';
+
+        marks = 50; 
+
+        console.log(name);
+        console.log(age);
+        console.log(isStudent);
+        console.log(marks);
+        console.log(city);
+
+        // 4.
+        console.log('\n4. create var, let, const');
+        var marks1 = 99;
+        let age2 = 21;
+        const name2 = 'yash';
+
+        {
+            var marks1 = 14;
+            let age2 = 15;
+            const name2 = 'someone';
+        }
+
+        console.log('var: ' + marks1);
+        console.log('let: ' + age2);
+        console.log('const: ' + name2);
+
+        // 5.
+        console.log('\n5. create an object student');
+        let student = {
+            name: 'yash',
+            age: 21,
+            city: 'surat'
+        }
+
+        console.log(student);
+
+                            // 3. loops
+        console.log('\n                                     3. loops');
+        // 1.
+        console.log('1. print numbers from 1 to 10 using all three loops');
+        console.log('\n1. for loop');
+        for (let i = 1; i <= 10; i++) {
+            console.log(i);
+        }
+
+        console.log('\n2. while loop');
+        let i = 1;
+        while (i <= 10) {
+            console.log(i);
+            i++;
+        }
+
+        console.log('\n3. do...while loop');
+        let i2 = 1;
+
+        do {
+            console.log(i2);
+            i2++;
+        } while (i2 !== 11);
+
+        // 2.
+        console.log('\n2. print even numbers from 1 to 20 using a for loop.');
+        for (let i = 1; i <= 20; i++) {
+            if (i % 2 === 0) {
+                console.log(i);
+            }
+        }
+
+        // 3.
+        console.log('\n3. use a while loop to calculate the sum of numbers from 1 to 100.');
+        let sum = 0;
+        let number = 1;
+
+        while (number <= 100) {
+            sum += number;
+            number++;
+        }
+        console.log(sum);
+
+        // 4.
+        console.log('\n4. do...while program to ask the user for a password until they enter the correct one.');
+        console.log('UNCOMMENT THIS');
+        // console.log('working');
+        // const userPassword = 'admin123';
+        // let inputPassword = null;
+        
+        // do {
+        //     inputPassword =  prompt('enter correct password');
+        // } while (userPassword !== inputPassword);
+
+        // 5.
+        console.log('\n5. Create a multiplication table of 5 using a for loop.')
+        for (let i = 1; i <= 10; i++) {
+            console.log('5 * ' + i + ' = ' + 5 * i);
+        }
+
+                            // 4. JS-06-Function
+        console.log('\n                                     4. function');
+        // 1.
+        console.log('1. Write a function to calculate the square of a number.');
+        function calcSquare (square = 'invalid value') {
+            if (typeof square !== 'number') return 'error: invalid value';
+            const msg = `${square ** 2}`;
+            return msg;
+        }
+        const storeSquare = calcSquare(5);
+        console.log(storeSquare);
+
+        // 4.
+        console.log('\n4. Create a function that greets the user with their name. If no name is provided, greet them as "Guest".');
+        function greetMsg (name = 'Guest') {
+            if (typeof name !== 'string' || Number(name)) return 'error: invalid value';
+            
+            const msg = `Hello, Good Morning, ${name}!`;
+            return msg;
+        }
+        const res1 = greetMsg("Yash");
+        console.log(res1);
+
+        const res2 = greetMsg();
+        console.log(res2);
+    </script>
+</body>
+</html>
