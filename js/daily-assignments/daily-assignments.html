@@ -193,6 +193,17 @@
 
         const res2 = greetMsg();
         console.log(res2);
+
+        // 5.
+        console.log('\n5. Store a function in a variable that multiplies two numbers and call it.');
+        let multiply = function multiplyNum (multiply1, multiply2) {
+            if (typeof multiply1 === 'undefined' || typeof multiply2 === 'undefined') return 'error: one of the two input is missing';
+            if (typeof multiply1 !== 'number' || typeof multiply2 !== 'number') return 'error: invalid value';
+            const msg = multiply1 * multiply2;
+            return msg;
+        }
+        const storeMultiply = multiply(10, 10);
+        console.log(storeMultiply);
     </script>
 </body>
 </html>
