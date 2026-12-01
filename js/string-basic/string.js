@@ -41,3 +41,46 @@ secondChar = eachChar.charAt(1);
 thirdChar = eachChar.charAt(2);
 lastChar = eachChar.charAt(3);
 console.log(firstChar + '\n' + secondChar + '\n' + thirdChar + '\n' + lastChar);
+
+// 6.
+console.log('\n6. Write a program to find the first and last position of the character "a" in "banana".');
+let getPosition = 'banana';
+let firstPosition = null;
+let lastPosition = null;
+
+firstPosition = getPosition.indexOf('a');
+lastPosition = getPosition.lastIndexOf('a');
+console.log(`first position of a: ${firstPosition}\nlast position of a: ${lastPosition}`);
+
+// 7.
+console.log('\n7. Write a program to check whether the string "I love MERN stack" contains the word "MERN".');
+let doesContain = 'I love MERN stack';
+
+console.log(doesContain.includes('MERN'));
+
+// 8.
+console.log('\n8. Write a program to check whether the file name "resume.pdf" ends with ".pdf".');
+let checkEnd = 'resume.pdf';
+
+console.log(checkEnd.endsWith('.pdf'));
+
+// 9.
+console.log('\n9. Write a program to check whether a URL starts with "https" and print "Secure URL" or "Not secure".');
+let checkURL = 'https://notmybusinees.com';
+
+if (checkURL.startsWith('https')) {
+    console.log('Secure URL');
+} else {
+    console.log('Not secure');
+}
+
+// 10.
+console.log('\n10. Write a program to check whether the character "z" exists in "hello" and print its position if found, otherwise print "Character not found".');
+let checkExist = 'hello';
+let zCheck = checkExist.includes('z');
+
+if (zCheck === true) {
+    console.log(checkExist.indexOf('z'));
+} else {
+    console.log('character not found');
+}
