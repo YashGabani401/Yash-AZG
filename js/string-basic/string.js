@@ -171,3 +171,39 @@ let removeSpace = ' dhruvin ';
 console.log('length before: ' + removeSpace.length);
 removeSpace = removeSpace.trim();
 console.log('length after: ' + removeSpace.length);
+
+// 21.
+console.log('\n21. Write a program to convert the roll number "7" into "007".');
+let convertRoll = '7';
+
+console.log(convertRoll.padStart(3, '0'));
+
+// 22.
+console.log('\n22. Write a program to mask the card number "1234567812345678" so that only the last 4 digits are visible.');
+let maskNumber = '1234567812345678';
+
+maskNumber = maskNumber.replace('123456781234', '');
+maskNumber = maskNumber.padStart(16, 'x');
+console.log('masked number: ' + maskNumber);
+
+// 23.
+console.log('\n23. Write a program to print a star pattern of 5 rows (1 star in the first row, 2 in the second, and so on).');
+let starPattern = '';
+
+for (let i = 1; i <= 5; i++) {
+    starPattern += '*'.repeat(i) + '\n';
+}
+console.log(starPattern.trim());
+
+// 24.
+console.log('\n24. Write a program to count the number of vowels in the string "Hello World".');
+let countVowels = 'Hello World';
+let vowels = 'aeiouAEIOU';
+let totalVowels = 0;
+
+for (let char of countVowels) {
+    if (vowels.includes(char)) {
+        totalVowels++;
+    }
+}
+console.log('total vowels: ' + totalVowels);
