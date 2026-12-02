@@ -207,3 +207,21 @@ for (let char of countVowels) {
     }
 }
 console.log('total vowels: ' + totalVowels);
+
+// 25.
+console.log('\n25. Write a program to convert the sentence " learning mern stack is fun " into Title Case (trim extra spaces first).');
+let convertToTitalCase = ' learning mern stack is fun ';
+let caseResult = [];
+
+convertToTitalCase = convertToTitalCase.trim();
+convertToTitalCase = convertToTitalCase.replaceAll(' ', ',');
+convertToTitalCase = convertToTitalCase.split(',');
+
+for (let char of convertToTitalCase) {
+    let firstChar = char.charAt(0);
+    let upperChar = firstChar.toUpperCase();
+    char = char.replace(firstChar, upperChar);
+    caseResult.push(char);
+}
+caseResult = caseResult.join(' ');
+console.log(caseResult);
