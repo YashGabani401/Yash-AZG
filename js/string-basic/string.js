@@ -225,3 +225,12 @@ for (let char of convertToTitalCase) {
 }
 caseResult = caseResult.join(' ');
 console.log(caseResult);
+
+// 26.
+console.log('\n26. Write a program to print the items ["Apple", "Banana", "Kiwi"] and their prices [100, 50, 200] in aligned columns using padEnd().');
+let items = ['Apple', 'Banana', 'Kiwi'];
+let prices = ['100', '50', '200'];
+
+for (let i = 0; i < items.length; i++) {
+    console.log(items[i].padEnd(10) + prices[i].padEnd(10));
+}
