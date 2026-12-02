@@ -17,8 +17,16 @@ if (typeof countFrequency !== 'string' || Number(countFrequency) || !countFreque
         } else if (count.includes('c')) {
             c += 1;
         } else {
-            console.log('error: no characters found')
+            console.log('error: no valid characters found from (a, b, c)');
         }
     }
-    console.log(`a: ${a}\nb: ${b}\nc: ${c}`);
+    if (a > 0) {
+        console.log(`a: ${a}`);
+    }
+    if (b > 0) {
+        console.log(`b: ${b}`);
+    }
+    if (c > 0) {
+        console.log(`c: ${c}`);
+    }
 }
