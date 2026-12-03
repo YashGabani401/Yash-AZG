@@ -82,3 +82,22 @@ if (typeof checkMostFrequentChar !== 'string' || Number(checkMostFrequentChar) |
     }
     console.log(mostFrequentChar);
 }
+
+// 5.
+console.log('\n5. Reverse each word');
+let reverseWord = 'hello world';
+
+if (typeof reverseWord !== 'string' || Number(reverseWord) || !reverseWord || reverseWord.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    let words = reverseWord.split(' ');
+    for (i = 0; i < words.length; i++) {
+        let currentWord = words[i];
+        let reversedChars = '';
+        for (let char = currentWord.length-1; char >= 0; char--) {
+            reversedChars += currentWord[char];
+        }
+        words[i] = reversedChars;
+    }
+    console.log(words.join(' '));
+}
