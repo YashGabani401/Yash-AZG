@@ -36,3 +36,22 @@ if (typeof checkNonRepeatedChar !== 'string' || Number(checkNonRepeatedChar) || 
     }
     console.log(Object.keys(scanRepeatedChar)[0]);
 }
+
+// 3.
+console.log('\n3. Remove duplicate characters');
+let removeDuplicateChar = 'aabbcc';
+let originChar = {};
+
+if (typeof removeDuplicateChar !== 'string' || Number(removeDuplicateChar) || !removeDuplicateChar || removeDuplicateChar.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    for (let i = 0; i < removeDuplicateChar.length; i++) {
+        let char = removeDuplicateChar[i];
+        if (originChar[char]) {
+            originChar[char] += 1;
+        } else {
+            originChar[char] = 1;
+        }
+    }
+    console.log(Object.keys(originChar).join(''));
+}
