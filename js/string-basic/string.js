@@ -131,7 +131,8 @@ let getFIrst3Char = 'programming';
 if (typeof getFIrst3Char !== 'string' || Number(getFIrst3Char)) {
     console.log('error: invalid value');
 } else {
-    console.log(`first 3 characters of ${getFIrst3Char}: ${getFIrst3Char.substring(0, 3)}`);
+    console.log(`first 3 characters of ${getFIrst3Char} with slice: ${getFIrst3Char.slice(0, 3)}`);
+    console.log(`first 3 characters of ${getFIrst3Char} with substring: ${getFIrst3Char.substring(0, 3)}`);
 }
 
 // 12.
