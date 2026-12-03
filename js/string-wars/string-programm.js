@@ -101,3 +101,30 @@ if (typeof reverseWord !== 'string' || Number(reverseWord) || !reverseWord || re
     }
     console.log(words.join(' '));
 }
+
+// 6.
+// console.log('\n6. Check Anagram');
+// let checkAnagram = 'listen';
+// let checkAnagram2 = 'silenm';
+// let finalAnagramChar = 0;
+// let finalAnagramChar2 = 0;
+
+// if (typeof checkAnagram !== 'string' || Number(checkAnagram) || !checkAnagram || checkAnagram.trim() === '' || typeof checkAnagram2 !== 'string' || Number(checkAnagram2) || !checkAnagram2 || checkAnagram2.trim() === '') {
+//     console.log('error: invalid value');
+// } else {
+//     for (let i = 0; i < checkAnagram.length; i++) {
+//         let char = checkAnagram.charAt(i);
+//         if (checkAnagram2.includes(char)) {
+//             finalAnagramChar += 1;
+//         }
+//     }
+//     for (let j = 0; j < checkAnagram2.length; j++) {
+//         let char = checkAnagram2.charAt(j);
+//         if (checkAnagram.includes(char)) {
+//             finalAnagramChar2 += 1;
+//         }
+//     }
+//     if (finalAnagramChar === finalAnagramChar2) {
+//         console.log('True');
+//     }
+// }
