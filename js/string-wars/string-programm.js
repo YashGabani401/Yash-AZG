@@ -17,3 +17,22 @@ if (typeof countFrequency !== 'string' || Number(countFrequency) || !countFreque
     }
     console.log(scanChar);
 }
+
+// 2.
+console.log('\n2. First non-repeating character');
+let checkNonRepeatedChar = 'aabbcd';
+let scanRepeatedChar = {};
+
+if (typeof checkNonRepeatedChar !== 'string' || Number(checkNonRepeatedChar) || !checkNonRepeatedChar || checkNonRepeatedChar.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    for (let i = 0; i < checkNonRepeatedChar.length; i++) {
+        let char = checkNonRepeatedChar[i];
+        if (scanRepeatedChar[char]) {
+            delete scanRepeatedChar[char];
+        } else {
+            scanRepeatedChar[char] = 1;
+        }
+    }
+    console.log(Object.keys(scanRepeatedChar)[0]);
+}
