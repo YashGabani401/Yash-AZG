@@ -55,3 +55,30 @@ if (typeof removeDuplicateChar !== 'string' || Number(removeDuplicateChar) || !r
     }
     console.log(Object.keys(originChar).join(''));
 }
+
+// 4.
+console.log('\n4. Most frequent character');
+let checkMostFrequentChar = 'aaabbcccc';
+let frequentChar = {};
+let maxCount = 0;
+let mostFrequentChar = null;
+
+if (typeof checkMostFrequentChar !== 'string' || Number(checkMostFrequentChar) || !checkMostFrequentChar || checkMostFrequentChar.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    for (let i = 0; i < checkMostFrequentChar.length; i++) {
+        let char = checkMostFrequentChar[i];
+        if (frequentChar[char]) {
+            frequentChar[char] += 1;
+        } else {
+            frequentChar[char] = 1;
+        }
+}
+    for (let [char, count] of Object.entries(frequentChar)) {
+        if (count > maxCount) {
+            maxCount = count;
+            mostFrequentChar = char;
+        }
+    }
+    console.log(mostFrequentChar);
+}
