@@ -225,5 +225,5 @@ if (typeof removeDuplicateWords !== 'string' || Number(removeDuplicateWords) || 
             cleanWords += ' ' + words;
         }
     }
-    console.log(cleanWords.trim().length);
+    console.log('non-duplicated words: ' + cleanWords.trim());
 }
