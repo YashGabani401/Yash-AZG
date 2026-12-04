@@ -358,3 +358,23 @@ if (typeof removeSpecialChar !== 'string' || Number(removeSpecialChar) || !remov
     }
     console.log(noSpecialChar);
 }
+
+// 20.
+console.log('\n20. String compression advanced');
+let stringCompressionAdv = 'aaabbc';
+let copyCompression2 = '';
+let count2 = 1;
+
+if (typeof stringCompressionAdv !== 'string' || Number(stringCompressionAdv) || !stringCompressionAdv || stringCompressionAdv.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    for (let i = 0; i < stringCompressionAdv.length; i++) {
+        if (stringCompressionAdv[i] === stringCompressionAdv[i + 1]) {
+            count2++;
+        } else {
+            copyCompression2 += stringCompressionAdv[i] + count2;
+            count2 = 1;
+        }
+    }
+    console.log('string compression advanced: ' + copyCompression2);
+}
