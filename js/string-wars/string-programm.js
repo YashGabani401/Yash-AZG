@@ -189,3 +189,23 @@ if (typeof swapCase !== 'string' || Number(swapCase) || !swapCase || swapCase.tr
     }
     console.log('swaped case: ' + finalSwap);
 }
+
+// 10.
+console.log('\n10. String Compression');
+let stringCompression = 'aaabb';
+let copyCompression = '';
+let count = 1;
+
+if (typeof stringCompression !== 'string' || Number(stringCompression) || !stringCompression || stringCompression.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    for (let i = 0; i < stringCompression.length; i++) {
+        if (stringCompression[i] === stringCompression[i + 1]) {
+            count++;
+        } else {
+            copyCompression += stringCompression[i] + count;
+            count = 1;
+        }
+    }
+    console.log('string compression: ' + copyCompression);
+}
