@@ -341,3 +341,20 @@ if (typeof snakeCase !== 'string' || Number(snakeCase) || !snakeCase || snakeCas
 } else {
     console.log('snake case: ' + snakeCase.replaceAll(' ', '_'));
 }
+
+// 19.
+console.log('\n19. Remove special characters');
+let removeSpecialChar = 'a@b#1';
+let noSpecialChar = '';
+
+if (typeof removeSpecialChar !== 'string' || Number(removeSpecialChar) || !removeSpecialChar || removeSpecialChar.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    for (let i = 0; i < removeSpecialChar.length; i++) {
+        let char = removeSpecialChar.charAt(i);
+        if (char >= 'a' && char <= 'z' || char >= 'A' && char <= 'Z' || char >= '0' && char <= '9' || char.trim() === ' ') {
+            noSpecialChar += char;
+        }
+    }
+    console.log(noSpecialChar);
+}
