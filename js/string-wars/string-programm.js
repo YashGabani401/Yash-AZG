@@ -119,3 +119,24 @@ if (typeof checkAnagram !== 'string' || Number(checkAnagram) || !checkAnagram ||
         console.log("false, it's not a anagram word");
     }
 }
+
+// 7.
+console.log('\n7. Palindrome');
+let checkPalindrome = 'nurses run';
+let reversedPalindrome = '';
+
+if (typeof checkPalindrome !== 'string' || Number(checkPalindrome) || !checkPalindrome || checkPalindrome.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    checkPalindrome = checkPalindrome.toLowerCase().replaceAll(' ', '');
+    for (let i = checkPalindrome.length; i >= 0; i--) {
+        let char = checkPalindrome.charAt(i);
+        reversedPalindrome += char;
+    }
+    
+    if (checkPalindrome === reversedPalindrome) {
+        console.log("true, it's a palindrome word");
+    } else {
+        console.log("false, it'not a palindrome word");
+    }
+}
