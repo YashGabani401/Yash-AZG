@@ -238,7 +238,7 @@ if (typeof wordFrequency !== 'string' || Number(wordFrequency) || !wordFrequency
 } else {
     wordFrequency = wordFrequency.split(' ');
     for (let i = 0; i < wordFrequency.length; i++) {
-        word = wordFrequency[i];
+        let word = wordFrequency[i];
         if (wordFrequencyCount[word]) {
             wordFrequencyCount[word] += 1;
         } else {
@@ -246,4 +246,31 @@ if (typeof wordFrequency !== 'string' || Number(wordFrequency) || !wordFrequency
         }
     }
     console.log(wordFrequencyCount);
+}
+
+// 13.
+console.log('\n13. Longest word');
+let longestWord = 'i love coding';
+let wordLength = {};
+let maxWordLengthCount = 0;
+
+if (typeof longestWord !== 'string' || Number(longestWord) || !longestWord || longestWord.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    longestWord = longestWord.split(' ');
+    for (let i = 0; i < longestWord.length; i++) {
+        let word = longestWord[i];
+        if (wordLength[word]) {
+            wordLength[word] += word.length;
+        } else {
+            wordLength[word] = word.length;
+        }
+    }
+
+    for (let [char, count] of Object.entries(wordLength)) {
+        if (count > maxWordLengthCount) {
+            wordLength = char;
+        }
+    }
+    console.log(wordLength);
 }
