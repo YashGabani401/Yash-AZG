@@ -209,3 +209,21 @@ if (typeof stringCompression !== 'string' || Number(stringCompression) || !strin
     }
     console.log('string compression: ' + copyCompression);
 }
+
+// 11.
+console.log('\n11. Remove duplicate words');
+let removeDuplicateWords = 'hello hello world';
+let cleanWords = '';
+
+if (typeof removeDuplicateWords !== 'string' || Number(removeDuplicateWords) || !removeDuplicateWords || removeDuplicateWords.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    removeDuplicateWords = removeDuplicateWords.split(' ');
+    for (let i = 0; i < removeDuplicateWords.length; i++) {
+        let words = removeDuplicateWords[i];
+        if (!cleanWords.includes(words)) {
+            cleanWords += ' ' + words;
+        }
+    }
+    console.log(cleanWords.trim().length);
+}
