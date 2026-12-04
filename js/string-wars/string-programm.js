@@ -148,6 +148,7 @@ let upper = 0;
 let lower = 0;
 let digit = 0;
 let special = 0;
+let spaces = 0;
 
 if (typeof countCharTypes !== 'string' || Number(countCharTypes) || !countCharTypes || countCharTypes.trim() === '') {
     console.log('error: invalid value');
@@ -160,9 +161,11 @@ if (typeof countCharTypes !== 'string' || Number(countCharTypes) || !countCharTy
             lower++;
         } else if (char >= '0' && char <= '9') {
             digit++;
+        } else if (char === ' ') {
+            spaces++;
         } else {
             special++;
         }
     }
-    console.log('upper: '  + upper + ', lower: ' + lower + ', digit: ' + digit + ', special: ' + special);
+    console.log('upper: '  + upper + ', lower: ' + lower + ', digit: ' + digit + ', special: ' + special + ', spaces: ' + spaces);
 }
