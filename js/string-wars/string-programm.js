@@ -140,3 +140,29 @@ if (typeof checkPalindrome !== 'string' || Number(checkPalindrome) || !checkPali
         console.log("false, it'not a palindrome word");
     }
 }
+
+// 8.
+console.log('\n8. Count character types');
+let countCharTypes = 'Abc@123';
+let upper = 0;
+let lower = 0;
+let digit = 0;
+let special = 0;
+
+if (typeof countCharTypes !== 'string' || Number(countCharTypes) || !countCharTypes || countCharTypes.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    for (let i = 0; i < countCharTypes.length; i++) {
+        let char = countCharTypes.charAt(i);
+        if (char >= 'A' && char <= 'Z') {
+            upper++;
+        } else if (char >= 'a' && char <= 'z') {
+            lower++;
+        } else if (char >= '0' && char <= '9') {
+            digit++;
+        } else {
+            special++;
+        }
+    }
+    console.log('upper: '  + upper + ', lower: ' + lower + ', digit: ' + digit + ', special: ' + special);
+}
