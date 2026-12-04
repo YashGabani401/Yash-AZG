@@ -169,3 +169,23 @@ if (typeof countCharTypes !== 'string' || Number(countCharTypes) || !countCharTy
     }
     console.log('upper: '  + upper + ', lower: ' + lower + ', digit: ' + digit + ', special: ' + special + ', spaces: ' + spaces);
 }
+
+// 9.
+console.log('\n9. Swap case');
+let swapCase = 'AbC';
+let finalSwap = '';
+
+if (typeof swapCase !== 'string' || Number(swapCase) || !swapCase || swapCase.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    for (let i = 0; i < swapCase.length; i++) {
+        let char = swapCase.charAt(i);
+        if (char >= 'a' && char <= 'z') {
+            char = char.toUpperCase();
+        } else if (char >= 'A' && char <= 'Z') {
+            char = char.toLowerCase();
+        }
+        finalSwap += char;
+    }
+    console.log('swaped case: ' + finalSwap);
+}
