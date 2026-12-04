@@ -276,31 +276,22 @@ if (typeof longestWord !== 'string' || Number(longestWord) || !longestWord || lo
 }
 
 // 14.
-// console.log('\n14. Shortest word');
-// let shortestWord = 'i love coding';
-// let wordLength2 = {};
-// let maxWordLengthCount2 = 0;
+console.log('\n14. Shortest word');
+let shortestWord = 'i love coding';
 
-// if (typeof shortestWord !== 'string' || Number(shortestWord) || !shortestWord || shortestWord.trim() === '') {
-//     console.log('error: invalid value');
-// } else {
-//     shortestWord = shortestWord.split(' ');
-//     for (let i = 0; i < shortestWord.length; i++) {
-//         let word = shortestWord[i];
-//         if (wordLength2[word]) {
-//             wordLength2[word] += word.length;
-//         } else {
-//             wordLength2[word] = word.length;
-//         }
-//     }
+if (typeof shortestWord !== 'string' || Number(shortestWord) || !shortestWord || shortestWord.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    let words = shortestWord.split(' ');
+    let shortest = words[0];
 
-//     for (let [char, count] of Object.entries(wordLength2)) {
-//         if (count < maxWordLengthCount2) {
-//             wordLength2 = char;
-//         }
-//     }
-//     console.log(wordLength2);
-// }
+    for (let i = 1; i < words.length; i++) {
+        if (words[i].length < shortest.length) {
+            shortest = words[i];
+        }
+    }
+    console.log('shortes word: ' + shortest);
+}
 
 // 15.
 console.log('\n15. Only digits check');
@@ -339,4 +330,14 @@ if (typeof convertcamelCase !== 'string' || Number(convertcamelCase) || !convert
         finalCamelCase += word.replace(word.charAt(0), firstChar);
     }
     console.log('camel case: ' + finalCamelCase);
+}
+
+// 18.
+console.log('\n18. Snake case');
+let snakeCase = 'hello world';
+
+if (typeof snakeCase !== 'string' || Number(snakeCase) || !snakeCase || snakeCase.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    console.log('snake case: ' + snakeCase.replaceAll(' ', '_'));
 }
