@@ -272,5 +272,71 @@ if (typeof longestWord !== 'string' || Number(longestWord) || !longestWord || lo
             wordLength = char;
         }
     }
-    console.log(wordLength);
+    console.log('longest word: ' + wordLength);
+}
+
+// 14.
+// console.log('\n14. Shortest word');
+// let shortestWord = 'i love coding';
+// let wordLength2 = {};
+// let maxWordLengthCount2 = 0;
+
+// if (typeof shortestWord !== 'string' || Number(shortestWord) || !shortestWord || shortestWord.trim() === '') {
+//     console.log('error: invalid value');
+// } else {
+//     shortestWord = shortestWord.split(' ');
+//     for (let i = 0; i < shortestWord.length; i++) {
+//         let word = shortestWord[i];
+//         if (wordLength2[word]) {
+//             wordLength2[word] += word.length;
+//         } else {
+//             wordLength2[word] = word.length;
+//         }
+//     }
+
+//     for (let [char, count] of Object.entries(wordLength2)) {
+//         if (count < maxWordLengthCount2) {
+//             wordLength2 = char;
+//         }
+//     }
+//     console.log(wordLength2);
+// }
+
+// 15.
+console.log('\n15. Only digits check');
+let onlyDigits = '12345';
+
+if (typeof onlyDigits !== 'string' || Number(onlyDigits) || !onlyDigits || onlyDigits.trim() === '') {
+    console.log('true, contains digits');
+} else {
+    console.log('false, does not contains digits')
+}
+
+// 16.
+console.log('\n16. Only alphabets check');
+let onlyAlphabets = 'abcXYZ';
+
+if (typeof onlyAlphabets !== 'string' || Number(onlyAlphabets) || !onlyAlphabets || onlyAlphabets.trim() === '') {
+    console.log('false, does not contains alphabets');
+} else {
+    console.log('true, contains alphabets');
+}
+
+// 17.
+console.log('\n17. Camel case');
+let convertcamelCase = 'hello world';
+let finalCamelCase = '';
+
+if (typeof convertcamelCase !== 'string' || Number(convertcamelCase) || !convertcamelCase || convertcamelCase.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    let words = convertcamelCase.split(' ');
+    let finalCamelCase = words[0];
+
+    for (let i = 1; i < words.length; i++) {
+        let word = words[i];
+        let firstChar = word.charAt(0).toUpperCase();
+        finalCamelCase += word.replace(word.charAt(0), firstChar);
+    }
+    console.log('camel case: ' + finalCamelCase);
 }
