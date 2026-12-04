@@ -227,3 +227,23 @@ if (typeof removeDuplicateWords !== 'string' || Number(removeDuplicateWords) || 
     }
     console.log('non-duplicated words: ' + cleanWords.trim());
 }
+
+// 12.
+console.log('\n12. Word frequency');
+let wordFrequency = 'hi hi hello';
+let wordFrequencyCount = {};
+
+if (typeof wordFrequency !== 'string' || Number(wordFrequency) || !wordFrequency || wordFrequency.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    wordFrequency = wordFrequency.split(' ');
+    for (let i = 0; i < wordFrequency.length; i++) {
+        word = wordFrequency[i];
+        if (wordFrequencyCount[word]) {
+            wordFrequencyCount[word] += 1;
+        } else {
+            wordFrequencyCount[word] = 1;
+        }
+    }
+    console.log(wordFrequencyCount);
+}
