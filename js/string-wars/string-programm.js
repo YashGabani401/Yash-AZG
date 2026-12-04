@@ -34,7 +34,7 @@ if (typeof checkNonRepeatedChar !== 'string' || Number(checkNonRepeatedChar) || 
             scanRepeatedChar[char] = 1;
         }
     }
-    console.log(Object.keys(scanRepeatedChar)[0]);
+    console.log('first non-repeating character is: ' + Object.keys(scanRepeatedChar)[0]);
 }
 
 // 3.
@@ -53,7 +53,7 @@ if (typeof removeDuplicateChar !== 'string' || Number(removeDuplicateChar) || !r
             originChar[char] = 1;
         }
     }
-    console.log(Object.keys(originChar).join(''));
+    console.log('duplicate characters is: ' + Object.keys(originChar).join(''));
 }
 
 // 4.
@@ -80,7 +80,7 @@ if (typeof checkMostFrequentChar !== 'string' || Number(checkMostFrequentChar) |
             mostFrequentChar = char;
         }
     }
-    console.log(mostFrequentChar);
+    console.log('most frequent character is: ' + mostFrequentChar);
 }
 
 // 5.
@@ -99,32 +99,23 @@ if (typeof reverseWord !== 'string' || Number(reverseWord) || !reverseWord || re
         }
         words[i] = reversedChars;
     }
-    console.log(words.join(' '));
+    console.log('reversed word: ' + words.join(' '));
 }
 
 // 6.
-// console.log('\n6. Check Anagram');
-// let checkAnagram = 'listen';
-// let checkAnagram2 = 'silenm';
-// let finalAnagramChar = 0;
-// let finalAnagramChar2 = 0;
+console.log('\n6. Check Anagram');
+let checkAnagram = 'listen';
+let checkAnagram2 = 'silent';
 
-// if (typeof checkAnagram !== 'string' || Number(checkAnagram) || !checkAnagram || checkAnagram.trim() === '' || typeof checkAnagram2 !== 'string' || Number(checkAnagram2) || !checkAnagram2 || checkAnagram2.trim() === '') {
-//     console.log('error: invalid value');
-// } else {
-//     for (let i = 0; i < checkAnagram.length; i++) {
-//         let char = checkAnagram.charAt(i);
-//         if (checkAnagram2.includes(char)) {
-//             finalAnagramChar += 1;
-//         }
-//     }
-//     for (let j = 0; j < checkAnagram2.length; j++) {
-//         let char = checkAnagram2.charAt(j);
-//         if (checkAnagram.includes(char)) {
-//             finalAnagramChar2 += 1;
-//         }
-//     }
-//     if (finalAnagramChar === finalAnagramChar2) {
-//         console.log('True');
-//     }
-// }
+if (typeof checkAnagram !== 'string' || Number(checkAnagram) || !checkAnagram || checkAnagram.trim() === '' || typeof checkAnagram2 !== 'string' || Number(checkAnagram2) || !checkAnagram2 || checkAnagram2.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    checkAnagram = checkAnagram.toLowerCase().split('').sort().join('');
+    checkAnagram2 = checkAnagram2.toLowerCase().split('').sort().join('');
+    
+    if (checkAnagram === checkAnagram2) {
+        console.log("true, it's a anagram word");
+    } else {
+        console.log("false, it's not a anagram word");
+    }
+}
