@@ -21,7 +21,7 @@ if (typeof convertStrToNumAndSum !== 'string' || convertStrToNumAndSum >= 'a' &&
     convertStrToNumAndSum = Number(convertStrToNumAndSum);
     convertStrToNumAndSum2 = Number(convertStrToNumAndSum2);
 
-    console.log(convertStrToNumAndSum + convertStrToNumAndSum2);
+    console.log('sum: ' + (convertStrToNumAndSum + convertStrToNumAndSum2));
 }
 
 // 3.
@@ -43,7 +43,7 @@ if (typeof extractNumFromStr !== 'string' || !extractNumFromStr || extractNumFro
     console.log('error: invalid value');
 } else {
     extractNumFromStr = parseInt(extractNumFromStr);
-    console.log(extractNumFromStr);
+    console.log('extracted number from the string: ' + extractNumFromStr);
 }
 
 // 5.
@@ -55,4 +55,18 @@ if (typeof convertStrToDeci !== 'string' || convertStrToDeci >= 'a' && convertSt
 } else {
     convertStrToDeci = parseFloat(convertStrToDeci);
     console.log('converted to decimal: ' + convertStrToDeci);
+}
+
+// 6.
+console.log('\n6. Write a program to check whether the value "hello" is NaN using isNaN().');
+let checkIsNaN = 'hello';
+
+if (typeof checkIsNaN !== 'string' || !checkIsNaN || checkIsNaN.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    if (checkIsNaN = isNaN(checkIsNaN)) {
+        console.log('yes, value is NaN');
+    } else {
+        console.log('no, value is a NaN');
+    }
 }
