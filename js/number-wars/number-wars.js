@@ -67,6 +67,129 @@ if (typeof checkIsNaN !== 'string' || !checkIsNaN || checkIsNaN.trim() === '') {
     if (checkIsNaN = isNaN(checkIsNaN)) {
         console.log('yes, value is NaN');
     } else {
-        console.log('no, value is a NaN');
+        console.log('no, value is a number');
     }
+}
+
+// 7.
+console.log('\n7. Write a program to convert "abc" using Number() and print "Invalid number" if the result is NaN, otherwise "Valid number".');
+let checkStrNumber = 'abc';
+
+if (typeof checkStrNumber !== 'string' || !checkStrNumber || checkStrNumber.trim() === '') {
+    console.log('error: invalid value');
+} else {
+    if (Number(checkStrNumber)) {
+        console.log('Valid Number');
+    } else {
+        console.log('Invalid Number');
+    }
+}
+
+// 8.
+console.log('\n8. Write a program to check whether the result of 10/0 is a finite number using isFinite().');
+let checkFiniteNum = 10/0;
+
+if (typeof checkFiniteNum !== 'number') {
+    console.log('error: invalid value');
+} else {
+    if (isFinite(checkFiniteNum)) {
+        console.log("yes, it's a finite number");
+    } else {
+        console.log("no, it's not a finite number");
+    }
+}
+
+// 9.
+console.log('\n9. Write a program to convert the number 123 into a string using toString() and print its length.');
+let convertNumToStr = 123;
+
+if (typeof convertNumToStr !== 'number') {
+    console.log('error: invalid value');
+} else {
+    convertNumToStr = convertNumToStr.toString();
+    console.log('length: ' + convertNumToStr.length);
+}
+
+// 10.
+console.log('\n10. Write a program to convert the number 255 into a binary string using toString(2).');
+let convertNumToBinaryStr = 255;
+
+if (typeof convertNumToBinaryStr !== 'number') {
+    console.log('error: invalid value');
+} else {
+    convertNumToBinaryStr = convertNumToBinaryStr.toString(2);
+    console.log('binary string: ' + convertNumToBinaryStr);
+}
+
+// 11.
+console.log('\n11. Write a program to format the number 12.345 to 2 decimal places using toFixed().');
+let formatNumToDeci = 12.345;
+
+if (typeof formatNumToDeci !== 'number') {
+    console.log('error: invalid value');
+} else {
+    formatNumToDeci = formatNumToDeci.toFixed(2);
+    console.log(formatNumToDeci);
+}
+
+// 12.
+console.log('\n12. Write a program to calculate the total price of 3 items costing 99.99 each and show the result with 2 decimal places.');
+let calcPriceOfItem = 99.99;
+let itemsCount = 3;
+let totalPrice = null;
+
+if (typeof calcPriceOfItem !== 'number' || typeof itemsCount !== 'number') {
+    console.log('error: invalid value');
+} else {
+    totalPrice = calcPriceOfItem * itemsCount;
+    console.log(totalPrice.toFixed(2));
+}
+
+// 13.
+console.log('\n13. Write a program to round the numbers 4.6 and 4.4 to the nearest integer using Math.round().');
+let roundNumToNearestInt = 4.6;
+let roundNumToNearestInt2 = 4.4;
+
+if (typeof roundNumToNearestInt !== 'number' || typeof roundNumToNearestInt2 !== 'number') {
+    console.log('error: invalid value');
+} else {
+    let roundResult = Math.round(roundNumToNearestInt);
+    let roundResult2 = Math.round(roundNumToNearestInt2);
+
+    console.log(`nearest ronded numbers: ${roundNumToNearestInt}: ${roundResult}, ${roundNumToNearestInt2}: ${roundResult2}`);
+}
+
+// 14.
+console.log('\n14. Write a program to round down the number 4.9 using Math.floor().');
+let roundDownNum = 4.9;
+
+if (typeof roundDownNum !== 'number') {
+    console.log('error: invalid value');
+} else {
+    roundDownNum = Math.floor(roundDownNum);
+    console.log('round down number: ' + roundDownNum);
+}
+
+// 15.
+console.log('\n15. Write a program to round up the number 4.1 using Math.ceil().');
+let roundUpNum = 4.1;
+
+if (typeof roundUpNum !== 'number') {
+    console.log('error: invalid value');
+} else {
+    roundUpNum = Math.ceil(roundUpNum);
+    console.log('round up number: ' + roundUpNum);
+}
+
+// 16.
+console.log('\n16. Write a program to find 2 raised to the power 3 using Math.pow().');
+let findPow = 2;
+let findPow2 = 3;
+let resultPow = null;
+
+if (typeof findPow !== 'number' || typeof findPow2 !== 'number') {
+    console.log('error: invalid value');
+} else {
+    resultPow = Math.pow(findPow, findPow2);
+    console.log(`${findPow} raised to the power ${findPow2} is: ${resultPow}`);
 }
