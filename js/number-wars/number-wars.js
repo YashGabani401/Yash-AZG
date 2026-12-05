@@ -156,7 +156,7 @@ if (typeof roundNumToNearestInt !== 'number' || typeof roundNumToNearestInt2 !==
     let roundResult = Math.round(roundNumToNearestInt);
     let roundResult2 = Math.round(roundNumToNearestInt2);
 
-    console.log(`nearest ronded numbers: ${roundNumToNearestInt}: ${roundResult}, ${roundNumToNearestInt2}: ${roundResult2}`);
+    console.log(`nearest ronded number of ${roundNumToNearestInt} is: ${roundResult}\nnearest rounded number of ${roundNumToNearestInt2} is: ${roundResult2}`);
 }
 
 // 14.
@@ -193,3 +193,118 @@ if (typeof findPow !== 'number' || typeof findPow2 !== 'number') {
     resultPow = Math.pow(findPow, findPow2);
     console.log(`${findPow} raised to the power ${findPow2} is: ${resultPow}`);
 }
+
+// 17.
+console.log('\n17. Write a program to find the square of the number 12 using Math.pow().');
+let findSquare = 12;
+let resultSquare = null;
+
+if (typeof findSquare !== 'number') {
+    console.log('error: invalid value');
+} else {
+    resultSquare = Math.pow(findSquare, 2);
+    console.log(`square of ${findSquare} is: ${resultSquare}`)
+}
+
+// 18.
+console.log('\n18. Write a program to find the square root of 16 and 81 using Math.sqrt().');
+let findSqrt = 16;
+let findSqrt2 = 81;
+let resultSqrt = null;
+let resultSqrt2 = null;
+
+if (typeof findSqrt !== 'number' || typeof findSqrt2 !== 'number') {
+    console.log('error: invalid value');
+} else {
+    resultSqrt = Math.sqrt(findSqrt);
+    resultSqrt2 = Math.sqrt(findSqrt2);
+    console.log(`square root of ${findSqrt} is: ${resultSqrt}\nsquare root of ${findSqrt2} is: ${resultSqrt2}`);
+}
+
+// 19.
+console.log('\n19. Write a program to find the smallest of the numbers 2, 5 and 1 using Math.min().');
+let findSmallest = 2;
+let findSmallest2 = 5;
+let findSmallest3 = 1;
+
+if (typeof findSmallest !== 'number') {
+    console.log('error: invalid value');
+} else {
+    findSmallest = Math.min(findSmallest, findSmallest2, findSmallest3);
+    console.log('smallest number is: ' + findSmallest);
+}
+
+// 20.
+console.log('\n20. Write a program to find the largest of the numbers 2, 5 and 1 using Math.max().');
+let findLargest = 2;
+let findLargest2 = 5;
+let findLargest3 = 1;
+
+if (typeof findLargest !== 'number') {
+    console.log('error: invalid value');
+} else {
+    findLargest = Math.max(findLargest, findLargest2, findLargest3);
+    console.log('largest number is: ' + findLargest);
+}
+
+// 21.
+console.log('\n21. Write a program to find the smallest and largest numbers in the array [10, 4, 25, 8] using Math.min(), Math.max() and the spread operator.');
+let findSmAndLg = [10, 4, 25, 8];
+let findSmAndLgMin = null;
+let findSmAndLgMax = null;
+
+if (typeof findSmAndLg !== 'object') {
+    console.log('error: invalid value');
+} else {
+    findSmAndLgMin = Math.min(...findSmAndLg);
+    findSmAndLgMax = Math.max(...findSmAndLg);
+
+    console.log(`smallest number is: ${findSmAndLgMin}\nlargest number is: ${findSmAndLgMax}`);
+}
+
+// 22.
+console.log('\n22. Write a program to print a random number between 0 and 1 using Math.random().');
+let randomNumber = null;
+
+if (typeof randomNumber !== 'object') {
+    console.log('error: invalid value');
+} else {
+    randomNumber = Math.random();
+    console.log('random number between 0 to 1: ' + randomNumber.toFixed(2));
+}
+
+// 23.
+console.log('\n23. Write a program to generate a random whole number between 1 and 10 using Math.random() and Math.floor().');
+let generateRandomWholeNum = null;
+
+if (typeof generateRandomWholeNum !== 'object') {
+    console.log('error: invalid value');
+} else {
+    generateRandomWholeNum = Math.random() * 10;
+    console.log('random whole number between 1 to 10: ' + Math.ceil(generateRandomWholeNum));
+}
+
+// 24.
+console.log('\n24. Write a program to simulate a dice roll (random number from 1 to 6).');
+let DiceRoll = null;
+
+if (typeof DiceRoll !== 'object') {
+    console.log('error: invalid value');
+} else {
+    DiceRoll = Math.random() * 6;
+    console.log('dice roll: ' + Math.ceil(DiceRoll));
+}
+
+// 25.
+console.log('\n25. Write a program to take the input "45", check that it is a valid number using isNaN(), and if valid print its square root with 2 decimal places.');
+function checkisNaN(number) {
+    if (typeof number !== 'number') return 'error: no valid number found';
+    if (!Number.isNaN(number)) {
+        const msg = Math.sqrt(number).toFixed(2);
+        return msg;
+    } else {
+        return 'error: not a valid number';
+    }
+}
+const storeOutput = checkisNaN(45);
+console.log(storeOutput);
