@@ -204,6 +204,70 @@
         }
         const storeMultiply = multiply(10, 10);
         console.log(storeMultiply);
-    </script>
+
+                            // 5. JS-13-storage-timer-date
+        console.log('\n                                     5. storage-timer-date');
+        // 1.
+        console.log('\n1. Store your name and city in localStorage and print them in the console.');
+        let myName = 'yash';
+        let myCity = 'surat'; 
+
+        localStorage.setItem('_myName', myName);
+        localStorage.setItem('_myCity', myCity);
+
+        console.log(myName);
+        console.log(myCity);
+
+        // 2.
+        console.log('\n2. Save an object student (name, age, city) in localStorage and read it back.');
+        let ourStudent = {
+            name: 'yash',
+            age: 21,
+            city: 'surat'
+        };
+
+        localStorage.setItem('_ourStudent', JSON.stringify(ourStudent));
+
+        let copyOfOurStudent = JSON.parse(localStorage.getItem('_ourStudent'));
+
+        console.log(copyOfOurStudent);
+
+        // 4.
+        console.log('\n4. Print "Welcome to JavaScript" after 3 seconds using setTimeout.');
+        setTimeout(() => {
+            console.log('Welcome to JavaScript');
+        }, 3000);
+
+        // 5.
+        console.log('\n5 Print numbers from 1 to 10 using setInterval and stop it at 10.');
+        let count = 1;
+        let counting = setInterval(() => {
+            console.log(count);
+            count++;
+
+            if (count === 11) {
+                console.log('Time Stopped');
+                clearInterval(counting);
+            }
+        }, 1000);
+
+        // 6.
+        console.log('\n 6. Print the current date in DD/MM/YYYY format.');
+        let today = new Date();
+        let date = String(today.getDate());
+        let month = String(today.getMonth() + 1);
+        let year = String(today.getFullYear());
+
+        let currentDate = `${date.padStart(2, '0')}/${month.padStart(2, '0')}/${year.padStart(4, '0')}`;
+        console.log(currentDate);
+
+        // 7.
+        console.log('\n 7. Calculate your age in years from your birth date.');
+        let dob = '07/10/2005';
+        let extractYear = dob.substring(dob.length, dob.length-4);
+
+        let currentAge = year - extractYear;
+        console.log(currentAge);
+        </script>
 </body>
 </html>
