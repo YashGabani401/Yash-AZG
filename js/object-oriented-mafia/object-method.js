@@ -75,3 +75,29 @@ converter.toUpperCase(strConverter);
 converter.toLowerCase(strConverter);
 converter.toCapitalize(strConverter);
 converter.toggleCase(strConverter);
+
+// 2.
+console.log('\n2. Array Manager');
+const data = [true, 56, 56, "789", 0, -3444, "$", null, 76, false, "67.75", 2];
+const realNumbers = [];
+
+const arrayManager = {
+    maxNumber: null,
+    findMax: function(data) {
+        for (let values of data) {
+            if (typeof values === 'number' || typeof values === 'string' && !isNaN(Number(values)) && values !== '') {
+                realNumbers.push(Number(values));
+            }
+        }
+        
+        for (let i = 0; i < realNumbers.length; i++) {
+            let number = realNumbers[i];
+            if (number > this.maxNumber) {
+                this.maxNumber = number;
+            }
+        }
+        console.log('findMax: ' + this.maxNumber);
+    }
+}
+
+arrayManager.findMax(data);
