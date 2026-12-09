@@ -98,7 +98,7 @@ const arrayManager = {
                 this.numberRes = number;
             }
         }
-        console.log('findMax: ' + this.numberRes);
+        console.log('findMax: ' + this.numberRes.toString().padStart(10, ' '));
     },
     findMin: function(data) {
         this.numberRes = null;
@@ -115,7 +115,7 @@ const arrayManager = {
                 this.numberRes = number;
             }
         }
-        console.log('findMin: ' + this.numberRes);
+        console.log('findMin: ' + this.numberRes.toString().padStart(10, ' '));
     },
     total: function(data) {
         this.numberRes = null;
@@ -130,7 +130,7 @@ const arrayManager = {
             let number = realNumbers[i];
             this.numberRes += number;
         }
-        console.log('total: ' + this.numberRes);
+        console.log('total: ' + this.numberRes.toFixed(2).toString().padStart(10+2, ' '));
     },
     average: function(data) {
         this.numberRes = null;
@@ -145,7 +145,8 @@ const arrayManager = {
             let number = realNumbers[i];
             this.numberRes += number;
         }
-        console.log('average: ' + this.numberRes/realNumbers.length);
+        this.numberRes = this.numberRes/realNumbers.length;
+        console.log('average: ' + this.numberRes.toFixed(2).toString().padStart(10, ' '));
     }
 }
 
