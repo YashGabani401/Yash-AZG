@@ -131,9 +131,25 @@ const arrayManager = {
             this.numberRes += number;
         }
         console.log('total: ' + this.numberRes);
+    },
+    average: function(data) {
+        this.numberRes = null;
+        const realNumbers = [];
+        for (let values of data) {
+            if (typeof values === 'number' || typeof values === 'string' && !isNaN(Number(values)) && values !== '') {
+                realNumbers.push(Number(values));
+            }
+        }
+        
+        for (let i = 0; i < realNumbers.length; i++) {
+            let number = realNumbers[i];
+            this.numberRes += number;
+        }
+        console.log('average: ' + this.numberRes/realNumbers.length);
     }
 }
 
 arrayManager.findMax(data);
 arrayManager.findMin(data);
 arrayManager.total(data);
+arrayManager.average(data);
