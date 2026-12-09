@@ -16,7 +16,7 @@ const converter = {
                 this.res += strConverter[i];
             }
         }
-        console.log(this.res);
+        console.log('toUpperCase: ' + this.res);
     },
     toLowerCase: function(strConverter) {
         this.res = '';
@@ -28,9 +28,35 @@ const converter = {
                 this.res += strConverter[i];
             }
         }
-        console.log(this.res);
+        console.log('toLowerCase: ' + this.res);
+    },
+    toCapitalize: function(strConverter) {
+        this.res = '';
+        let words = strConverter.split(' ');
+        for (let i = 0; i < words.length; i++) {
+            let word = words[i];
+            let firstChar = word.charCodeAt(0);
+            if (firstChar >= 97 && firstChar <= 122) {
+                this.res += String.fromCharCode(firstChar - 32);
+            }
+            for (let i = 1; i < word.length; i++) {
+                let code = word.charCodeAt(i);
+                if (code >= 97 && code <= 122) {
+                   this.res += word[i];
+                } else if (code >= 65 && code <= 90) {
+                    this.res += String.fromCharCode(code + 32);
+                } else {
+                    this.res += word[i];
+                }
+            }
+            if (i < words.length-1) {
+                this.res += ' ';
+            }
+        }
+        console.log('toCapitalize: ' + this.res);
     }
 }
 
 converter.toUpperCase(strConverter);
 converter.toLowerCase(strConverter);
+converter.toCapitalize(strConverter);
