@@ -54,9 +54,24 @@ const converter = {
             }
         }
         console.log('toCapitalize: ' + this.res);
+    },
+    toggleCase: function(strConverter) {
+        this.res = '';
+        for (let i = 0; i < strConverter.length; i++) {
+            let code = strConverter.charCodeAt(i);
+            if (code >= 97 && code <= 122) {
+                this.res += String.fromCharCode(code - 32);
+            } else if (code >= 65 && code <= 90) {
+                this.res += String.fromCharCode(code + 32);
+            } else {
+                this.res += strConverter[i];
+            }
+        }
+        console.log('toggleCase: ' + this.res);
     }
 }
 
 converter.toUpperCase(strConverter);
 converter.toLowerCase(strConverter);
 converter.toCapitalize(strConverter);
+converter.toggleCase(strConverter);
