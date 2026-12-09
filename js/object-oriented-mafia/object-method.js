@@ -154,3 +154,24 @@ arrayManager.findMax(data);
 arrayManager.findMin(data);
 arrayManager.total(data);
 arrayManager.average(data);
+
+// 3.
+console.log('\n3. Username Formatter');
+const fullName = " Alex Johnson ";
+
+const usernameManager = {
+    userRes: '',
+    removeSpaces: function(fullName) {
+        for (let i = 0; i < fullName.length; i++) {
+            let char = fullName[i];
+            if (char !== ' ') {
+                this.userRes += char;
+            } else if (fullName[i + 1] !== ' ') {
+                this.userRes += ' ';
+            }
+        }
+        console.log(this.userRes);
+    }
+}
+
+usernameManager.removeSpaces('removeSpaces: ' + fullName);
