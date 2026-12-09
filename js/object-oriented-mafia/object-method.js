@@ -16,7 +16,7 @@ const converter = {
                 this.res += strConverter[i];
             }
         }
-        console.log('toUpperCase: ' + this.res);
+        console.log('toUpperCase: ' + this.res.padStart(22, ' '));
     },
     toLowerCase: function(strConverter) {
         this.res = '';
@@ -28,7 +28,7 @@ const converter = {
                 this.res += strConverter[i];
             }
         }
-        console.log('toLowerCase: ' + this.res);
+        console.log('toLowerCase: ' + this.res.padStart(22, ' '));
     },
     toCapitalize: function(strConverter) {
         this.res = '';
@@ -49,11 +49,11 @@ const converter = {
                     this.res += word[i];
                 }
             }
-            if (i < words.length-1) {
+            if (i < words.length) {
                 this.res += ' ';
             }
         }
-        console.log('toCapitalize: ' + this.res);
+        console.log('toCapitalize: ' + this.res.padStart(22, ' '));
     },
     toggleCase: function(strConverter) {
         this.res = '';
@@ -67,7 +67,7 @@ const converter = {
                 this.res += strConverter[i];
             }
         }
-        console.log('toggleCase: ' + this.res);
+        console.log('toggleCase: ' + this.res.padStart(22+1, ' '));
     }
 }
 
