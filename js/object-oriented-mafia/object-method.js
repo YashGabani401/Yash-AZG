@@ -82,8 +82,10 @@ const data = [true, 56, 56, "789", 0, -3444, "$", null, 76, false, "67.75", 2];
 const realNumbers = [];
 
 const arrayManager = {
-    number: null,
+    numberRes: null,
     findMax: function(data) {
+        this.numberRes = null;
+        const realNumbers = [];
         for (let values of data) {
             if (typeof values === 'number' || typeof values === 'string' && !isNaN(Number(values)) && values !== '') {
                 realNumbers.push(Number(values));
@@ -92,13 +94,15 @@ const arrayManager = {
         
         for (let i = 0; i < realNumbers.length; i++) {
             let number = realNumbers[i];
-            if (number > this.number) {
-                this.number = number;
+            if (number > this.numberRes) {
+                this.numberRes = number;
             }
         }
-        console.log('findMax: ' + this.number);
+        console.log('findMax: ' + this.numberRes);
     },
     findMin: function(data) {
+        this.numberRes = null;
+        const realNumbers = [];
         for (let values of data) {
             if (typeof values === 'number' || typeof values === 'string' && !isNaN(Number(values)) && values !== '') {
                 realNumbers.push(Number(values));
@@ -107,13 +111,29 @@ const arrayManager = {
         
         for (let i = 0; i < realNumbers.length; i++) {
             let number = realNumbers[i];
-            if (number < this.number) {
-                this.number = number;
+            if (number < this.numberRes) {
+                this.numberRes = number;
             }
         }
-        console.log('findMin: ' + this.number);
+        console.log('findMin: ' + this.numberRes);
+    },
+    total: function(data) {
+        this.numberRes = null;
+        const realNumbers = [];
+        for (let values of data) {
+            if (typeof values === 'number' || typeof values === 'string' && !isNaN(Number(values)) && values !== '') {
+                realNumbers.push(Number(values));
+            }
+        }
+        
+        for (let i = 0; i < realNumbers.length; i++) {
+            let number = realNumbers[i];
+            this.numberRes += number;
+        }
+        console.log('total: ' + this.numberRes);
     }
 }
 
 arrayManager.findMax(data);
 arrayManager.findMin(data);
+arrayManager.total(data);
