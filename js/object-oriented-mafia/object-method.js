@@ -82,7 +82,7 @@ const data = [true, 56, 56, "789", 0, -3444, "$", null, 76, false, "67.75", 2];
 const realNumbers = [];
 
 const arrayManager = {
-    maxNumber: null,
+    number: null,
     findMax: function(data) {
         for (let values of data) {
             if (typeof values === 'number' || typeof values === 'string' && !isNaN(Number(values)) && values !== '') {
@@ -92,12 +92,28 @@ const arrayManager = {
         
         for (let i = 0; i < realNumbers.length; i++) {
             let number = realNumbers[i];
-            if (number > this.maxNumber) {
-                this.maxNumber = number;
+            if (number > this.number) {
+                this.number = number;
             }
         }
-        console.log('findMax: ' + this.maxNumber);
+        console.log('findMax: ' + this.number);
+    },
+    findMin: function(data) {
+        for (let values of data) {
+            if (typeof values === 'number' || typeof values === 'string' && !isNaN(Number(values)) && values !== '') {
+                realNumbers.push(Number(values));
+            }
+        }
+        
+        for (let i = 0; i < realNumbers.length; i++) {
+            let number = realNumbers[i];
+            if (number < this.number) {
+                this.number = number;
+            }
+        }
+        console.log('findMin: ' + this.number);
     }
 }
 
 arrayManager.findMax(data);
+arrayManager.findMin(data);
