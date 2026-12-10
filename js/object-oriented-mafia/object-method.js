@@ -258,6 +258,7 @@ numberManager.countDigits(number);
 
 // 5.
 console.log('\n5. Password Validator');
+// const password = "CodeMaster@123";
 const password = "CodeMaster@123";
 
 const passwordManager = {
@@ -270,7 +271,29 @@ const passwordManager = {
             }
         }
         console.log('hasUpperCase: ' + this.passRes);
+    },
+    hasLowerCase: function(password) {
+        this.passRes = 'false';
+        for (let i = 0; i < password.length; i++) {
+            let code = password.charCodeAt(i);
+            if (code >= 90 && code <= 122) {
+                this.passRes = 'true';
+            }
+        }
+        console.log('hasLowerCase: ' + this.passRes);
+    },
+    hasNumber: function(password) {
+        this.passRes = 'false';
+        for (let i = 0; i < password.length; i++) {
+            let code = password.charCodeAt(i);
+            if (code >= 48 && code <= 57) {
+                this.passRes = 'true';
+            }
+        }
+        console.log('hasNumber: ' + this.passRes);
     }
 }
 
 passwordManager.hasUpperCase(password);
+passwordManager.hasLowerCase(password);
+passwordManager.hasNumber(password);
