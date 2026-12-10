@@ -258,16 +258,21 @@ numberManager.countDigits(number);
 
 // 5.
 console.log('\n5. Password Validator');
-// const password = "CodeMaster@123";
 const password = "CodeMaster@123";
 
 const passwordManager = {
-    passRes: 'false',
+    passRes: '',
+    hasUpper: '',
+    hasLower: '',
+    hasNum: '',
+    hasSpecial: '',
     hasUpperCase: function(password) {
+        this.passRes = 'false';
         for (let i = 0; i < password.length; i++) {
             let code = password.charCodeAt(i);
             if (code >= 65 && code <= 90) {
                 this.passRes = 'true';
+                break;
             }
         }
         console.log('hasUpperCase: ' + this.passRes);
@@ -276,24 +281,48 @@ const passwordManager = {
         this.passRes = 'false';
         for (let i = 0; i < password.length; i++) {
             let code = password.charCodeAt(i);
-            if (code >= 90 && code <= 122) {
+            if (code >= 97 && code <= 122) {
                 this.passRes = 'true';
+                break;
             }
         }
         console.log('hasLowerCase: ' + this.passRes);
     },
     hasNumber: function(password) {
-        this.passRes = 'false';
+        this.passRes = '';
         for (let i = 0; i < password.length; i++) {
             let code = password.charCodeAt(i);
             if (code >= 48 && code <= 57) {
                 this.passRes = 'true';
+                break;
             }
         }
         console.log('hasNumber: ' + this.passRes);
+    },
+    isStrongPassword: function(password) {
+        this.passRes = '';
+        for (let i = 0; i < password.length; i++) {
+            let code = password.charCodeAt(i);
+            if (code >= 65 && code <= 90) {
+                this.hasUpper = 'true';
+            } else if (code >= 97 && code <= 122) {
+                this.hasLower = 'true';
+            } else if (code >= 48 && code <= 57) {
+                this.hasNum = 'true';
+            } else if (code >= 33 && code <= 47 || code >= 58 && code <= 64 || code >= 91 && code <= 96 || code >= 123 && code <= 126) {
+                this.hasSpecial = 'true';
+            }
+        }
+        if (password.length >= 8 && this.hasUpper && this.hasLower && this.hasNum && this.hasSpecial) {
+            this.passRes = 'true';
+        } else {
+            this.passRes = 'false';
+        }
+        console.log('isStrongPassword: ' + this.passRes);
     }
 }
 
 passwordManager.hasUpperCase(password);
 passwordManager.hasLowerCase(password);
 passwordManager.hasNumber(password);
+passwordManager.isStrongPassword(password);
