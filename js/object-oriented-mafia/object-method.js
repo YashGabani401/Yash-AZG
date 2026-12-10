@@ -196,3 +196,27 @@ const usernameManager = {
 usernameManager.removeSpaces(fullName);
 usernameManager.countCharacters(fullName);
 usernameManager.createUsername(fullName);
+
+// 4.
+console.log('\n4. Number Analyzer');
+const number = 12321;
+
+const numberManager = {
+    numberRes: '',
+    isPrime: function(number) {
+        if (number <= 1) {
+            this.numberRes = 'false'; 
+        } else {
+            this.numberRes = 'true';
+            for (let i = 2; i <= Math.sqrt(number); i++) {
+                if (number % i === 0){
+                    this.numberRes = 'false';
+                    break;
+                }
+            }
+        }
+        console.log('isPrime: ' + this.numberRes);
+    }
+}
+
+numberManager.isPrime(number);
