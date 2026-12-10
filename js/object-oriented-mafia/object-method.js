@@ -240,9 +240,18 @@ const numberManager = {
             this.numberRes += str[i];
         }
         console.log('reverseNumber: ' + this.numberRes);
+    },
+    countDigits: function(number) {
+        this.numberRes = 0;
+        let str = String(number);
+        for (let i = 0; i < str.length; i++) {
+            this.numberRes++;
+        }
+        console.log('countDigits: ' + this.numberRes);
     }
 }
 
 numberManager.isPrime(number);
 numberManager.isPalindrome(number);
 numberManager.reverseNumber(number);
+numberManager.countDigits(number);
