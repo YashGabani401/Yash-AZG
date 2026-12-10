@@ -255,3 +255,22 @@ numberManager.isPrime(number);
 numberManager.isPalindrome(number);
 numberManager.reverseNumber(number);
 numberManager.countDigits(number);
+
+// 5.
+console.log('\n5. Password Validator');
+const password = "CodeMaster@123";
+
+const passwordManager = {
+    passRes: 'false',
+    hasUpperCase: function(password) {
+        for (let i = 0; i < password.length; i++) {
+            let code = password.charCodeAt(i);
+            if (code >= 65 && code <= 90) {
+                this.passRes = 'true';
+            }
+        }
+        console.log('hasUpperCase: ' + this.passRes);
+    }
+}
+
+passwordManager.hasUpperCase(password);
