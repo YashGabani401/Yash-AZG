@@ -161,17 +161,38 @@ const fullName = " Alex Johnson ";
 
 const usernameManager = {
     userRes: '',
+    characterCount: 0,
     removeSpaces: function(fullName) {
         for (let i = 0; i < fullName.length; i++) {
             let char = fullName[i];
             if (char !== ' ') {
                 this.userRes += char;
-            } else if (fullName[i + 1] !== ' ') {
-                this.userRes += ' ';
             }
         }
-        console.log(this.userRes);
+        console.log('removeSpaces: ' + this.userRes);
+    },
+    countCharacters: function(fullName) {
+        this.userRes = '';
+        this.characterCount = 0;
+        for (let i = 0; i < fullName.length; i++) {
+            this.characterCount++;
+        }
+        console.log('countCharacters: ' + this.characterCount);
+    },
+    createUsername: function(fullName) {
+        this.userRes = '';
+        for (let i = 0; i < fullName.length; i++) {
+            let code = fullName.charCodeAt(i);
+            if (code >= 65 && code <= 90) {
+                this.userRes += String.fromCharCode(code + 32);
+            } else if (fullName[i] !== ' ') {
+                this.userRes += fullName[i];
+            }
+        }
+        console.log('createUsername: ' + this.userRes + this.userRes.length);
     }
 }
 
-usernameManager.removeSpaces('removeSpaces: ' + fullName);
+usernameManager.removeSpaces(fullName);
+usernameManager.countCharacters(fullName);
+usernameManager.createUsername(fullName);
