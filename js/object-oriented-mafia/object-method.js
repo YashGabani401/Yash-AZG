@@ -203,7 +203,7 @@ const number = 12321;
 
 const numberManager = {
     numberRes: '',
-    reverseNumber: '',
+    reverse: '',
     isPrime: function(number) {
         if (number <= 1) {
             this.numberRes = 'false'; 
@@ -220,20 +220,29 @@ const numberManager = {
     },
     isPalindrome: function(number) {
         this.numberRes = '';
-        this.reverseNumber = '';
+        this.reverse = '';
         let str = String(number);
         for (let i = str.length-1; i >= 0; i--) {
-            this.reverseNumber += str[i];
+            this.reverse += str[i];
         }
-        console.log(this.reverseNumber)
-        if (str === this.reverseNumber) {
+        
+        if (str === this.reverse) {
             this.numberRes = 'true';
         } else{
             this.numberRes = 'false';
         }
         console.log('isPalindrome: ' + this.numberRes);
+    },
+    reverseNumber: function(number) {
+        this.numberRes = '';
+        let str = String(number);
+        for (let i = str.length-1; i >= 0; i--) {
+            this.numberRes += str[i];
+        }
+        console.log('reverseNumber: ' + this.numberRes);
     }
 }
 
 numberManager.isPrime(number);
 numberManager.isPalindrome(number);
+numberManager.reverseNumber(number);
