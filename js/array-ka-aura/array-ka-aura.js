@@ -161,3 +161,16 @@ for (oddEven of seperateEvenOdd) {
     }
 }
 console.log(`Odd Numbers: ${oddNum}\nEven Numbers: ${evenNum}`);
+
+// 22.
+console.log('\n22. Check if an array is a palindrome.');
+const checkPalindrome = [10, 2, 10];
+
+const reversedArr = [...checkPalindrome].reverse().toString();
+const clonePalindrome = checkPalindrome.toString();
+
+if (reversedArr === clonePalindrome) {
+    console.log("yes, it's a palindrome number");
+} else {
+    console.log("no, it's not a palindrome number");
+}
