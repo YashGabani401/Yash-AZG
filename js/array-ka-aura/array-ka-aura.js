@@ -80,13 +80,20 @@ for (let i = 0; i < countFrequency.length; i++) {
 console.log(totalFrequencyCount);
 
 // 11.
-console.log('\nSort array in ascending order.');
+console.log('\n11. Sort array in ascending order.');
 const ascendingSort = [50, 1, 40, 2, 30, 3, 20, 4, 10, 5];
 
 console.log(ascendingSort.sort((a, b) => a - b));
 
 // 12.
-console.log('\nSort array in descending order.');
+console.log('\n12. Sort array in descending order.');
 const descendingSort = [50, 1, 40, 2, 30, 3, 20, 4, 10, 5];
 
 console.log(descendingSort.sort((a, b) => b - a));
+
+// 13.
+console.log('\n13. Find the second largest element.');
+const findSecLg = [1, 5, 100, 50, 20];
+
+let findAscending = findSecLg.sort((a, b) => a - b);
+console.log(findAscending[findAscending.length-2]);
