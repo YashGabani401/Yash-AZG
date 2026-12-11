@@ -56,3 +56,10 @@ for (let i = reverseArray.length-1; i >= 0; i--) {
     reversedArray.push(reverseArray[i]);
 }
 console.log(reversedArray);
+
+// 9.
+console.log('\nCopy all elements from one array to another.');
+const originalArray = [10, 20, 30, 40, 50];
+
+let copiedArray = Object.assign([], originalArray);
+console.log(copiedArray);
