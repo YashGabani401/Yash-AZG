@@ -10,3 +10,10 @@ console.log('\nFind the sum of all elements in an array.');
 const findSum = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
 console.log(findSum.reduce((a, b) => a + b));
+
+// 3.
+console.log('\nCalculate the average of array elements.');
+const calcAvg = [5, 10, 15, 20, 25];
+
+let calcAvgsum = calcAvg.reduce((a, b) => a + b);
+console.log(calcAvgsum / calcAvg.length);
