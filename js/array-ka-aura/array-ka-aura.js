@@ -84,3 +84,9 @@ console.log('\nSort array in ascending order.');
 const ascendingSort = [50, 1, 40, 2, 30, 3, 20, 4, 10, 5];
 
 console.log(ascendingSort.sort((a, b) => a - b));
+
+// 12.
+console.log('\nSort array in descending order.');
+const descendingSort = [50, 1, 40, 2, 30, 3, 20, 4, 10, 5];
+
+console.log(descendingSort.sort((a, b) => b - a));
