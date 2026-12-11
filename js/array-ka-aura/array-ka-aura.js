@@ -4,3 +4,9 @@ console.log('1.Print all elements of an array.');
 const prtAllEle = [1, 'hello world', true, 2, 'bye world', false, null, '12.07'];
 
 prtAllEle.forEach(i => console.log('-> ' + i));
+
+// 2.
+console.log('\nFind the sum of all elements in an array.');
+const findSum = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+console.log(findSum.reduce((a, b) => a + b));
