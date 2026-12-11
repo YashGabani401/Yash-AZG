@@ -51,5 +51,8 @@ console.log(searchEleIndex);
 console.log('\nReverse an array but without using default method');
 const reverseArray = [100, 90, 80, 70, 60, 50, 40, 30, 20, 10];
 
-let reversedArray = reverseArray.sort((a, b) => a - b);
+let reversedArray = [];
+for (let i = reverseArray.length-1; i >= 0; i--) {
+    reversedArray.push(reverseArray[i]);
+}
 console.log(reversedArray);
