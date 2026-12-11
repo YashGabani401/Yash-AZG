@@ -118,3 +118,10 @@ const toMergeArr2 = [1, 2, 3, 4, 5];
 
 const mergedArr = [...toMergeArr1, ...toMergeArr2];
 console.log(mergedArr);
+
+// 16.
+console.log('\n16. Insert an element at a specific index.');
+const insertEle = ['hello world', 'bye world'];
+
+const addingEle = insertEle[3] = 'good night world';
+console.log(insertEle);
