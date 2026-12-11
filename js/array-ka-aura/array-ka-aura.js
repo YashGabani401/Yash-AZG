@@ -39,3 +39,10 @@ const countTotalEvenOdd = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 let totalOdd = countTotalEvenOdd.filter((i) => i % 2 !== 0).length;
 let totalEven = countTotalEvenOdd.filter((i) => i % 2 === 0).length;
 console.log(`Total Odd: ${totalOdd}\nTotal Even: ${totalEven}`);
+
+// 7.
+console.log('\nSearch an element in an array and return its index.');
+const searchEle = ['hello world', 'bye world', 'good morning world', 'good afternoon world', 'good night world'];
+
+let searchEleIndex = searchEle.findIndex(i => i === 'good night world');
+console.log(searchEleIndex);
