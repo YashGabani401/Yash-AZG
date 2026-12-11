@@ -6,34 +6,34 @@ const prtAllEle = [1, 'hello world', true, 2, 'bye world', false, null, '12.07']
 prtAllEle.forEach(i => console.log('-> ' + i));
 
 // 2.
-console.log('\nFind the sum of all elements in an array.');
+console.log('\n2. Find the sum of all elements in an array.');
 const findSum = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
 console.log(findSum.reduce((a, b) => a + b));
 
 // 3.
-console.log('\nCalculate the average of array elements.');
+console.log('\n3. Calculate the average of array elements.');
 const calcAvg = [5, 10, 15, 20, 25];
 
 let calcAvgsum = calcAvg.reduce((a, b) => a + b);
 console.log(calcAvgsum / calcAvg.length);
 
 // 4.
-console.log('\nFind the largest element in an array.');
+console.log('\n4. Find the largest element in an array.');
 const findLg = [100, 50, 10000, 5000, 0.1];
 
 let ascendingOrder = findLg.sort((a, b) => a - b);
 console.log(ascendingOrder[ascendingOrder.length-1]);
 
 // 5.
-console.log('\nFind the smallest element in an array.');
+console.log('\n5. Find the smallest element in an array.');
 const findSm = [100, 50, 10000, 5000, 0.1];
 
 let descendingOrder = findSm.sort((a, b) => a + b);
 console.log(descendingOrder[descendingOrder.length-1]);
 
 // 6.
-console.log('\nCount total even and odd numbers in an array.');
+console.log('\n6. Count total even and odd numbers in an array.');
 const countTotalEvenOdd = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 let totalOdd = countTotalEvenOdd.filter((i) => i % 2 !== 0).length;
@@ -41,14 +41,14 @@ let totalEven = countTotalEvenOdd.filter((i) => i % 2 === 0).length;
 console.log(`Total Odd: ${totalOdd}\nTotal Even: ${totalEven}`);
 
 // 7.
-console.log('\nSearch an element in an array and return its index.');
+console.log('\n7. Search an element in an array and return its index.');
 const searchEle = ['hello world', 'bye world', 'good morning world', 'good afternoon world', 'good night world'];
 
 let searchEleIndex = searchEle.findIndex(i => i === 'good night world');
 console.log(searchEleIndex);
 
 // 8.
-console.log('\nReverse an array but without using default method');
+console.log('\n8. Reverse an array but without using default method');
 const reverseArray = [100, 90, 80, 70, 60, 50, 40, 30, 20, 10];
 
 let reversedArray = [];
@@ -58,8 +58,23 @@ for (let i = reverseArray.length-1; i >= 0; i--) {
 console.log(reversedArray);
 
 // 9.
-console.log('\nCopy all elements from one array to another.');
+console.log('\n9. Copy all elements from one array to another.');
 const originalArray = [10, 20, 30, 40, 50];
 
 let copiedArray = Object.assign([], originalArray);
 console.log(copiedArray);
+
+// 10.
+console.log('\n10. Count the frequency of a specific element.');
+const countFrequency = [1, 1, 10, 20, 50, 15, 15, 0, 0, 10, 40, 20];
+const totalFrequencyCount = {};
+
+for (let i = 0; i < countFrequency.length; i++) {
+    let ele = countFrequency[i];
+    if (totalFrequencyCount[ele]) {
+        totalFrequencyCount[ele] += 1;
+    } else {
+        totalFrequencyCount[ele] = 1;
+    }
+}
+console.log(totalFrequencyCount);
