@@ -110,3 +110,11 @@ for (ele of removeDuplicates) {
 }
 
 console.log(cleanedDuplicates);
+
+// 15.
+console.log('\n15. Merge two arrays into one array.');
+const toMergeArr1 = [10, 20, 30, 40, 50];
+const toMergeArr2 = [1, 2, 3, 4, 5];
+
+let mergedArr = [...toMergeArr1, ...toMergeArr2];
+console.log(mergedArr);
