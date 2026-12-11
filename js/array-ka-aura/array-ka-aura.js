@@ -125,3 +125,10 @@ const insertEle = ['hello world', 'bye world'];
 
 const addingEle = insertEle[3] = 'good night world';
 console.log(insertEle);
+
+// 17.
+console.log('\n17. Delete an element from a specific index.');
+const deleteEle = ['hello world', 'bye world'];
+
+const removingEle = delete deleteEle[0];
+console.log(deleteEle);
