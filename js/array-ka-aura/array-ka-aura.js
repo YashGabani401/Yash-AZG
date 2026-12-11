@@ -97,3 +97,16 @@ const findSecLg = [1, 5, 100, 50, 20];
 
 let findAscending = findSecLg.sort((a, b) => a - b);
 console.log(findAscending[findAscending.length-2]);
+
+// 14.
+console.log('\n14. Remove duplicate elements from an array.');
+const removeDuplicates = [true, false, null, 1, 'hello world', '2', '3.5', true, false, null, 1, 'hello world', '2', '3.5'];
+let cleanedDuplicates = [];
+
+for (ele of removeDuplicates) {
+    if (!cleanedDuplicates.includes(ele)) {
+        cleanedDuplicates.push(ele);
+    }
+}
+
+console.log(cleanedDuplicates);
