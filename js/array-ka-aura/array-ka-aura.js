@@ -17,3 +17,11 @@ const calcAvg = [5, 10, 15, 20, 25];
 
 let calcAvgsum = calcAvg.reduce((a, b) => a + b);
 console.log(calcAvgsum / calcAvg.length);
+
+// 4.
+console.log('\nFind the largest element in an array.');
+
+const findLg = [100, 50, 10000, 5000, 0.1];
+
+let ascendingOrder = findLg.sort((a, b) => a - b);
+console.log(ascendingOrder[ascendingOrder.length-1]);
