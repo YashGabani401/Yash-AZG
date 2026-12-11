@@ -78,3 +78,9 @@ for (let i = 0; i < countFrequency.length; i++) {
     }
 }
 console.log(totalFrequencyCount);
+
+// 11.
+console.log('\nSort array in ascending order.');
+const ascendingSort = [50, 1, 40, 2, 30, 3, 20, 4, 10, 5];
+
+console.log(ascendingSort.sort((a, b) => a - b));
