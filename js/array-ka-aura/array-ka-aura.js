@@ -20,8 +20,14 @@ console.log(calcAvgsum / calcAvg.length);
 
 // 4.
 console.log('\nFind the largest element in an array.');
-
 const findLg = [100, 50, 10000, 5000, 0.1];
 
 let ascendingOrder = findLg.sort((a, b) => a - b);
 console.log(ascendingOrder[ascendingOrder.length-1]);
+
+// 5.
+console.log('\nFind the smallest element in an array.');
+const findSm = [100, 50, 10000, 5000, 0.1];
+
+let descendingOrder = findSm.sort((a, b) => a + b);
+console.log(descendingOrder[descendingOrder.length-1]);
