@@ -132,3 +132,16 @@ const deleteEle = ['hello world', 'bye world'];
 
 const removingEle = delete deleteEle[0];
 console.log(deleteEle);
+
+// 18.
+console.log('\n18. Find all prime numbers in an array.');
+const findAllPrimeNum = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+const primeNum = findAllPrimeNum.filter(prime => {
+    if (prime % 1 !== 0 || prime <= 1) return false;
+    
+    for (let i = 2; i < prime; i++) {
+        if (prime % i === 0) return false;
+    }
+    return true;
+});
+console.log(primeNum);
