@@ -31,3 +31,11 @@ const findSm = [100, 50, 10000, 5000, 0.1];
 
 let descendingOrder = findSm.sort((a, b) => a + b);
 console.log(descendingOrder[descendingOrder.length-1]);
+
+// 6.
+console.log('\nCount total even and odd numbers in an array.');
+const countTotalEvenOdd = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+let totalOdd = countTotalEvenOdd.filter((i) => i % 2 !== 0).length;
+let totalEven = countTotalEvenOdd.filter((i) => i % 2 === 0).length;
+console.log(`Total Odd: ${totalOdd}\nTotal Even: ${totalEven}`);
