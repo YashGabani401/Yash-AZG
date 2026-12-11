@@ -46,3 +46,10 @@ const searchEle = ['hello world', 'bye world', 'good morning world', 'good after
 
 let searchEleIndex = searchEle.findIndex(i => i === 'good night world');
 console.log(searchEleIndex);
+
+// 8.
+console.log('\nReverse an array but without using default method');
+const reverseArray = [100, 90, 80, 70, 60, 50, 40, 30, 20, 10];
+
+let reversedArray = reverseArray.sort((a, b) => a - b);
+console.log(reversedArray);
