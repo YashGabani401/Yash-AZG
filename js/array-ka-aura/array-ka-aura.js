@@ -167,9 +167,17 @@ console.log('\n20. Rotate array left by one position.');
 const rotateArrLeft = [10, 20, 30, 40];
 
 let firstEle = rotateArrLeft.slice(0, 1);
-rotateArrLeft.shift(0);
+rotateArrLeft.shift();
 const finalRotate = [...rotateArrLeft, ...firstEle];
 console.log(finalRotate);
+
+// 21.
+console.log('\n21. Rotate array right by one position.');
+const rotateArrRight = [10, 20, 30, 40];
+
+let lastEle = rotateArrRight.pop();
+const finalRotate2 = [lastEle, ...rotateArrRight];
+console.log(finalRotate2);
 
 // 22.
 console.log('\n22. Check if an array is a palindrome.');
