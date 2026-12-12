@@ -174,3 +174,12 @@ if (reversedArr === clonePalindrome) {
 } else {
     console.log("no, it's not a palindrome number");
 }
+
+// 23.
+console.log('\n23. Move all zero elements to the end of array.');
+const moveZeroEle = [1, 0, 0, 2, 3, 4];
+
+let zeroEle = moveZeroEle.filter(i => i === 0);
+let noZeroEle = moveZeroEle.filter(i => i !== 0);
+let finalEle = [...noZeroEle, ...zeroEle];
+console.log(finalEle);
