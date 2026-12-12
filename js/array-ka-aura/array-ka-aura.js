@@ -162,6 +162,15 @@ for (oddEven of seperateEvenOdd) {
 }
 console.log(`Odd Numbers: ${oddNum}\nEven Numbers: ${evenNum}`);
 
+// 20.
+console.log('\n20. Rotate array left by one position.');
+const rotateArrLeft = [10, 20, 30, 40];
+
+let firstEle = rotateArrLeft.slice(0, 1);
+rotateArrLeft.shift(0);
+const finalRotate = [...rotateArrLeft, ...firstEle];
+console.log(finalRotate);
+
 // 22.
 console.log('\n22. Check if an array is a palindrome.');
 const checkPalindrome = [10, 2, 10];
@@ -185,7 +194,7 @@ let finalEle = [...noZeroEle, ...zeroEle];
 console.log(finalEle);
 
 // 25.
-console.log('\nFind the element with the highest frequency in array.');
+console.log('\n25. Find the element with the highest frequency in array.');
 const findHighFreqEle = [5, 1, 10, 1, 15, 50, 1, 10, 1];
 const freqCount = {};
 
