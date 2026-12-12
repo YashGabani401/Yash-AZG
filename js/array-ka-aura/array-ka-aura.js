@@ -77,7 +77,7 @@ for (let i = 0; i < countFrequency.length; i++) {
         totalFrequencyCount[ele] = 1;
     }
 }
-console.log(totalFrequencyCount);
+console.log(Object.entries(totalFrequencyCount)[0]);
 
 // 11.
 console.log('\n11. Sort array in ascending order.');
@@ -183,3 +183,17 @@ let zeroEle = moveZeroEle.filter(i => i === 0);
 let noZeroEle = moveZeroEle.filter(i => i !== 0);
 let finalEle = [...noZeroEle, ...zeroEle];
 console.log(finalEle);
+
+// 25.
+console.log('\nFind the element with the highest frequency in array.');
+const findHighFreqEle = [5, 1, 10, 1, 15, 50, 1, 10, 1];
+const freqCount = {};
+
+for (let ele of findHighFreqEle) {
+    if (freqCount[ele]) {
+        freqCount[ele] += 1;
+    } else {
+        freqCount[ele] = 1;
+    }
+}
+console.log(Object.keys(freqCount)[0]);
