@@ -9,28 +9,28 @@ prtAllEle.forEach(i => console.log('-> ' + i));
 console.log('\n2. Find the sum of all elements in an array.');
 const findSum = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
-console.log(findSum.reduce((a, b) => a + b));
+console.log('sum of all elements: ' + findSum.reduce((a, b) => a + b));
 
 // 3.
 console.log('\n3. Calculate the average of array elements.');
 const calcAvg = [5, 10, 15, 20, 25];
 
 let calcAvgsum = calcAvg.reduce((a, b) => a + b);
-console.log(calcAvgsum / calcAvg.length);
+console.log('average of elements: ' + calcAvgsum / calcAvg.length);
 
 // 4.
 console.log('\n4. Find the largest element in an array.');
 const findLg = [100, 50, 10000, 5000, 0.1];
 
 let ascendingOrder = findLg.sort((a, b) => a - b);
-console.log(ascendingOrder[ascendingOrder.length-1]);
+console.log('largest element: ' + ascendingOrder[ascendingOrder.length-1]);
 
 // 5.
 console.log('\n5. Find the smallest element in an array.');
 const findSm = [100, 50, 10000, 5000, 0.1];
 
 let descendingOrder = findSm.sort((a, b) => a + b);
-console.log(descendingOrder[descendingOrder.length-1]);
+console.log('smallest element: ' + descendingOrder[descendingOrder.length-1]);
 
 // 6.
 console.log('\n6. Count total even and odd numbers in an array.');
@@ -45,7 +45,7 @@ console.log('\n7. Search an element in an array and return its index.');
 const searchEle = ['hello world', 'bye world', 'good morning world', 'good afternoon world', 'good night world'];
 
 let searchEleIndex = searchEle.findIndex(i => i === 'good night world');
-console.log(searchEleIndex);
+console.log('element: good night world, index: ' + searchEleIndex);
 
 // 8.
 console.log('\n8. Reverse an array but without using default method');
@@ -96,7 +96,7 @@ console.log('\n13. Find the second largest element.');
 const findSecLg = [1, 5, 100, 50, 20];
 
 let findAscending = findSecLg.sort((a, b) => a - b);
-console.log(findAscending[findAscending.length-2]);
+console.log('second largest element: ' + findAscending[findAscending.length-2]);
 
 // 14.
 console.log('\n14. Remove duplicate elements from an array.');
@@ -108,7 +108,6 @@ for (ele of removeDuplicates) {
         cleanedDuplicates.push(ele);
     }
 }
-
 console.log(cleanedDuplicates);
 
 // 15.
@@ -187,9 +186,9 @@ const reversedArr = [...checkPalindrome].reverse().toString();
 const clonePalindrome = checkPalindrome.toString();
 
 if (reversedArr === clonePalindrome) {
-    console.log("yes, it's a palindrome number");
+    console.log("yes, this array contains palindrome numbers");
 } else {
-    console.log("no, it's not a palindrome number");
+    console.log("no, this array doesn't contains palindrome numbers");
 }
 
 // 23.
@@ -202,9 +201,11 @@ let finalEle = [...noZeroEle, ...zeroEle];
 console.log(finalEle);
 
 // 24.
-console.log('\nFind pair of elements whose sum equals a given number.');
+console.log('\n24. Find pair of elements whose sum equals a given number.');
 const findSumEqualEle = [1, 5, 10, 15, 6, 20, 25, 30];
 let inputNum = 25;
+
+console.log('input number: ' + inputNum);
 
 for (let i = 0; i < findSumEqualEle.length; i++) {
     let ele1 = findSumEqualEle[i];
@@ -228,4 +229,4 @@ for (let ele of findHighFreqEle) {
         freqCount[ele] = 1;
     }
 }
-console.log(Object.keys(freqCount)[0]);
+console.log('highest frequency element: ' + Object.keys(freqCount)[0]);
