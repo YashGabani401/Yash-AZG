@@ -201,6 +201,21 @@ let noZeroEle = moveZeroEle.filter(i => i !== 0);
 let finalEle = [...noZeroEle, ...zeroEle];
 console.log(finalEle);
 
+// 24.
+console.log('\nFind pair of elements whose sum equals a given number.');
+const findSumEqualEle = [1, 5, 10, 15, 6, 20, 25, 30];
+let inputNum = 25;
+
+for (let i = 0; i < findSumEqualEle.length; i++) {
+    let ele1 = findSumEqualEle[i];
+    for (let j = i + 1; j < findSumEqualEle.length; j++) {
+        let ele2 = findSumEqualEle[j];
+        if (ele1 + ele2 === inputNum) {
+            console.log(`pair of element: ${ele1} & ${ele2}`);
+        }
+    }
+}
+
 // 25.
 console.log('\n25. Find the element with the highest frequency in array.');
 const findHighFreqEle = [5, 1, 10, 1, 15, 50, 1, 10, 1];
