@@ -150,3 +150,39 @@ for (let arrVal of data7) {
         }
     }
 }
+
+// 8.
+console.log('\n8. HARD — Object → Array → Object → Array');
+let data8 = {
+    institute: "Add Zero Group",
+    students: [
+        {
+            name: "Rakesh",
+            courses: ["React", "Node", "MongoDB"]
+        },
+        {
+            name: "Megha",
+            courses: ["HTML", "CSS", "JavaScript"]
+        }
+    ]
+};
+
+for (let objVal in data8) {
+    if (Array.isArray(data8[objVal])) {
+        for (let arrVal of data8[objVal]) {
+            if (!Array.isArray(arrVal)) {
+                for (let objVal2 in arrVal) {
+                    if (Array.isArray(arrVal[objVal2])) {
+                        for (let arrVal2 of arrVal[objVal2]) {
+                            console.log(arrVal2);
+                        }
+                    } else {
+                        console.log(arrVal[objVal2]);
+                    }
+                }
+            }
+        }
+    } else {
+        console.log(data8[objVal]);
+    }
+}
