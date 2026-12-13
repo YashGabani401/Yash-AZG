@@ -228,3 +228,64 @@ for (let objVal in data9) {
         console.log(data9[objVal]);
     }
 }
+
+// 10.
+console.log('\n10. VERY HARD — Multi-Level Mixed (Object + Array + Object + Array + Object)');
+let data10 = {
+    university: "Global University",
+    departments: [
+        {
+            deptName: "Computer Science",
+            teachers: [
+                {
+                    name: "Dr. Aman",
+                    subjects: ["OS", "DBMS", "Networking"]
+                },
+                {
+                    name: "Dr. Sara",
+                    subjects: ["AI", "ML"]
+                }
+            ]
+        },
+        {
+            deptName: "Mechanical",
+            teachers: [
+                {
+                    name: "Mr. Raj",
+                    subjects: ["Thermodynamics", "Fluid Mechanics"]
+                }
+            ]
+        }
+    ]
+};
+
+for (let objVal in data10) {
+    if (Array.isArray(data10[objVal])) {
+        for (let arrVal of data10[objVal]) {
+            // console.log(arrVal);
+            for (let objVal2 in arrVal) {
+                if (Array.isArray(arrVal[objVal2])) {
+                    for (let arrVal2 of arrVal[objVal2]) {
+                        if (!Array.isArray(arrVal2)) {
+                            for (let objVal3 in arrVal2) {
+                                if (Array.isArray(arrVal2[objVal3])) {
+                                    for (let arrVal3 of arrVal2[objVal3]) {
+                                        console.log(arrVal3);
+                                    }
+                                } else {
+                                    console.log(arrVal2[objVal3]);
+                                }
+                            }
+                        } else {
+                            console.log(arrVal2);
+                        }
+                    }
+                } else {
+                    console.log(arrVal[objVal2]);
+                }
+            }
+        }
+    } else {
+        console.log(data10[objVal]);
+    }
+}
