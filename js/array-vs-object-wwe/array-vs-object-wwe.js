@@ -66,3 +66,25 @@ for (let arrVal of data4) {
         }
     }
 }
+
+// 5.
+console.log('\n5. MEDIUM — Object With Nested Object');
+let data5 = {
+    username: "dhruv101",
+    email: "test@example.com",
+    address: {
+        city: "Ahmedabad",
+        state: "Gujarat",
+        pincode: 380001
+    }
+};
+
+for (let objVal in data5) {
+    if (typeof data5[objVal] === 'object') {
+        for (let objVal2 in data5[objVal]) {
+            console.log(data5[objVal][objVal2]);
+        }
+    } else {
+        console.log(data5[objVal]);
+    }
+}
