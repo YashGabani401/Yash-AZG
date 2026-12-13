@@ -29,3 +29,20 @@ for (let objVal in data2) {
         }
     }
 }
+
+// 3.
+console.log('\n3. BASIC — Array Inside Object');
+let data3 = {
+    name: "India",
+    languages: ["Hindi", "English", "Gujarati", "Bengali"]
+};
+
+for (let objVal in data3) {
+    if (typeof data3[objVal] !== 'object' && !Array.isArray(data3[objVal])) {
+        console.log(data3[objVal]);
+    } else {
+        for (let arrVal of data3[objVal]) {
+            console.log(arrVal);
+        }
+    }
+}
