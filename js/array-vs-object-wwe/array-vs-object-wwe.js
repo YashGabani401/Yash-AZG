@@ -12,3 +12,20 @@ for (let arrVal of data) {
         console.log(arrVal[objVal]);
     }
 }
+
+// 2.
+console.log('\n2. BASIC — Object with Array');
+let data2 = {
+    name: "Rahul",
+    skills: ["HTML", "CSS", "JavaScript"]
+};
+
+for (let objVal in data2) {
+    if (typeof data2[objVal] !== 'object' && !Array.isArray(data2[objVal])) {
+        console.log(data2[objVal]);
+    } else {
+        for (let arrVal of data2[objVal]) {
+            console.log(arrVal);
+        }
+    }
+}
