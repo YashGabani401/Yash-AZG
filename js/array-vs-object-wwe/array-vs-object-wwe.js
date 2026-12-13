@@ -46,3 +46,23 @@ for (let objVal in data3) {
         }
     }
 }
+
+// 4.
+console.log('\n4. MEDIUM — Array of Objects With Inner Arrays');
+let data4 = [
+    { name: "Aman", marks: [45, 50, 55] },
+    { name: "Sneha", marks: [70, 75, 80] },
+    { name: "Vikram", marks: [60, 62, 65] }
+];
+
+for (let arrVal of data4) {
+    for (let objVal in arrVal) {
+        if (Array.isArray(arrVal[objVal])) {
+            for (let arrVal2 of arrVal[objVal]) {
+                console.log(arrVal2)
+            }
+        } else {
+            console.log(arrVal[objVal]);
+        }
+    }
+}
