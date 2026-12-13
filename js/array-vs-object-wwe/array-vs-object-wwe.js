@@ -186,3 +186,45 @@ for (let objVal in data8) {
         console.log(data8[objVal]);
     }
 }
+
+// 9.
+console.log('\n9. VERY HARD — Deep Nested Structure');
+let data9 = {
+    company: "TechSoft",
+    employees: [
+        {
+            name: "Anil",
+            projects: [
+                { id: 1, title: "E-Commerce App" },
+                { id: 2, title: "CRM Dashboard" }
+            ]
+        },
+        {
+            name: "Reema",
+            projects: [
+                { id: 3, title: "School ERP" },
+                { id: 4, title: "Portfolio Builder" }
+            ]
+        }
+    ]
+};
+
+for (let objVal in data9) {
+    if (Array.isArray(data9[objVal])) {
+        for (let arrVal of data9[objVal]) {
+            for (let objVal2 in arrVal) {
+                if (Array.isArray(arrVal[objVal2])) {
+                    for (let arrVal2 of arrVal[objVal2]) {
+                        for (let objVal3 in arrVal2) {
+                            console.log(arrVal2[objVal3])
+                        }
+                    }
+                } else {
+                    console.log(arrVal[objVal2]);
+                }
+            }
+        }
+    } else {   
+        console.log(data9[objVal]);
+    }
+}
