@@ -88,3 +88,30 @@ for (let objVal in data5) {
         console.log(data5[objVal]);
     }
 }
+
+// 6.
+console.log('\n6. MEDIUM — Array of Objects Containing Objects');
+let data6 = [
+    {
+        name: "Rohan",
+        department: { deptName: "Sales", floor: 2 }
+    },
+    {
+        name: "Priya",
+        department: { deptName: "HR", floor: 4 }
+    }
+];
+
+for (let arrVal of data6) {
+    if (typeof arrVal === 'object') {
+        for (let objVal in arrVal) {
+            if (typeof arrVal[objVal] === 'object') {
+                for (let objVal2 in arrVal[objVal]) {
+                    console.log(arrVal[objVal][objVal2]);
+                }
+            } else {
+                console.log(arrVal[objVal]);
+            }
+        }
+    }
+}
