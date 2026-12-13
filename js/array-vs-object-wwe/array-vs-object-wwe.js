@@ -115,3 +115,38 @@ for (let arrVal of data6) {
         }
     }
 }
+
+// 7.
+console.log('\n7. HARD — Nested Array → Object → Array');
+let data7 = [
+    {
+        category: "Fiction",
+        books: [
+            { title: "Harry Potter" },
+            { title: "Narnia" }
+        ]
+    },
+    {
+        category: "Science",
+        books: [
+            { title: "Brief History of Time" },
+            { title: "Cosmos" }
+        ]
+    }
+];
+
+for (let arrVal of data7) {
+    if (typeof arrVal === 'object') {
+        for (let objVal in arrVal) {
+            if (Array.isArray(arrVal[objVal])) {
+                for (let arrVal2 of arrVal[objVal]) {
+                    for (let objVal2 in arrVal2) {
+                        console.log(arrVal2[objVal2])
+                    }
+                }
+            } else {
+                console.log(arrVal[objVal]);
+            }
+        }
+    }
+}
