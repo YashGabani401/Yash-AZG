@@ -234,22 +234,27 @@
 
         // 4.
         console.log('\n4. Print "Welcome to JavaScript" after 3 seconds using setTimeout.');
-        setTimeout(() => {
-            console.log('Welcome to JavaScript');
-        }, 3000);
+        // UNCOMMENT
+        console.log('UNCOMMENT');
+        // setTimeout(() => {
+        //     console.log('Welcome to JavaScript');
+        // }, 3000);
 
         // 5.
         console.log('\n5 Print numbers from 1 to 10 using setInterval and stop it at 10.');
         let count = 1;
-        let counting = setInterval(() => {
-            console.log(count);
-            count++;
+        
+        // UNCOMMENT
+        console.log('UNCOMMENT');
+        // let counting = setInterval(() => {
+        //     console.log(count);
+        //     count++;
 
-            if (count === 11) {
-                console.log('Time Stopped');
-                clearInterval(counting);
-            }
-        }, 1000);
+        //     if (count === 11) {
+        //         console.log('Time Stopped');
+        //         clearInterval(counting);
+        //     }
+        // }, 1000);
 
         // 6.
         console.log('\n 6. Print the current date in DD/MM/YYYY format.');
@@ -268,6 +273,61 @@
 
         let currentAge = year - extractYear;
         console.log(currentAge);
+
+                            // 6. array
+        console.log('\n                                     6. Array');
+        // 1.
+        console.log('1. Create an array of 5 fruits. Add, remove, update values.');
+        const fruits = ['apple', 'mango', 'pineapple', 'strawberry', 'banana'];
+
+        console.log('default:');
+        for (let fruit of fruits) {
+            console.log(fruit);
+        }
+
+        console.log('\n' + 'added - watermelon');
+        fruits.push('watermelon');
+        for (let fruit of fruits) {
+            console.log(fruit);
+        }
+
+        console.log('\n' + 'removed - apple');
+        fruits.shift();
+        for (let fruit of fruits) {
+            console.log(fruit);
+        }
+
+        console.log('\n' + 'updated - mango to grape');
+        fruits.splice(0, 1, 'grape');
+        for (let fruit of fruits) {
+            console.log(fruit);
+        }
+
+        // 2.
+        console.log('\nFind sum & average of 10 numbers in an array.');
+        const findSumAverage = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+        let sumRes = findSumAverage.reduce((a, b) => a + b);
+        let avgRes = sumRes/findSumAverage.length;
+        console.log('sum: ' + sumRes, '\n' + 'average: ' + avgRes);
+
+        // 3.
+        console.log('\nReverse an array without using `reverse()`.');
+        const reverseArr = [1, 2, 3];
+        const reverseRes = [];
+
+        for (let i = reverseArr.length-1; i >= 0; i--) {
+            let ele = reverseArr[i];
+            reverseRes.push(ele);
+        }
+        console.log(reverseRes);
+
+        // 4.
+        console.log('\nExtract even numbers using `filter()`.');
+        const extractEven = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+        let evenRes = extractEven.filter(i => i % 2 === 0);
+        console.log(evenRes);
         </script>
 </body>
 </html>
