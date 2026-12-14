@@ -8,8 +8,16 @@ let data = [
 ];
 
 for (let arrVal of data) {
-    for (let objVal in arrVal) {
-        console.log(arrVal[objVal]);
+    if (typeof arrVal === 'object' && !Array.isArray(arrVal)) {
+        for (let objVal in arrVal) {
+            console.log(arrVal[objVal]);
+        }
+    } else if (Array.isArray(arrVal)) {
+        for (let arrVal2 of arrVal) {
+            console.log(arrVal2);
+        }
+    } else {
+        console.log(arrVal);
     }
 }
 
@@ -21,12 +29,16 @@ let data2 = {
 };
 
 for (let objVal in data2) {
-    if (typeof data2[objVal] !== 'object' && !Array.isArray(data2[objVal])) {
-        console.log(data2[objVal]);
-    } else {
+    if (typeof data2[objVal] === 'object' && !Array.isArray(data2[objVal])) {
+        for (let objVal2 in data2[objVal]) {
+            console.log(data2[objVal][objVal2]);
+        }
+    } else if (Array.isArray(data2[objVal])) {
         for (let arrVal of data2[objVal]) {
             console.log(arrVal);
         }
+    } else {
+        console.log(data2[objVal]);
     }
 }
 
@@ -38,12 +50,16 @@ let data3 = {
 };
 
 for (let objVal in data3) {
-    if (typeof data3[objVal] !== 'object' && !Array.isArray(data3[objVal])) {
-        console.log(data3[objVal]);
-    } else {
+    if (typeof data3[objVal] === 'object' && !Array.isArray(data3[objVal])) {
+        for (let objVal2 in data3[objVal]) {
+            console.log(data3[objVal][objVal2]);
+        }
+    } else if (Array.isArray(data3[objVal])) {
         for (let arrVal of data3[objVal]) {
             console.log(arrVal);
         }
+    } else {
+        console.log(data3[objVal]);
     }
 }
 
@@ -56,14 +72,22 @@ let data4 = [
 ];
 
 for (let arrVal of data4) {
-    for (let objVal in arrVal) {
-        if (Array.isArray(arrVal[objVal])) {
-            for (let arrVal2 of arrVal[objVal]) {
-                console.log(arrVal2)
+    if (typeof arrVal === 'object' && !Array.isArray(arrVal)) {
+        for (let objVal in arrVal) {
+            if (Array.isArray(arrVal[objVal])) {
+                for (let arrVal2 of arrVal[objVal]) {
+                    console.log(arrVal2)
+                }
+            } else {
+                console.log(arrVal[objVal]);
             }
-        } else {
-            console.log(arrVal[objVal]);
         }
+    } else if (Array.isArray(arrVal)) {
+        for (let arrVal3 of arrVal) {
+            console.log(arrVal3);
+        }
+    } else {
+        console.log(arrVal);
     }
 }
 
@@ -80,9 +104,13 @@ let data5 = {
 };
 
 for (let objVal in data5) {
-    if (typeof data5[objVal] === 'object') {
+    if (typeof data5[objVal] === 'object' && !Array.isArray(data5[objVal])) {
         for (let objVal2 in data5[objVal]) {
             console.log(data5[objVal][objVal2]);
+        }
+    } else if (Array.isArray(data5[objVal])) {
+        for (let arrVal of data5[objVal]) {
+            console.log(arrVal);
         }
     } else {
         console.log(data5[objVal]);
@@ -103,7 +131,7 @@ let data6 = [
 ];
 
 for (let arrVal of data6) {
-    if (typeof arrVal === 'object') {
+    if (typeof arrVal === 'object' && !Array.isArray(arrVal)) {
         for (let objVal in arrVal) {
             if (typeof arrVal[objVal] === 'object') {
                 for (let objVal2 in arrVal[objVal]) {
@@ -113,6 +141,12 @@ for (let arrVal of data6) {
                 console.log(arrVal[objVal]);
             }
         }
+    } else if (Array.isArray(arrVal)) {
+        for (let arrVal2 of arrVal) {
+            console.log(arrVal2);
+        }
+    } else {
+        console.log(arrVal);
     }
 }
 
@@ -136,7 +170,7 @@ let data7 = [
 ];
 
 for (let arrVal of data7) {
-    if (typeof arrVal === 'object') {
+    if (typeof arrVal === 'object' && !Array.isArray(arrVal)) {
         for (let objVal in arrVal) {
             if (Array.isArray(arrVal[objVal])) {
                 for (let arrVal2 of arrVal[objVal]) {
@@ -148,6 +182,12 @@ for (let arrVal of data7) {
                 console.log(arrVal[objVal]);
             }
         }
+    } else if (Array.isArray(arrVal)) {
+        for (let arrVal2 of arrVal) {
+            console.log(arrVal2);
+        }
+    } else {
+        console.log(arrVal);
     }
 }
 
@@ -181,6 +221,10 @@ for (let objVal in data8) {
                     }
                 }
             }
+        }
+    } else if (typeof data8[objVal] === 'object' && !Array.isArray(data8[objVal])) {
+        for (let objVal3 in data8[objVal]) {
+            console.log(data8[objVal][objVal3]);
         }
     } else {
         console.log(data8[objVal]);
@@ -224,7 +268,11 @@ for (let objVal in data9) {
                 }
             }
         }
-    } else {   
+    } else if (typeof data9[objVal] === 'object' && !Array.isArray(data9[objVal])) {
+        for (let objVal3 in data9[objVal]) {
+            console.log(data9[objVal][objVal3]);
+        }
+    } else {
         console.log(data9[objVal]);
     }
 }
@@ -262,7 +310,6 @@ let data10 = {
 for (let objVal in data10) {
     if (Array.isArray(data10[objVal])) {
         for (let arrVal of data10[objVal]) {
-            // console.log(arrVal);
             for (let objVal2 in arrVal) {
                 if (Array.isArray(arrVal[objVal2])) {
                     for (let arrVal2 of arrVal[objVal2]) {
@@ -284,6 +331,10 @@ for (let objVal in data10) {
                     console.log(arrVal[objVal2]);
                 }
             }
+        }
+    } else if (typeof data10[objVal] === 'object' && !Array.isArray(data10[objVal])) {
+        for (let objVal4 in data10[objVal]) {
+            console.log(data10[objVal][objVal4]);
         }
     } else {
         console.log(data10[objVal]);
