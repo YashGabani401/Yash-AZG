@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page | Amul</title>
+
+    <!-- ===== bootstrap ===== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css"
+        integrity="sha512-ZuV2yPmu5OcwTgfUHURSM2QYEMPA9UIPpMr/U9gJEdRB+1VcCJaUc/GJrO9WwZVNR3JB7mgzkRtRwor+BcaPAA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- ===== Custom Style Sheet ===== -->
+     <link rel="stylesheet" href="./assets/css/common.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="calc.html">Amul</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="register.html">Register</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="calc.html">Production Calculator</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="py-5">
+        <div class="container">
+            <div class="flex justify-content-center row text-center w-50">
+                <h1>Generate User Id</h1>
+                <form id="generateIdForm">
+                    <input type="text" class="px-2" name="userName" minlength="3" maxlength="32" placeholder="Enter Your Name">
+                    <button type="submit" class="btn btn-primary">Generate</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            let generateIdForm = document.getElementById('generateIdForm');
+
+            generateIdForm.addEventListener('submit', (e) => manageUserId(e, generateIdForm));
+        }); 
+
+        function manageUserId(e, generateIdForm) {
+            e.preventDefault();
+            
+            const formData = new FormData(generateIdForm);
+            const data = Object.fromEntries(formData.entries());
+            
+            let userName = data.userName;
+            
+            if (userName) {
+                let randomUserName = randomUserNameGen();
+                userName += randomUserName;
+                window.location.href = `calc.html?user=${encodeURIComponent(userName)}`;
+            }
+        }
+
+        function randomUserNameGen() {
+            let result = '';
+            let randomNum = Math.ceil(Math.random() * 999);
+            let randomSpecialChars = ["_", ".", "-"];
+            let char = randomSpecialChars[Math.floor(Math.random() * randomSpecialChars.length)];
+            
+            result += char;
+            result += randomNum;
+
+            const msg = result;
+            return msg;
+        }
+    </script>
+</body>
+</html>

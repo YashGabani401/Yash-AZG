@@ -1,0 +1,5 @@
+                                        /* ===== Custom Style Sheet ===== */
+#possibleText,
+#notPossibleText {
+    display: none;
+}
