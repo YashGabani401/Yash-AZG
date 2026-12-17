@@ -32,17 +32,17 @@
     </div>
 
     <script>
+        function manageUserId(e, generateIdForm) {
+            e.preventDefault();
+            const formData = new FormData(generateIdForm);
+            const data = Object.fromEntries(formData.entries());
+
+            const userName = data.userName;
+            console.log(userName);
+        }
+
         window.addEventListener('load', function() {
             let generateIdForm = document.getElementById('generateIdForm');
-
-            function manageUserId(e, generateIdForm) {
-                e.preventDefault();
-
-                const formData = new FormData(generateIdForm);
-                const data = Object.fromEntries(formData.entries());
-
-                console.log(data);
-            }
 
             generateIdForm.addEventListener('submit', (e) => manageUserId(e, generateIdForm));
         });
