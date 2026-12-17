@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amul | Daily Dairy Production Calculator</title>
+
+    <!-- ===== Bootstrap ===== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css"
+        integrity="sha512-ZuV2yPmu5OcwTgfUHURSM2QYEMPA9UIPpMr/U9gJEdRB+1VcCJaUc/GJrO9WwZVNR3JB7mgzkRtRwor+BcaPAA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- ===== Custom Styles ===== -->
+</head>
+
+<body>
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h1 class="card-title">Dairy Production Calculator</h1>
+                        </div>
+                        <div class="card-body">
+                            <form id="milkForm" class="my-4">
+                                <div class="d-flex align-items-end gap-3">
+                                    <div class="w-100">
+                                        <label class="form-label" for="">Milk <span
+                                                class="text-muted">(ltr)</span></label>
+                                        <input type="text" placeholder="min: 0.5ltr"
+                                            class="form-control form-control-lg" name="milk">
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-primary text-nowrap btn-lg" type="submit">Add
+                                            Milk</button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div class="mt-5" id="productionPart" style="display: none;">
+                                <h3>Production</h3>
+                                <form id="productionForm">
+                                    <div class="row gy-3">
+                                        <div class="col-6">
+                                            <input type="text" placeholder="Buttermilk(L)" class="form-control"
+                                                name="buttermilk">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="text" placeholder="Malai(Kg)" class="form-control"
+                                                name="malai">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="text" placeholder="Butter(Kg)" class="form-control"
+                                                name="butter">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="text" placeholder="Ghee(Kg)" class="form-control" name="ghee">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="text" placeholder="Cheese(Kg)" class="form-control"
+                                                name="cheese">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="text" placeholder="Paneer(Kg)" class="form-control"
+                                                name="paneer">
+                                        </div>
+                                    </div>
+                                    <button class="mt-3 btn btn-primary text-nowrap" type="submit">Calc
+                                        Production</button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let milkByUser = null;
+        let requiredMilk = 0;
+
+        function manageMilkFromUser(e, milkFormEle, productionPartEle) {
+            e.preventDefault();
+
+            const formData = new FormData(milkFormEle);
+            const data = Object.fromEntries(formData.entries());
+
+            const milk = Number(data.milk);
+            if (milk && milk >= 0.5) {
+                milkByUser = milk;
+                productionPartEle.style.display = "block";
+            } else {
+                productionPartEle.style.display = "none";
+            }
+
+        }
+
+        function manageProduction(e, productionFormEle) {
+            e.preventDefault();
+            const formData = new FormData(productionFormEle);
+            const data = Object.fromEntries(formData.entries());
+
+            const requiredMilkSchema = {
+                buttermilk: 0.5,
+                malai: 10,
+                butter: 20,
+                ghee: 25,
+                cheese: 12,
+                paneer: 8,
+            }
+
+            for (const item in data) {
+                const quantity = Number(data[item]);
+                if (quantity && quantity >= 1) requiredMilk += requiredMilkSchema[item] * quantity;
+            }
+
+            const result = milkByUser && milkByUser > requiredMilk;
+            if (result) {
+                productionFormEle.after('Production Possible');
+            } else {
+                productionFormEle.after('Production Is Not Possible');
+            }
+        }
+
+        window.addEventListener("load", function () {
+            const milkFormEle = document.getElementById("milkForm");
+            const productionFormEle = document.getElementById("productionForm");
+            const productionPartEle = document.getElementById("productionPart");
+
+            milkFormEle.addEventListener("submit", (e) => manageMilkFromUser(e, milkFormEle, productionPartEle));
+
+            productionFormEle.addEventListener("submit", (e) => manageProduction(e, productionFormEle));
+        });
+    </script>
+</body>
+
+</html>
