@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page | Amul</title>
+
+    <!-- ===== bootstrap ===== -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css"
+        integrity="sha512-ZuV2yPmu5OcwTgfUHURSM2QYEMPA9UIPpMr/U9gJEdRB+1VcCJaUc/GJrO9WwZVNR3JB7mgzkRtRwor+BcaPAA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <style>
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="py-5">
+        <div class="container">
+            <div class="flex justify-content-center row text-center w-50">
+                <h1>Generate User Id</h1>
+                <form id="generateIdForm">
+                    <input type="text" name="userName" placeholder="Enter Your Name">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            let generateIdForm = document.getElementById('generateIdForm');
+
+            function manageUserId(e, generateIdForm) {
+                e.preventDefault();
+
+                const formData = new FormData(generateIdForm);
+                const data = Object.fromEntries(formData.entries());
+
+                console.log(data);
+            }
+
+            generateIdForm.addEventListener('submit', (e) => manageUserId(e, generateIdForm));
+        });
+    </script>
+</body>
+</html>
