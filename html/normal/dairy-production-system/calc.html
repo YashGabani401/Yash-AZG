@@ -131,11 +131,12 @@
             }
 
             const result = milkByUser && milkByUser > requiredMilk;
-            console.log(milkByUser, requiredMilk)
             if (result) {
+                notPossibleTextEle.style.display = 'none';
                 possibleTextEle.style.display = 'block';
             } else {
-                notPossibleTextEle.style.display = 'block'
+                possibleTextEle.style.display = 'none';
+                notPossibleTextEle.style.display = 'block';
             }
         }
 
