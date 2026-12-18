@@ -39,10 +39,10 @@
                     </ul>
                     <ul class="d-flex gap-2">
                         <li>
-                            <a class="nav-link fw-bold">Username: <span class="fw-normal" id="userName">Guest</span></a>
+                            <a class="nav-link fw-bold">Username: <span class="fw-normal" id="userName">Guest</span>(ID: <span class="fw-normal" id="userId">None</span></a>
                         </li>
                         <li>
-                            <a class="nav-link fw-bold">Milk Balance: <span class="fw-normal" id="milkbalance">0</span></a>
+                            <a class="nav-link fw-bold">Current Milk Balance: <span class="fw-normal" id="milkbalance">0</span></a>
                         </li>
                     </ul>
                 </div>
@@ -129,14 +129,24 @@
         let milkRequiredEle = document.getElementById('milkRequired');
 
         let userNameEle = document.getElementById('userName');
+        let userIdEle = document.getElementById('userId')
+
         let params = new URLSearchParams(window.location.search);
         let userName = params.get("user");
-
+        let userId = params.get('id')
+        
         if (userName) {
-            userNameEle.innerText = (`${userName},`);
+            userNameEle.innerText = (`${userName} `);
         } else {
-            userNameEle.innerHTML = 'Guest';
+            userNameEle.innerHTML = 'Guest,';
         }
+
+        if (userId) {
+            userIdEle.innerText = (`${userId}),`);
+        } else {
+            userIdEle.innerText = 'None,';
+        }
+
 
         let milkbalanceEle = document.getElementById('milkbalance');
 
