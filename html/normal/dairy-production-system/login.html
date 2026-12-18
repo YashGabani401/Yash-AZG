@@ -16,7 +16,7 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg bg-primary bg-gradient">
+        <nav class="navbar navbar-expand-lg bg-primary bg-gradient navbar-dark">
             <div class="container-fluid">
                 <a class="navbar-brand" href="calc.html">Amul</a>
 
@@ -46,9 +46,9 @@
             <div class="container">
                 <div class="flex justify-content-center row text-center w-50">
                     <h1 class="mb-3">Log into Amul</h1>
-                    <form id="generateIdForm">
-                        <input type="text" class="px-2" name="userName" minlength="3" maxlength="32" placeholder="Enter Your Name"><br><br>
-                        <input type="text" class="px-2" name="userName" minlength="3" maxlength="32" placeholder="Enter Your ID"><br><br>
+                    <form id="logInForm">
+                        <input type="text" class="px-2" name="inputName" minlength="3" maxlength="32" placeholder="Enter Your Name"><br><br>
+                        <input type="text" class="px-2" name="inputId" minlength="7" maxlength="7" placeholder="Enter Your ID"><br><br>
                         <button type="submit" class="btn btn-primary">Log In</button>
                     </form>
                 </div>
@@ -60,33 +60,24 @@
     <link rel="stylesheet" href="./assets/plugins/bootstrap/js/bootstrap.bundle.min.js">
 
     <script>
-        function manageUserId(e, generateIdForm) {
+        let params = new URLSearchParams(window.location.search);
+        let userName = params.get("user");
+        let userId = params.get('id');
+
+        function manageUserLogin(e, logInForm) {
             e.preventDefault();
             
-            const formData = new FormData(generateIdForm);
+            const formData = new FormData(logInForm);
             const data = Object.fromEntries(formData.entries());
             
-            let userName = data.userName;
+            let inputName = data.inputName;
+            let inputId = data.inputId;
+
+            let loginCheck = userName.toLowerCase() === inputName.toLowerCase() && userId.toLowerCase() === inputId.toLowerCase();
             
-            if (userName) {
-                let randomUserId = randomUserNameGen();
-                // random userId
-                userId = randomUserId;
+            if (loginCheck) {
                 window.location.href = `calc.html?user=${encodeURIComponent(userName)}&id=${encodeURIComponent(userId)}`;
             }
-        }
-
-        function randomUserNameGen() {
-            let result = '';
-            let randomNum = Math.ceil(Math.random() * 999);
-            let randomChar = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
-            let char = randomChar[Math.floor(Math.random() * randomChar.length)] + randomChar[Math.floor(Math.random() * randomChar.length)] + randomChar[Math.floor(Math.random() * randomChar.length)];
-            
-            result += char;
-            result += (`-${randomNum}`);
-
-            const msg = result;
-            return msg;
         }
 
         function register() {
@@ -94,9 +85,9 @@
         }
 
         window.addEventListener('load', function() {
-            let generateIdForm = document.getElementById('generateIdForm');
+            let logInForm = document.getElementById('logInForm');
 
-            generateIdForm.addEventListener('submit', (e) => manageUserId(e, generateIdForm));
+            logInForm.addEventListener('submit', (e) => manageUserLogin(e, logInForm));
         }); 
     </script>
 </body>

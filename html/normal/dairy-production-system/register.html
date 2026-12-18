@@ -16,7 +16,7 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg bg-primary bg-gradient">
+        <nav class="navbar navbar-expand-lg bg-primary bg-gradient navbar-dark">
             <div class="container-fluid">
                 <a class="navbar-brand" href="calc.html">Amul</a>
 
@@ -71,7 +71,6 @@
             
             if (userName) {
                 let randomUserId = randomUserNameGen();
-                // random userId
                 userId = randomUserId;
                 window.location.href = `calc.html?user=${encodeURIComponent(userName)}&id=${encodeURIComponent(userId)}`;
             }

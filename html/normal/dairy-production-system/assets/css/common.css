@@ -1,4 +1,11 @@
                                         /* ===== Custom Style Sheet ===== */
+/* ===== root variables ===== */
+:root {
+   --color-white: #ffffff;
+   --color-blue: #3b89fd;
+}
+
+/* ===== common ===== */
 * {
    box-sizing: border-box;
    margin: 0;
@@ -7,4 +14,10 @@
 
 li {
    list-style: none;
+}
+
+/* ===== hover ===== */
+button:hover {
+   background-color: var(--color-white) !important;
+   color: var(--color-blue) !important;
 }
