@@ -37,9 +37,12 @@
                             <a class="nav-link active" aria-current="page" href="calc.html">Production Calculator</a>
                         </li>
                     </ul>
-                    <ul>
+                    <ul class="d-flex gap-2">
                         <li>
-                            <p class="fw-bold">Welcome, <span id="userName">Guest!</span></p>
+                            <a class="nav-link fw-bold">Username: <span class="fw-normal" id="userName">Guest</span></a>
+                        </li>
+                        <li>
+                            <a class="nav-link fw-bold">Milk Balance: <span class="fw-normal" id="milkbalance">0</span></a>
                         </li>
                     </ul>
                 </div>
@@ -130,10 +133,12 @@
         let userName = params.get("user");
 
         if (userName) {
-            userNameEle.innerText = (`${userName}!`);
+            userNameEle.innerText = (`${userName},`);
         } else {
-            userNameEle.innerHTML = 'Guest!';
+            userNameEle.innerHTML = 'Guest';
         }
+
+        let milkbalanceEle = document.getElementById('milkbalance');
 
         function manageMilkFromUser(e, milkFormEle, productionPartEle) {
             e.preventDefault();
@@ -147,6 +152,10 @@
                 productionPartEle.style.display = "block";
             } else {
                 productionPartEle.style.display = "none";
+            }
+
+            if (milkByUser) {
+                milkbalanceEle.innerText = milkByUser;
             }
         }
 
