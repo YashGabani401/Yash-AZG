@@ -18,6 +18,7 @@
     <header>
         <nav class="navbar navbar-expand-lg bg-primary bg-gradient navbar-dark">
             <div class="container-fluid">
+                <!-- ===== brand name ===== -->
                 <a class="navbar-brand" href="calc.html">Amul</a>
 
                 <!-- ===== hamburger for mobile ===== -->
@@ -27,11 +28,14 @@
                 </button>
             
                 <div class="collapse navbar-collapse" id="mainNavbar">
+                    <!-- ===== calculation page ===== -->
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
                             <a class="nav-link" aria-current="page" href="calc.html">Production Calculator</a>
                         </li>
                     </ul>
+
+                    <!-- ===== register button ===== -->
                     <button onclick="register()" type="button" id="register" class="btn btn-sm text-white btn-glass border border-white border-opacity-25 px-3 py-2 d-inline-flex align-items-center gap-2">
                         <i class="fas fa-user-plus"></i>
                         <span>Register</span>
@@ -42,6 +46,7 @@
     </header>
 
     <main>
+        <!-- ===== log in form ==== -->
         <div class="py-5">
             <div class="container">
                 <div class="flex justify-content-center row text-center">
@@ -63,16 +68,19 @@
         let params = new URLSearchParams(window.location.search);
         let userName = params.get("user");
         let userId = params.get('id');
-
+        
+        // ===== log in function =====
         function manageUserLogin(e, logInForm) {
             e.preventDefault();
-            
+
+            // ===== store form data =====
             const formData = new FormData(logInForm);
             const data = Object.fromEntries(formData.entries());
             
             let inputName = data.inputName;
             let inputId = data.inputId;
 
+            // ===== validate user details =====
             let loginCheck = userName.toLowerCase() === inputName.toLowerCase() && userId.toLowerCase() === inputId.toLowerCase();
             
             if (loginCheck) {
