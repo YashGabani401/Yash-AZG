@@ -146,14 +146,14 @@
             const formData = new FormData(milkFormEle);
             const data = Object.fromEntries(formData.entries());
 
-            const milk = Number(data.milk);
+            let milk = Number(data.milk);
             if (milk && milk >= 0.5) {
-                milkByUser = milk;
+                milkByUser += milk;
                 productionPartEle.style.display = "block";
             } else {
                 productionPartEle.style.display = "none";
             }
-
+            
             if (milkByUser) {
                 milkbalanceEle.innerText = milkByUser;
             }
@@ -179,16 +179,20 @@
                 if (quantity && quantity >= 1) requiredMilk += requiredMilkSchema[item] * quantity;
             }
 
-            const result = milkByUser && milkByUser > requiredMilk;
-            let remainingMilk = milkByUser - requiredMilk;
-            remainingMilkEle.innerText = remainingMilk;
-            milkRequired = requiredMilk - milkByUser;
-            milkRequiredEle.innerText = milkRequired;
+            const result = milkByUser && milkByUser >= requiredMilk;    
             
             if (result) {
+                let remainingMilk = milkByUser - requiredMilk;
+                remainingMilkEle.innerText = remainingMilk;
+                
                 notPossibleTextEle.style.display = 'none';
                 possibleTextEle.style.display = 'block';
+                milkByUser = remainingMilk;
+                milkbalanceEle.innerText = milkByUser;
             } else {
+                milkRequired = requiredMilk - milkByUser;
+                milkRequiredEle.innerText = milkRequired;
+
                 possibleTextEle.style.display = 'none';
                 notPossibleTextEle.style.display = 'block';
             }
