@@ -7,9 +7,10 @@
     <title>Amul | Daily Dairy Production Calculator</title>
 
     <!-- ===== Bootstrap ===== -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css"
-        integrity="sha512-ZuV2yPmu5OcwTgfUHURSM2QYEMPA9UIPpMr/U9gJEdRB+1VcCJaUc/GJrO9WwZVNR3JB7mgzkRtRwor+BcaPAA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="./assets/plugins/bootstrap/css/bootstrap.min.css">
+
+    <!-- ===== font-awesome ===== -->
+    <link rel="stylesheet" href="./assets/plugins/fontawesome/css/all.min.css">
 
     <!-- ===== Custom Style Sheet ===== -->
      <link rel="stylesheet" href="./assets/css/common.css">
@@ -19,10 +20,11 @@
 
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <nav class="navbar navbar-expand-lg bg-primary bg-gradient text-white">
             <div class="container-fluid">
                 <a class="navbar-brand" href="calc.html">Amul</a>
 
+                <!-- ===== hamburger for mobile ===== -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
                     aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -31,20 +33,38 @@
                 <div class="collapse navbar-collapse" id="mainNavbar">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" href="register.html">Register</a>
-                        </li>
-                        <li class="nav-item">
                             <a class="nav-link active" aria-current="page" href="calc.html">Production Calculator</a>
                         </li>
                     </ul>
-                    <ul class="d-flex gap-2">
-                        <li>
-                            <a class="nav-link fw-bold">Username: <span class="fw-normal" id="userName">Guest</span>(ID: <span class="fw-normal" id="userId">None</span></a>
-                        </li>
-                        <li>
-                            <a class="nav-link fw-bold">Current Milk Balance: <span class="fw-normal" id="milkbalance">0</span></a>
-                        </li>
+                    <ul class="d-flex gap-4 d-none" id="logOutNav">
+                        <div>
+                            <li>
+                                <a class="nav-link">User: <span id="userName">Guest</span>(ID: <span id="userId">Invalid)</span></a>
+                            </li>
+                            <li class="badge rounded-pill fw-normal bg-white bg-opacity-25 text-left">
+                                <a class="nav-link">Saved Milk Balance: <span id="milkbalance">0 Ltr</span></a>
+                            </li>
+                        </div>
+
+                        <div>
+                            <!-- log out -->
+                            <button onclick="logOut()" type="button" id="logOut" class="btn btn-sm text-white bg-white bg-opacity-10 border border-white border-opacity-25 px-3 py-2 d-inline-flex align-items-center gap-2">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Log Out</span>
+                            </button>
+                        </div>
                     </ul>
+                    <!-- register -->
+                    <button onclick="register()" type="button" id="register" class="btn btn-sm text-white bg-white bg-opacity-10 border border-white border-opacity-25 px-3 py-2 d-inline-flex align-items-center gap-2">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Register</span>
+                    </button>
+
+                    <!-- log in -->
+                    <button onclick="logIn()" type="button" id="logIn" class="btn btn-sm text-white bg-white bg-opacity-10 border border-white border-opacity-25 px-3 py-2 d-inline-flex align-items-center gap-2">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Login</span>
+                    </button>
                 </div>
             </div>
         </nav>
@@ -63,13 +83,13 @@
                                 <form id="milkForm" class="my-4">
                                     <div class="d-flex align-items-end gap-3">
                                         <div class="w-100">
-                                            <label class="form-label" for="">Milk <span
-                                                    class="text-muted">(ltr)</span></label>
-                                            <input type="text" placeholder="min: 0.5ltr"
-                                                class="form-control form-control-lg" name="milk">
+                                            <label class="form-label fw-bold" for="">Milk <span
+                                                    class="text-muted">(Ltr)</span></label>
+                                            <input type="text" placeholder="min: 0.5 Ltr"
+                                                class="form-control" name="milk">
                                         </div>
                                         <div>
-                                            <button class="btn btn-primary text-nowrap btn-lg" type="submit">Add
+                                            <button class="btn btn-primary text-nowrap" type="submit">Add
                                                 Milk</button>
                                         </div>
                                     </div>
@@ -118,16 +138,21 @@
         </section>
     </main>
 
+    <!-- ===== bootstrap ===== -->
+    <link rel="stylesheet" href="./assets/plugins/bootstrap/js/bootstrap.bundle.min.js">
+
     <script>
         let milkByUser = null;
         let requiredMilk = 0;
         let milkRequired = 0;
 
+        // feedback text on calcution
         let possibleTextEle = document.getElementById('possibleText');
         let notPossibleTextEle = document.getElementById('notPossibleText');
         let remainingMilkEle = document.getElementById('remainingMilk');
         let milkRequiredEle = document.getElementById('milkRequired');
 
+        // user data
         let userNameEle = document.getElementById('userName');
         let userIdEle = document.getElementById('userId')
 
@@ -135,23 +160,30 @@
         let userName = params.get("user");
         let userId = params.get('id')
         
+        // balance
+        let milkbalanceEle = document.getElementById('milkbalance');
+        
+        // log out - register
+        let logOutEle = document.getElementById('logOut');
+        let registerEle = document.getElementById('register');
+        let logOutNavEle = document.getElementById('logOutNav');
+        
         if (userName) {
             userNameEle.innerText = (`${userName} `);
         } else {
-            userNameEle.innerHTML = 'Guest,';
+            userNameEle.innerHTML = 'Guest ';
         }
 
         if (userId) {
-            userIdEle.innerText = (`${userId}),`);
+            userIdEle.innerText = (`${userId})`);
         } else {
-            userIdEle.innerText = 'None,';
+            userIdEle.innerText = 'Invalid)';
         }
-
-
-        let milkbalanceEle = document.getElementById('milkbalance');
 
         function manageMilkFromUser(e, milkFormEle, productionPartEle) {
             e.preventDefault();
+
+            if (!userName || !userId) return alert('Create a new account first!');
 
             const formData = new FormData(milkFormEle);
             const data = Object.fromEntries(formData.entries());
@@ -165,7 +197,7 @@
             }
             
             if (milkByUser) {
-                milkbalanceEle.innerText = milkByUser;
+                milkbalanceEle.innerText = (`${milkByUser} Ltr`);
             }
         }
 
@@ -189,23 +221,36 @@
                 if (quantity && quantity >= 1) requiredMilk += requiredMilkSchema[item] * quantity;
             }
 
-            const result = milkByUser && milkByUser >= requiredMilk;    
+            const result = milkByUser && milkByUser >= requiredMilk;
             
             if (result) {
                 let remainingMilk = milkByUser - requiredMilk;
-                remainingMilkEle.innerText = remainingMilk;
+                remainingMilkEle.innerText = (`${remainingMilk} Ltr`);
                 
                 notPossibleTextEle.style.display = 'none';
                 possibleTextEle.style.display = 'block';
                 milkByUser = remainingMilk;
-                milkbalanceEle.innerText = milkByUser;
+                milkbalanceEle.innerText = (`${milkByUser} Ltr`);
             } else {
                 milkRequired = requiredMilk - milkByUser;
-                milkRequiredEle.innerText = milkRequired;
+                milkRequiredEle.innerText = (`${milkRequired} Ltr`);
 
                 possibleTextEle.style.display = 'none';
                 notPossibleTextEle.style.display = 'block';
             }
+        }
+
+        function logOut() {
+            logOutNavEle.classList.add('d-none');
+            registerEle.classList.remove('d-none');
+        }
+
+        function register() {
+            window.location.href = `register.html`;
+        }
+
+        function logIn() {
+            window.location.href = `login.html`;
         }
 
         window.addEventListener("load", function () {
@@ -213,9 +258,17 @@
             const productionFormEle = document.getElementById("productionForm");
             const productionPartEle = document.getElementById("productionPart");
 
+
             milkFormEle.addEventListener("submit", (e) => manageMilkFromUser(e, milkFormEle, productionPartEle));
 
             productionFormEle.addEventListener("submit", (e) => manageProduction(e, productionFormEle));
+
+            if (userName && userId) {
+                logOutNavEle.classList.remove('d-none');
+                registerEle.classList.add('d-none');
+            } else {
+                logOutNavEle.classList.add('d-none');
+            }
         });
     </script>
 </body>

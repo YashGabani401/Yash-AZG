@@ -6,19 +6,21 @@
     <title>Register Page | Amul</title>
 
     <!-- ===== bootstrap ===== -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css"
-        integrity="sha512-ZuV2yPmu5OcwTgfUHURSM2QYEMPA9UIPpMr/U9gJEdRB+1VcCJaUc/GJrO9WwZVNR3JB7mgzkRtRwor+BcaPAA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="./assets/plugins/bootstrap/css/bootstrap.min.css">
+
+    <!-- ===== font-awesome ===== -->
+    <link rel="stylesheet" href="./assets/plugins/fontawesome/css/all.min.css">
 
     <!-- ===== Custom Style Sheet ===== -->
      <link rel="stylesheet" href="./assets/css/common.css">
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <nav class="navbar navbar-expand-lg bg-primary bg-gradient">
             <div class="container-fluid">
                 <a class="navbar-brand" href="calc.html">Amul</a>
 
+                <!-- ===== hamburger for mobile ===== -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
                     aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -27,36 +29,38 @@
                 <div class="collapse navbar-collapse" id="mainNavbar">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link active" href="register.html">Register</a>
-                        </li>
-                        <li class="nav-item">
                             <a class="nav-link" aria-current="page" href="calc.html">Production Calculator</a>
                         </li>
                     </ul>
+
+                    <!-- log in -->
+                    <button onclick="logIn()" type="button" id="logIn" class="btn btn-sm text-white bg-white bg-opacity-10 border border-white border-opacity-25 px-3 py-2 d-inline-flex align-items-center gap-2">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Login</span>
+                    </button>
                 </div>
             </div>
         </nav>
     </header>
 
-    <div class="py-5">
-        <div class="container">
-            <div class="flex justify-content-center row text-center w-50">
-                <h1>Generate User Id</h1>
-                <form id="generateIdForm">
-                    <input type="text" class="px-2" name="userName" minlength="3" maxlength="32" placeholder="Enter Your Name">
-                    <button type="submit" class="btn btn-primary">Generate</button>
-                </form>
+    <main>
+        <div class="py-5">
+            <div class="container">
+                <div class="flex justify-content-center row text-center w-50">
+                    <h1>Create a new Account</h1>
+                    <form id="generateIdForm">
+                        <input type="text" class="px-2" name="userName" minlength="3" maxlength="32" placeholder="Enter Your Name">
+                        <button type="submit" class="btn btn-primary">Generate</button>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
+    </main>
+
+    <!-- ===== bootstrap ===== -->
+    <link rel="stylesheet" href="./assets/plugins/bootstrap/js/bootstrap.bundle.min.js">
 
     <script>
-        window.addEventListener('load', function() {
-            let generateIdForm = document.getElementById('generateIdForm');
-
-            generateIdForm.addEventListener('submit', (e) => manageUserId(e, generateIdForm));
-        }); 
-
         function manageUserId(e, generateIdForm) {
             e.preventDefault();
             
@@ -64,11 +68,11 @@
             const data = Object.fromEntries(formData.entries());
             
             let userName = data.userName;
-            let userId = crypto.randomUUID();
             
             if (userName) {
-                let randomUserName = randomUserNameGen();
-                userName += randomUserName;
+                let randomUserId = randomUserNameGen();
+                // random userId
+                userId = randomUserId;
                 window.location.href = `calc.html?user=${encodeURIComponent(userName)}&id=${encodeURIComponent(userId)}`;
             }
         }
@@ -76,15 +80,25 @@
         function randomUserNameGen() {
             let result = '';
             let randomNum = Math.ceil(Math.random() * 999);
-            let randomSpecialChars = ["_", ".", "-"];
-            let char = randomSpecialChars[Math.floor(Math.random() * randomSpecialChars.length)];
+            let randomChar = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
+            let char = randomChar[Math.floor(Math.random() * randomChar.length)] + randomChar[Math.floor(Math.random() * randomChar.length)] + randomChar[Math.floor(Math.random() * randomChar.length)];
             
             result += char;
-            result += randomNum;
-
+            result += (`-${randomNum}`);
+            
             const msg = result;
             return msg;
         }
-    </script>
+
+        function logIn() {
+            window.location.href = `login.html`;
+        }
+
+        window.addEventListener('load', function() {
+            let generateIdForm = document.getElementById('generateIdForm');
+        
+            generateIdForm.addEventListener('submit', (e) => manageUserId(e, generateIdForm));
+        }); 
+        </script>
 </body>
 </html>
