@@ -31,8 +31,19 @@
             font-size: 16px;
             font-family: sans-serif;
             text-transform: capitalize;
+            overflow-x: hidden;
         }
 
+        button {
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin: 5px 0;
+        }
+        
         .light-img,
         .light-card {
             display: flex;
@@ -41,10 +52,6 @@
             flex-direction: column;
         }
         
-        button {
-            margin-bottom: 15px;
-        }
-
         .container {
             width: 100%;
             max-width: 1100px;
@@ -54,10 +61,7 @@
                             /* ===== classes ===== */
         /* ===== light section ===== */
         .light-section {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            margin: 25px auto;
+            margin: 0 auto;
         }
 
         /* ===== light card ===== */
@@ -68,7 +72,7 @@
             box-shadow: var(--box-shadow-black);
             border-radius: 16px;
             margin: 0 auto;
-            padding: 0 25px 25px;
+            padding-bottom: 25px;
             font-weight: 600;
         }
 
@@ -114,9 +118,8 @@
 </head>
 <body>
     <section class="light-section container">
-        <!-- <div>
-            <h1>1. Light ON/OFF</h1>
-        </div> -->
+        <!-- ===== title ===== -->
+        <h1>1. Light ON/OFF</h1>
     
         <!-- ===== light card ===== -->
         <div class="light-card">        
