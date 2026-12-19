@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Color Changer</title>
+
+                                            <!-- ===== Custom Style Sheet ===== -->
+    <style>
+                            /* ===== root color/box-shadow variables ===== */
+        :root {
+            /* ===== color ===== */
+            --color-black: #0b0d10;
+            --color-white: #ffffff;
+            --color-yellow: #facc15;
+            --color-yellow2: #fde047;
+
+            /* ===== box-shadow ===== */
+            --box-shadow-black: 0 18px 36px -10px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -24px 36px -24px rgba(0, 0, 0, 0.75);
+            --box-shadow-yellow: 0 6px 20px rgba(250, 204, 21, 0.25);;
+        }
+
+                            /* ===== common ===== */
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+
+        body {
+            font-size: 16px;
+            font-family: sans-serif;
+            text-transform: capitalize;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <!-- ===== title ===== -->
+        <h1>2. Background Color Changer</h1>
+        
+        <button onclick="bgChange()">Background Change</button>
+    </section>
+
+    <script>
+        // ===== background changer =====
+        function bgChange() {
+            let randomBgColor = '';
+            for (let i = 0; i < 6; i++) {
+                let randomNum = Math.ceil(Math.random() * i);
+                randomBgColor += randomNum;
+            }
+            document.getElementsByTagName('body')[0].style.backgroundColor = (`#${randomBgColor}`);
+            document.getElementsByTagName('h1')[0].style.color = '#ffffff';
+        }
+    </script>
+</body>
+</html>
