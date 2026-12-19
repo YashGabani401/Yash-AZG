@@ -28,7 +28,6 @@
         }
 
         body {
-            color: var(--color-white);
             font-size: 16px;
             font-family: sans-serif;
             text-transform: capitalize;
@@ -41,12 +40,26 @@
             align-items: center;
             flex-direction: column;
         }
-
+        
         button {
             margin-bottom: 15px;
         }
 
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 16px;
+        }
+        
                             /* ===== classes ===== */
+        /* ===== light section ===== */
+        .light-section {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 25px auto;
+        }
+
         /* ===== light card ===== */
         .light-card {
             width: 500px;
@@ -55,8 +68,12 @@
             box-shadow: var(--box-shadow-black);
             border-radius: 16px;
             margin: 0 auto;
-            margin-top: 25px;
-            padding-bottom: 25px;
+            padding: 0 25px 25px;
+            font-weight: 600;
+        }
+
+        .light-card p {
+            color: var(--color-white);
         }
 
         /* ===== bulb image ===== */
@@ -96,16 +113,22 @@
     </style>
 </head>
 <body>
-    <!-- ===== light card ===== -->
-    <section class="light-card">
-        <!-- ===== bulb light off img ===== -->
-        <div class="light-img">
-            <img src="./assets/images/bulb-light-off.png" id="bulb" alt="bulb-light-off-image">
+    <section class="light-section container">
+        <!-- <div>
+            <h1>1. Light ON/OFF</h1>
+        </div> -->
+    
+        <!-- ===== light card ===== -->
+        <div class="light-card">        
+            <!-- ===== bulb light off img ===== -->
+            <div class="light-img">
+                <img src="./assets/images/bulb-light-off.png" id="bulb" alt="bulb-light-off-image">
+            </div>
+    
+            <!-- ===== button & light status ===== -->
+            <button class="btn" id="bulbBtn" onclick="lightOnOff()">turn <span id="lightBtn">on</span></button>
+            <p>bulb status: light is <span id="lightStatus">OFF | Brightness - 0%</span></p>
         </div>
-
-        <!-- ===== button & light status ===== -->
-        <button class="btn" id="bulbBtn" onclick="lightOnOff()">turn <span id="lightBtn">on</span></button>
-        <p>bulb status: light is <span id="lightStatus">OFF | Brightness - 0%</span></p>
     </section>
 
     <script>
@@ -125,7 +148,7 @@
                 lightStatusEle.innerText = 'ON | Brightness - 50%';
                 bulbBtnEle.style.backgroundColor = '#facc15';
                 bulbBtnEle.innerText = 'Increase Brightness';
-                bulbBtnEle.style.width = '42%';
+                bulbBtnEle.style.width = '47%';
             } else if (imgEle.src === 'http://127.0.0.1:5500/AZG_Assignments/html/normal/pre-monsoon-of-js/assets/images/bulb-light-dim-on.png') {
                 imgEle.src = './assets/images/bulb-light-on.png';
                 lightStatusEle.innerText = 'ON | Brightness - 100%';
