@@ -12,13 +12,12 @@
             /* ===== color ===== */
             --color-black: #0b0d10;
             --color-white: #ffffff;
-            --color-yellow: #facc15;
-            --color-yellow2: #fde047;
+            --color-lime-green: #84cc16;
 
             /* ===== box-shadow ===== */
             --box-shadow-black: 0 18px 36px -10px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -24px 36px -24px rgba(0, 0, 0, 0.75);
-            --box-shadow-yellow: 0 6px 20px rgba(250, 204, 21, 0.25);
             --box-shadow-white: 0 18px 36px -10px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -24px 36px -24px rgba(15, 23, 42, 0.16);
+            --box-shadow-red: 0 12px 28px rgba(255, 85, 0, 0.35);
         }
 
                             /* ===== common ===== */
@@ -63,7 +62,8 @@
 
         /* ===== hover/active effects ===== */
         .btn:hover {
-            background-color: var(--color-white);
+            background-color: var(--color-lime-green);
+            box-shadow: var(--box-shadow-red);
             transform: translateY(-1px);
         }
 
@@ -75,6 +75,11 @@
         .bg-section {
             text-align: center;
         }
+
+        /* ===== ids ===== */
+        #hexCode {
+            text-transform: none;
+        }
     </style>
 </head>
 <body>
@@ -83,7 +88,7 @@
         <h1>2. background color changer</h1>
         
         <button onclick="bgChange()" class="btn">Background Changer</button>
-        <p>background color: #<span id="hexCode"></span></p>
+        <p>background color: #<span id="hexCode">ffffff</span></p>
     </section>
 
     <script>
@@ -104,10 +109,12 @@
             document.getElementsByTagName('button')[0].style.backgroundColor = 'var(--color-white)';
             document.getElementsByTagName('button')[0].style.color = 'var(--color-black)';
             document.getElementsByTagName('button')[0].style.boxShadow = 'var(--box-shadow-white)';
+            document.getElementsByTagName('button')[0].style.color = (`#${randomBgColor}`);
 
             // ===== bg color code shower =====
             let hexCodeEle = document.getElementById('hexCode');
             hexCodeEle.innerText = randomBgColor;
+
             document.getElementsByTagName('p')[0].style.color = 'var(--color-white)';
         }
     </script>
