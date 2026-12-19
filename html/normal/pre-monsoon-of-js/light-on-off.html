@@ -73,9 +73,7 @@
 
         /* ===== button ===== */
         .btn {
-            background-color: var(--color-yellow);
             box-shadow: var(--box-shadow-yellow);
-            color: #0b0d10;
             font-size: 16px;
             font-weight: 600;
             border: none;
@@ -83,7 +81,7 @@
             cursor: pointer;
             padding: 12px 28px;
             transition: 0.3s all ease-in-out;
-            text-transform: capitalize
+            text-transform: capitalize;
         }
 
         /* ===== hover/active effects ===== */
@@ -102,12 +100,44 @@
     <section class="light-card">
         <!-- ===== bulb light off img ===== -->
         <div class="light-img">
-            <img src="./assets/images/bulb-light-off.png" alt="bulb-light-off-image">
+            <img src="./assets/images/bulb-light-off.png" id="bulb" alt="bulb-light-off-image">
         </div>
 
         <!-- ===== button & light status ===== -->
-        <button class="btn">turn <span class="light-btn">on</span></button>
-        <p>bulb status: light is <span class="light-status">OFF</span></p>
+        <button class="btn" id="bulbBtn" onclick="lightOnOff()">turn <span id="lightBtn">on</span></button>
+        <p>bulb status: light is <span id="lightStatus">OFF | Brightness - 0%</span></p>
     </section>
+
+    <script>
+        // ===== light on/off function =====
+        function lightOnOff() {
+            // ===== img element =====
+            let imgEle = document.getElementById('bulb');
+
+            // ===== status text ele =====
+            let lightBtnEle = document.getElementById('lightBtn');
+            let lightStatusEle = document.getElementById('lightStatus');
+            let bulbBtnEle = document.getElementById('bulbBtn');
+
+            // ===== img checking & change content =====
+            if (imgEle.src === 'http://127.0.0.1:5500/AZG_Assignments/html/normal/pre-monsoon-of-js/assets/images/bulb-light-off.png') {
+                imgEle.src = './assets/images/bulb-light-dim-on.png';
+                lightStatusEle.innerText = 'ON | Brightness - 50%';
+                bulbBtnEle.style.backgroundColor = '#facc15';
+                bulbBtnEle.innerText = 'Increase Brightness';
+                bulbBtnEle.style.width = '42%';
+            } else if (imgEle.src === 'http://127.0.0.1:5500/AZG_Assignments/html/normal/pre-monsoon-of-js/assets/images/bulb-light-dim-on.png') {
+                imgEle.src = './assets/images/bulb-light-on.png';
+                lightStatusEle.innerText = 'ON | Brightness - 100%';
+                bulbBtnEle.innerText = 'Turn Off';
+                bulbBtnEle.style.width = '';
+            } else if (imgEle.src === 'http://127.0.0.1:5500/AZG_Assignments/html/normal/pre-monsoon-of-js/assets/images/bulb-light-on.png') {
+                imgEle.src = './assets/images/bulb-light-off.png';
+                lightStatusEle.innerText = 'OFF | Brightness - 0%';
+                bulbBtnEle.innerText = 'Turn On';
+                bulbBtnEle.style.backgroundColor = '';
+            }
+        }
+    </script>
 </body>
 </html>
