@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Current Date and Time Display</title>
+
+                                            <!-- ===== Custom Style Sheet ===== -->
+    <style>
+                            /* ===== root color/box-shadow variables ===== */
+        :root {
+            /* ===== color ===== */
+            --color-black: #0b0d10;
+            --color-white: #ffffff;
+
+            /* ===== box-shadow ===== */
+            --box-shadow-black: 0 18px 36px -10px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -24px 36px -24px rgba(0, 0, 0, 0.75);
+            --box-shadow-white: 0 18px 36px -10px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -24px 36px -24px rgba(15, 23, 42, 0.16);
+        }
+
+                            /* ===== common ===== */
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+
+        body {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            font-size: 16px;
+            font-family: sans-serif;
+            text-transform: capitalize;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin-top: 25px;
+        }
+        
+        h2 {
+            background-image: url(./assets/images/day-sky.png);
+            background-size: contain;
+            background-position: center;
+            background-clip: text;
+            color: transparent;
+            font-size: 90px;
+            text-transform: uppercase;
+        }
+        
+        p {
+            font-size: 70px;
+        }
+
+        h2,
+        p {
+            -webkit-text-stroke: 2px var(--color-white);
+        }
+ 
+                            /* ===== classes ===== */
+        /* ===== bg-section ===== */
+        .dt-section {
+            text-align: center;
+        }
+        
+        .clock {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding-top: 28vh;
+        }
+    </style>
+</head>
+<body>
+    <section class="dt-section">
+        <!-- ===== title ===== -->
+        <h1>3. current date and time display</h1>
+
+        <!-- ===== current clock ===== -->
+        <div class="clock">
+            <h2>good <span id="greet">morning</span></h2>
+            <p id="time">00:00:00</p>
+        </div>
+    </section>
+    
+    <script>
+        // ===== live time shower =====
+        let timeEle = document.getElementById('time');
+        let greetEle = document.getElementById('greet');
+
+        let h2Ele = document.getElementsByTagName('h2')[0];
+
+        function showTIme() {
+            let currentTime = new Date();
+            let hour = String(currentTime.getHours() % 12 || 12).padStart(2, '0');
+            let min = String(currentTime.getMinutes()).padStart(2, '0');
+            let sec = String(currentTime.getSeconds()).padStart(2, '0');
+            timeEle.innerText = `${hour}:${min}:${sec}`;
+
+            // ===== greet msg changer on day-cycle =====
+            if (hour >= 12 && hour < 17) {
+                greetEle.innerText = 'afternoon';
+                h2Ele.style.backgroundImage = 'url(./assets/images/afternoon-sky.jfif)';
+            } else if (hour >= 17 && hour < 21) {
+                greetEle.innerText = 'evening';
+                h2Ele.style.backgroundImage = 'url(./assets/images/evening-sky.jfif)';
+            } else if (hour >= 21 || hour < 5) {
+                greetEle.innerText = 'night';
+                h2Ele.style.backgroundImage = 'url(./assets/images/night-sky.jfif)';
+            }
+        }
+        
+        setInterval(showTIme, 1000);
+    </script>
+</body>
+</html>
