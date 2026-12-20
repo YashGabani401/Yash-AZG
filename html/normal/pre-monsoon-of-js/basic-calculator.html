@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Calculator</title>
+
+                                            <!-- ===== Custom Style Sheet ===== -->
+    <style>
+                            /* ===== root color/box-shadow variables ===== */
+        :root {
+            /* ===== color ===== */
+            --color-black: #0b0d10;
+            --color-white: #ffffff;
+
+            /* ===== box-shadow ===== */
+            --box-shadow-black: 0 18px 36px -10px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -24px 36px -24px rgba(0, 0, 0, 0.75);
+            --box-shadow-white: 0 18px 36px -10px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -24px 36px -24px rgba(15, 23, 42, 0.16);
+        }
+
+                            /* ===== common ===== */
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+
+        body {
+            font-size: 16px;
+            font-family: sans-serif;
+            text-transform: capitalize;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        button {
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 200px;
+            height: 50px;
+        }
+
+                            /* ===== classes ===== */
+        /* ===== button ===== */
+        .btn {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            box-shadow: var(--box-shadow-white);
+            font-size: 16px;
+            font-weight: 600;
+            border: 1px solid var(--color-white);
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 12px 28px;
+            transition: 0.3s all ease-in-out;
+            text-transform: capitalize;
+        }
+
+        .calcBtn {
+            margin-top: 20px;
+        }
+
+        /* ===== hover/active effects ===== */
+        .btn:hover {
+            background-color: var(--color-white);
+            color: var(--color-black);
+            box-shadow: var(--box-shadow-black);
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* ===== bg-section ===== */
+        .calc-section {
+            text-align: center;
+        }
+
+        .calcCard {
+            width: 320px;
+            background-color: var(--color-black);
+            box-shadow: var(--box-shadow-black);
+            border-radius: 16px;
+            margin: 0 auto;
+            padding-bottom: 25px;
+            font-weight: 600;
+            padding: 16px 0;
+        }
+
+        /* ===== ids ===== */
+        #hexCode {
+            text-transform: none;
+        }
+    </style>
+</head>
+<body>
+    <section class="calc-section">
+        <!-- ===== title ===== -->
+        <h1>3. Basic Calculator</h1>
+
+        <div class="calcCard">
+            <input type="number" name="inputNum" placeholder="0"><br>
+            <div class="calcBtn">
+                <div>
+                    <button class="btn">C</button>
+                    <button class="btn">⌫</button>
+                    <button class="btn">÷</button>
+                </div>
+    
+                <div>
+                    <button class="btn">7</button>
+                    <button class="btn">8</button>
+                    <button class="btn">9</button>
+                    <button class="btn">x</button>
+                </div>
+    
+                <div>
+                    <button class="btn">4</button>
+                    <button class="btn">5</button>
+                    <button class="btn">6</button>
+                    <button class="btn">-</button>
+                </div>
+    
+                <div>
+                    <button class="btn">1</button>
+                    <button class="btn">2</button>
+                    <button class="btn">3</button>
+                    <button class="btn">+</button>
+                </div>
+    
+                <div>
+                    <button class="btn">0</button>
+                    <button class="btn">.</button>
+                    <button class="btn">=</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+ 
+    </script>
+</body>
+</html>
