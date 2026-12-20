@@ -51,7 +51,10 @@
             border-radius: 6px;
         }
 
-        #label {
+        /* ===== ids ===== */
+        #labelDiv1,
+        #labelDiv2,
+        #lengthDiv {
             margin: 15px 0;
         }
 
@@ -117,38 +120,84 @@
 
             <!-- ===== hidden calc inputs ===== -->
             <div id="inputDiv1">
-                <p>formula: area = side x side</p>
-                <div id="label">
-                    <label for="input1" id="label1">side:</label>
-                    <input type="number" id="input1" placeholder="Enter Value" maxlength="25">
+                <p>formula: area = <span id="squareAreaFormula">side x side</span></p>
+                <div id="labelDiv1">
+                    <label for="squareInput" id="label1">side length:</label>
+                    <input type="number" id="squareInput" placeholder="Enter Value" maxlength="25">
                 </div>
                 <button onclick="calcArea()" class="btn">calculate area</button>
-                <p>area: <span id="areaVal">0</span></p>
+                <p>area: <span id="squareAreaVal">0</span></p>
+            </div>
+
+            <div id="inputDiv2">
+                <p>formula: area = <span id="rectangleAreaFormula"></span></p>
+                <div id="labelDiv2">
+                    <div id="lengthDiv">
+                        <label for="rectangleInput" id="label2">length:</label>
+                        <input type="number" id="rectangleInput" placeholder="Enter Value" maxlength="25">
+                    </div>
+                    <div id="widthDiv">
+                        <label for="rectangleInput2" id="label3">width:</label>
+                        <input type="number" id="rectangleInput2" placeholder="Enter Value" maxlength="25">
+                    </div>
+                </div>
+                <button onclick="calcArea()" class="btn">calculate area</button>
+                <p>area: <span id="rectangleAreaVal">0</span></p>
             </div>
         </div>
     </section>
 
     <script>
-        let inputDiv1 = document.getElementById('inputDiv1');
-        inputDiv1.classList.add('d-none');
+        // ===== side calc input =====
+        let inputDiv1Ele = document.getElementById('inputDiv1');
+        let squareInputEle = document.getElementById('squareInput');
+        let squareAreaValEle = document.getElementById('squareAreaVal');
+        inputDiv1Ele.classList.add('d-none');
+
+        // ===== side & length calc input =====
+        let inputDiv2Ele = document.getElementById('inputDiv2');
+        let rectangleInputEle = document.getElementById('rectangleInput');
+        let rectangleInput2Ele = document.getElementById('rectangleInput2');
+        let rectangleAreaValEle = document.getElementById('rectangleAreaVal');
+        inputDiv2Ele.classList.add('d-none');
 
         let shapeSelectEle = document.getElementById('shapeSelect');
 
-        let input1Ele = document.getElementById('input1');
-        let areaValEle = document.getElementById('areaVal');
+        let squareAreaFormulaEle = document.getElementById('squareAreaFormula');
+        let rectangleAreaFormulaEle = document.getElementById('rectangleAreaFormula');
 
         shapeSelectEle.addEventListener('change', function() {
             if (shapeSelectEle.value === 'square') {
-                inputDiv1.classList.remove('d-none');
+                inputDiv2Ele.classList.add('d-none');
+                inputDiv1Ele.classList.remove('d-none');
+            } else if (shapeSelectEle.value === 'rectangle') {
+                inputDiv1Ele.classList.add('d-none');
+                inputDiv2Ele.classList.remove('d-none');
+                rectangleAreaFormulaEle.innerText = 'length x width';
             } else {
-                inputDiv1.classList.add('d-none');
+                inputDiv1Ele.classList.add('d-none');
+                inputDiv2Ele.classList.add('d-none');
             }
         })
 
         function calcArea() {
             if (shapeSelectEle.value === 'square') {
-                let squareArea = input1Ele.value * input1Ele.value;
-                areaValEle.innerText = squareArea;
+                let squareArea = squareInputEle.value * squareInputEle.value;
+                squareAreaValEle.innerText = squareArea;
+                squareInputEle.value = '';
+            } else if (shapeSelectEle.value === 'rectangle') {
+                let rectangleArea = rectangleInputEle.value * rectangleInput2Ele.value;
+                rectangleAreaValEle.innerText = rectangleArea;
+                rectangleInputEle.value = '';
+                rectangleInput2Ele.value = '';
+            } else if (shapeSelectEle.value === 'triangle') {
+                // let squareArea = squareInputEle.value * squareInputEle.value;
+                // squareAreaValEle.innerText = squareArea;
+                // squareInputEle.value = '';
+            } else if (shapeSelectEle.value === 'circle') {
+                // let squareArea = squareInputEle.value * squareInputEle.value;
+                // squareAreaValEle.innerText = squareArea;
+                // squareInputEle.value = '';
             }
         }
     </script>
