@@ -91,10 +91,11 @@
 
         function showTIme() {
             let currentTime = new Date();
-            let hour = String(currentTime.getHours() % 12 || 12).padStart(2, '0');
+            let hour = String(currentTime.getHours()).padStart(2, '0');
+            let hour12Format = String(currentTime.getHours() % 12 || 12).padStart(2, '0');
             let min = String(currentTime.getMinutes()).padStart(2, '0');
             let sec = String(currentTime.getSeconds()).padStart(2, '0');
-            timeEle.innerText = `${hour}:${min}:${sec}`;
+            timeEle.innerText = `${hour12Format}:${min}:${sec}`;
 
             // ===== greet msg changer on day-cycle =====
             if (hour >= 12 && hour < 17) {
