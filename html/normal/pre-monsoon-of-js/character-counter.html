@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter</title>
+
+                                            <!-- ===== Custom Style Sheet ===== -->
+    <style>
+                            /* ===== root color/box-shadow variables ===== */
+        :root {
+            /* ===== color ===== */
+            --color-black: #0b0d10;
+            --color-white: #ffffff;
+            --color-red: #ef4444;
+
+            /* ===== box-shadow ===== */
+            --box-shadow-black: 0 18px 36px -10px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -24px 36px -24px rgba(0, 0, 0, 0.75);
+            --box-shadow-white: 0 18px 36px -10px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -24px 36px -24px rgba(15, 23, 42, 0.16);
+        }
+
+                            /* ===== common ===== */
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+
+        body {
+            font-size: 16px;
+            font-family: sans-serif;
+            text-transform: capitalize;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        p {
+            padding-top: 15px;
+        }
+
+        input {
+            width: 300px;
+            height: 25px;
+            font-size: 14px;
+            padding: 0 8px;
+        }
+
+                            /* ===== classes ===== */
+        /* ===== button ===== */
+        .btn {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            box-shadow: var(--box-shadow-white);
+            font-size: 16px;
+            font-weight: 600;
+            border: 1px solid var(--color-white);
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 24px 48px;
+            transition: 0.3s all ease-in-out;
+            text-transform: capitalize;
+        }
+
+        /* ===== hover/active effects ===== */
+        .btn:hover {
+            background-color: var(--color-white);
+            color: var(--color-black);
+            box-shadow: var(--box-shadow-black);
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* ===== input card-section ===== */
+        .charCounter-section {
+            text-align: center;
+        }
+
+        .inputCard {
+            width: 400px;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            box-shadow: var(--box-shadow-black);
+            border-radius: 10px;
+            margin: 0 auto;
+            padding: 25px 0;
+        }
+    </style>
+</head>
+<body>
+    <section class="charCounter-section">
+        <!-- ===== title ===== -->
+        <h1>5. Character Counter</h1>
+
+        <div class="inputCard">
+            <input type="text" onclick="checkValue()" placeholder="Enter Characters" name="inputChar" maxlength="25">
+            <p id="charLimit">remaining characters limit: <span id="charCounter">25</span></p>
+        </div>
+    </section>
+
+    <script>
+        let inputEle = document.getElementsByTagName('input')[0];
+        let charCounterEle = document.getElementById('charCounter');
+        let charLimitEle = document.getElementById('charLimit');
+
+        // ===== trigger on input click & check value =====
+        function checkValue() {
+            inputEle.addEventListener('input', function() {
+                let inputVal = inputEle.value;
+                charCounterEle.innerText = inputEle.maxLength - inputVal.length;
+                if (inputEle.maxLength - inputVal.length <= 12) {
+                    charLimitEle.style.color = 'var(--color-red)';
+                } else {
+                    charLimitEle.style.color = 'var(--color-white)';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
