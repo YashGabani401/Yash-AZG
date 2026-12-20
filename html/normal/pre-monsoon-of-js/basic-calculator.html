@@ -43,8 +43,14 @@
         }
 
         input {
-            width: 200px;
-            height: 50px;
+            width: 100%;
+            height: 70px;
+            font-size: 40px;
+            text-align: right;
+        }
+
+        input::placeholder {
+            color: var(--color-black);
         }
 
                             /* ===== classes ===== */
@@ -58,7 +64,7 @@
             border: 1px solid var(--color-white);
             border-radius: 8px;
             cursor: pointer;
-            padding: 12px 28px;
+            padding: 24px 48px;
             transition: 0.3s all ease-in-out;
             text-transform: capitalize;
         }
@@ -85,14 +91,12 @@
         }
 
         .calcCard {
-            width: 320px;
+            width: 520px;
             background-color: var(--color-black);
             box-shadow: var(--box-shadow-black);
-            border-radius: 16px;
+            border-radius: 10px;
             margin: 0 auto;
-            padding-bottom: 25px;
-            font-weight: 600;
-            padding: 16px 0;
+            padding: 16px;
         }
 
         /* ===== ids ===== */
@@ -104,49 +108,203 @@
 <body>
     <section class="calc-section">
         <!-- ===== title ===== -->
-        <h1>3. Basic Calculator</h1>
+        <h1>4. Basic Calculator</h1>
 
+        <!-- ===== calc card ===== -->
         <div class="calcCard">
-            <input type="number" name="inputNum" placeholder="0"><br>
+            <input type="text" name="inputNum" id="inputVal" placeholder="0" readonly><br>
+            <!-- ===== operations buttons ===== -->
             <div class="calcBtn">
+                <!-- ===== row 1 ===== -->
                 <div>
-                    <button class="btn">C</button>
-                    <button class="btn">⌫</button>
-                    <button class="btn">÷</button>
+                    <button class="btn" id="btnC">C</button>
+                    <button class="btn" id="btnBack">⌫</button>
+                    <button class="btn" id="btnDivide">÷</button>
+                </div>
+
+                <!-- ===== row 2 ===== -->
+                <div>
+                    <button class="btn" id="btn7">7</button>
+                    <button class="btn" id="btn8">8</button>
+                    <button class="btn" id="btn9">9</button>
+                    <button class="btn" id="btnMultiply">*</button>
                 </div>
     
+                <!-- ===== row 3 ===== -->
                 <div>
-                    <button class="btn">7</button>
-                    <button class="btn">8</button>
-                    <button class="btn">9</button>
-                    <button class="btn">x</button>
+                    <button class="btn" id="btn4">4</button>
+                    <button class="btn" id="btn5">5</button>
+                    <button class="btn" id="btn6">6</button>
+                    <button class="btn" id="btnSubtract">-</button>
                 </div>
     
+                <!-- ===== row 4 ===== -->
                 <div>
-                    <button class="btn">4</button>
-                    <button class="btn">5</button>
-                    <button class="btn">6</button>
-                    <button class="btn">-</button>
+                    <button class="btn" id="btn1">1</button>
+                    <button class="btn" id="btn2">2</button>
+                    <button class="btn" id="btn3">3</button>
+                    <button class="btn" id="btnAddition">+</button>
                 </div>
-    
+
+                <!-- ===== row 5 ===== -->
                 <div>
-                    <button class="btn">1</button>
-                    <button class="btn">2</button>
-                    <button class="btn">3</button>
-                    <button class="btn">+</button>
-                </div>
-    
-                <div>
-                    <button class="btn">0</button>
-                    <button class="btn">.</button>
-                    <button class="btn">=</button>
+                    <button class="btn" id="btn0">0</button>
+                    <button class="btn" id="btnDot">.</button>
+                    <button class="btn" id="btnEqual">=</button>
                 </div>
             </div>
         </div>
     </section>
 
     <script>
- 
+                            // ===== button ele =====
+        // ===== row 1 =====
+        let btnCEle = document.getElementById('btnC');
+        let btnBackEle = document.getElementById('btnBack');
+        let btnDivideEle = document.getElementById('btnDivide');
+
+        // ===== row 2 =====
+        let btn7Ele = document.getElementById('btn7');
+        let btn8Ele = document.getElementById('btn8');
+        let btn9Ele = document.getElementById('btn9');
+        let btnMultiplyEle = document.getElementById('btnMultiply');
+
+        // ===== row 3 =====
+        let btn4Ele = document.getElementById('btn4');
+        let btn5Ele = document.getElementById('btn5');
+        let btn6Ele = document.getElementById('btn6');
+        let btnSubtractEle = document.getElementById('btnSubtract');
+
+        // ===== row 4 =====
+        let btn1Ele = document.getElementById('btn1');
+        let btn2Ele = document.getElementById('btn2');
+        let btn3Ele = document.getElementById('btn3');
+        let btnAdditionEle = document.getElementById('btnAddition');
+
+        // ===== row 5 =====
+        let btn0Ele = document.getElementById('btn0');
+        let btnDotEle = document.getElementById('btnDot');
+        let btnEqualEle = document.getElementById('btnEqual');
+
+        // ===== store input data =====
+        let inputValEle = document.getElementById('inputVal');
+        
+        let inputArr = [];
+
+        // ===== update input display =====
+        function updateInput() {
+            inputValEle.value = inputArr.join('');
+        }
+
+        // ===== sum values =====
+        function calcInput(arr) {
+            let num = arr.join('').split(/([+\-*/])/).filter(i => !isNaN(i)).map(Number);
+            let notNum = arr.filter(i => ['+', '-', '*', '/'].includes(i));
+            let total = num.reduce((a, b, index) => {
+                if (notNum[index - 1] === '+') return a + b;
+                if (notNum[index - 1] === '-') return a - b;
+                if (notNum[index - 1] === '*') return a * b;
+                if (notNum[index - 1] === '/') return a / b;
+            });
+
+            return total;
+        }
+
+                            // ===== button onclick action =====
+        // ===== onclick action row 1 =====
+        btnCEle.addEventListener('click', function() {
+            inputArr = [];
+            updateInput();
+        });
+        
+        btnBackEle.addEventListener('click', function() {
+            inputArr.pop();
+            updateInput();
+        });
+        
+        btnDivideEle.addEventListener('click', function() {
+            inputArr.push('/');
+            updateInput();
+        });
+
+        // ===== onclick action row 2 =====
+        btn7Ele.addEventListener('click', function() {
+            inputArr.push('7');
+            updateInput();
+        });
+
+        btn8Ele.addEventListener('click', function() {
+            inputArr.push('8');
+            updateInput();
+        });
+
+        btn9Ele.addEventListener('click', function() {
+            inputArr.push('9');
+            updateInput();
+        });
+
+        btnMultiplyEle.addEventListener('click', function() {
+            inputArr.push('*');
+            updateInput();
+        });
+
+        // ===== onclick action row 3 =====
+        btn4Ele.addEventListener('click', function() {
+            inputArr.push('4');
+            updateInput();
+        });
+
+        btn5Ele.addEventListener('click', function() {
+            inputArr.push('5');
+            updateInput();
+        });
+
+        btn6Ele.addEventListener('click', function() {
+            inputArr.push('6');
+            updateInput();
+        });
+
+        btnSubtractEle.addEventListener('click', function() {
+            inputArr.push('-');
+            updateInput();
+        });
+
+        // ===== onclick action row 4 =====
+        btn1Ele.addEventListener('click', function() {
+            inputArr.push('1');
+            updateInput();
+        });
+
+        btn2Ele.addEventListener('click', function() {
+            inputArr.push('2');
+            updateInput();
+        });
+
+        btn3Ele.addEventListener('click', function() {
+            inputArr.push('3');
+            updateInput();
+        });
+
+        btnAdditionEle.addEventListener('click', function() {
+            inputArr.push('+');
+            updateInput();
+        });
+
+        // ===== onclick action row 5 =====
+        btn0Ele.addEventListener('click', function() {
+            inputArr.push('0');
+            updateInput();
+        });
+
+        btnDotEle.addEventListener('click', function() {
+            inputArr.push('.');
+            updateInput();
+        });
+
+        btnEqualEle.addEventListener('click', function() {
+            inputArr = String(calcInput(inputArr)).split('');
+            updateInput();
+        });
     </script>
 </body>
 </html>
