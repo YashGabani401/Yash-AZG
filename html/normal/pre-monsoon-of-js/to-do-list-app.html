@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do List App</title>
+    
+    <!-- ===== font-awesome ===== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
 
                                             <!-- ===== Custom Style Sheet ===== -->
     <style>
@@ -68,39 +71,33 @@
                             /* ===== classes ===== */
         /* ===== button ===== */
         .btn {
-            background-color: var(--color-yellow);
-            font-size: 16px;
-            font-weight: 600;
-            border: none;
-            border-radius: 16px;
-            cursor: pointer;
             padding: 12px 24px;
-            transition: 0.3s all ease-in-out;
-            text-transform: capitalize;
         }
 
         .btn2 {
-            background-color: var(--color-yellow);
-            font-size: 16px;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
             padding: 6px 12px;
-            transition: 0.3s all ease-in-out;
-            text-transform: capitalize;
         }
 
         .btn3 {
             background-color: var(--color-light-red);
-            font-size: 14px;
+            padding: 9px 14px;
+        }
+
+        .btn,
+        .btn2 {
+            background-color: var(--color-yellow);
+        }
+
+        .btn,
+        .btn2,
+        .btn3 {
+            font-size: 16px;
             font-weight: 600;
             border: none;
             border-radius: 10px;
             cursor: pointer;
-            padding: 9px 14px;
-            transition: 0.3s all ease-in-out;
             text-transform: capitalize;
+            transition: 0.3s all ease-in-out;
         }
 
         /* ===== hover/active effects ===== */
@@ -212,7 +209,7 @@
                 <p id="defaultTask">No tasks yet. Add one above!</p>
             </div><hr>
 
-            <button class="btn3" onclick="clearAllTask()">clear all</button>
+            <button class="btn3" onclick="clearAllTask()"><i class="fa-solid fa-broom"></i> clear all</button>
         </div>
     </section>
 
