@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record CRUD App</title>
+
+                                            <!-- ===== Custom Style Sheet ===== -->
+    <style>
+                            /* ===== root color/box-shadow variables ===== */
+        :root {
+            /* ===== color ===== */
+            --color-black: #0b0d10;
+            --color-white: #ffffff;
+            --color-yellow: #facc15;
+            --color-muted: #94a3b8;
+
+            /* ===== box-shadow ===== */
+            --box-shadow-black: 0 18px 36px -10px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -24px 36px -24px rgba(0, 0, 0, 0.75);
+            --box-shadow-white: 0 18px 36px -10px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -24px 36px -24px rgba(15, 23, 42, 0.16);
+        }
+
+                            /* ===== common ===== */
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+
+        body {
+            font-size: 16px;
+            font-family: sans-serif;
+            text-transform: capitalize;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        input,
+        select {
+            height: 40px;
+            padding: 0 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        hr {
+            margin-top: 20px;
+        }
+
+                            /* ===== classes ===== */
+        .d-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .right {
+            display: flex;
+            justify-content: right;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ===== button ===== */
+        .btn {
+            background-color: var(--color-yellow);
+            color: var(--color-black);
+            box-shadow: var(--box-shadow-white);
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid var(--color-black);
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 10px 20px;
+            transition: 0.3s all ease-in-out;
+            text-transform: capitalize;
+        }
+
+        .btn2 {
+            margin: 5px 0;
+        }
+
+        /* ===== hover/active effects ===== */
+        .btn:hover {
+            background-color: var(--color-white);
+            box-shadow: var(--box-shadow-black);
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* ===== studentCrud-section ===== */
+        .studentCrud-section {
+            text-align: center;
+        }
+
+        .studentCrudCard {
+            width: 970px;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            box-shadow: var(--box-shadow-black);
+            border-radius: 10px;
+            margin: 0 auto;
+            padding: 28px;
+        }
+
+        /* ===== ids ===== */
+        #noteList {
+            width: 100%;
+            color: var(--color-muted);
+            padding: 35px;
+            border: 1px solid var(--color-white);
+            margin-top: 10px;
+            text-transform: none;
+        }
+
+        #countTag {
+            color: var(--color-muted);
+            text-transform: none;
+        }
+
+        #input2 {
+            width: 80%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <section class="studentCrud-section">
+        <!-- ===== title ===== -->
+        <h1>10. student record CRUD app</h1>
+
+        <!-- ===== studentCrud card ===== -->
+        <div class="studentCrudCard">
+            <div class="d-flex">
+                <h2>Student Record CRUD</h2>
+                <p id="countTag"><span id="noteCount">0</span> students</p>
+            </div>
+
+            <!-- ===== input data form ===== -->
+            <form id="noteForm">
+                <input type="hidden" name="recordEditId">
+                <!-- ===== inputs ===== -->
+                <div class="d-flex">
+                    <div>
+                        <label for="noteTitle">student name</label>
+                        <input type="text" name="noteName" id="noteTitle" placeholder="e.g., Yash Gabani" required>
+                    </div>
+    
+                    <div>
+                        <label for="noteTitle">roll no</label>
+                        <input type="text" name="noteRoll" id="noteTitle" placeholder="e.g., 21" required>
+                    </div>
+
+                    <div>
+                        <label for="noteTitle">course</label>
+                        <input type="text" name="noteCourse" id="noteTitle" placeholder="e.g., I.T" required>
+                    </div>
+    
+                    <div>
+                        <label for="noteTitle">marks (0-100)</label>
+                        <input type="text" name="noteMark" id="noteTitle" placeholder="0-100" required>
+                    </div>
+                </div>
+    
+                <!-- ===== action btn ===== -->
+                <div class="right">
+                    <button class="btn" type="button" onclick="cancelNotes()">cancel edit</button>
+                    <button class="btn" type="button" onclick="clearNotes()">clear all</button>
+                    <button class="btn" type="submit">+ add student</button>
+                </div><hr>
+            </form>
+
+            <!-- ==== search & sort select box ===== -->
+            <div>
+                <input type="text" name="noteSearch" id="input2" placeholder="Search by name, roll no, or course...">
+                <select>
+                    <option value="">Sort: Newest First</option>
+                    <option value="">Name (A -> Z)</option>
+                    <option value="">Name (Z -> A)</option>
+                    <option value="">Marks (High -> Low)</option>
+                    <option value="">Marks (Low -> High)</option>
+                </select>
+            </div>
+
+            <!-- ===== record data ===== -->
+            <table id="noteList" border="1">
+                <thead>
+                    <tr>
+                        <th>ROLL NO</th>
+                        <th>NAME</th>
+                        <th>COURSE</th>
+                        <th>MARKS</th>
+                        <th>GRADE</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="3">No student records yet. Add one above to get started.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script>
+        // ===== target ele =====
+        let noteFormEle = document.getElementById('noteForm');
+        let noteListEle = document.getElementById('noteList');
+        let noteCountEle = document.getElementById('noteCount');
+        let noteCount = 0;
+        
+        let noteArr = JSON.parse(localStorage.getItem('_noteArr')) || [];
+        showNote(noteArr);
+        
+        noteFormEle.addEventListener('submit', (e) => saveNote(e));
+
+        // ===== create record =====
+        function saveNote(e) {
+            e.preventDefault();
+        
+            let data = Object.fromEntries(new FormData(noteFormEle));
+        
+            if (data?.recordEditId) {
+                const editId = data.recordEditId;
+                delete data.recordEditId;
+            
+                noteArr = noteArr.map((s) =>
+                    s.id === editId
+                        ? { ...s, ...data, updatedAt: new Date().toLocaleString() }
+                        : s
+                );
+            
+                noteFormEle.elements['recordEditId'].value = '';
+            } else {
+                delete data.recordEditId;
+                const payload = {
+                    ...data,
+                    id: crypto.randomUUID(),
+                    createdAt: new Date().toLocaleString(),
+                    updatedAt: new Date().toLocaleString()
+                };
+            
+                noteArr.push(payload);
+            }
+        
+            localStorage.setItem('_noteArr', JSON.stringify(noteArr));
+            noteCount++;
+            showNote(noteArr);
+        }
+
+        // ===== read record =====
+        function showNote(noteArr) {
+            noteFormEle.reset();
+            const tbody = noteListEle.getElementsByTagName("tbody")[0];
+
+            noteCountEle.innerText = noteCount;
+            
+            if (noteArr.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="3">No student records yet. Add one above to get started.</td>
+                    </tr>`;
+                return;
+            }
+        
+            let html = '';
+            noteArr.forEach(note => {
+                html += `
+                    <tr>
+                        <td>${note.noteRoll}</td>
+                        <td>${note.noteName || ''}</td>
+                        <td>${note.noteCourse}</td>
+                        <td>${note.noteMark}</td>
+                        <td></td>
+                        <td>
+                            <button class='btn btn2' onclick="editNotes('${note.id}')">edit</button>
+                            <button class='btn btn2' onclick="deleteNotes('${note.id}')">delete</button>
+                            </td>
+                    </tr>`;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        // ===== delete all record =====
+        function clearNotes() {
+            noteCount = 0;
+            localStorage.removeItem('_noteArr');
+            noteArr = [];
+            showNote(noteArr);
+        }
+
+        // ===== delete record =====
+        function deleteNotes(id) {
+            const noteIndex = noteArr.findIndex((s) => s.id === id);
+            if (noteIndex === -1) return alert("Note not found to delete");
+
+            noteArr.splice(noteIndex, 1);
+            localStorage.setItem('_noteArr', JSON.stringify(noteArr));
+            noteCount--;
+            showNote(noteArr);
+        };
+
+        // ===== update record ====
+        function editNotes(id) {
+            const record = noteArr.find((s) => s.id === id);
+            if (!record) return alert("record not found to update");
+
+            noteFormEle.elements["noteName"].value = record.noteName;
+            noteFormEle.elements["recordEditId"].value = record.id;
+            noteFormEle.elements["noteRoll"].value = record.noteRoll;
+            noteFormEle.elements["noteCourse"].value = record.noteCourse;
+            noteFormEle.elements["noteMark"].value = record.noteMark;
+        }
+
+        function cancelNotes() {
+            noteFormEle.reset();
+        }
+    </script>
+</body>
+</html>
