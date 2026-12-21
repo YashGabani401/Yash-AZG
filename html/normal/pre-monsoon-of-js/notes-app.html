@@ -140,6 +140,7 @@
                 <p><span id="noteCount">0</span> notes</p>
             </div>
             
+            <!-- ===== note input form ===== -->
             <form id="noteForm">
                 <input type="text" name="noteTitle" id="noteTitle" placeholder="Note title (optional)...">
                 <textarea name="noteDescription" id="noteDescription" placeholder="Write your note here..." rows="5" required></textarea>
@@ -152,6 +153,7 @@
 
             <input type="text" name="noteSearch" placeholder="Search notes by title or content...">
 
+            <!-- ===== notes table ===== -->
             <table id="noteList" border="1">
                 <thead>
                     <tr>
@@ -171,6 +173,7 @@
     </section>
 
     <script>
+        // ===== target ele =====
         let noteFormEle = document.getElementById('noteForm');
         let noteListEle = document.getElementById('noteList');
         let noteCountEle = document.getElementById('noteCount');
@@ -181,12 +184,12 @@
         
         noteFormEle.addEventListener('submit', (e) => saveNote(e));
 
+        // ===== create data =====
         function saveNote(e) {
             e.preventDefault();
 
             let data = Object.fromEntries(new FormData(noteFormEle));
             let isValid = Object.values(data).includes('');
-
 
             const payload = {
                     ...data,
@@ -201,6 +204,7 @@
             showNote(noteArr);
         }
 
+        // ===== read data =====
         function showNote(noteArr) {
             noteFormEle.reset();
             const tbody = noteListEle.getElementsByTagName("tbody")[0];
@@ -229,6 +233,7 @@
             tbody.innerHTML = html;
         }
 
+        // ===== delete all notes =====
         function clearNotes() {
             noteCount = 0;
             localStorage.removeItem('_noteArr');
@@ -236,6 +241,7 @@
             showNote(noteArr);
         }
 
+        // ===== delete note =====
         function deleteNotes(id) {
             const noteIndex = noteArr.findIndex((s) => s.id === id);
             if (noteIndex === -1) return alert("Note not found to delete");

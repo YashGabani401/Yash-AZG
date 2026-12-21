@@ -116,11 +116,13 @@
                 <p>attempts: <spand id="attemptsCount">0</span></p>
             </div>
 
+            <!-- ===== input guess number form ===== -->
             <form id="guessForm">
                 <input type="number" name="guessNum" id="numberInput" placeholder="Enter 1-100...">
                 <button class="btn" type="submit" id="guessBtn">guess</button>
             </form>
 
+            <!-- ===== hint box ===== -->
             <div id="guessBox">
                 <p>Pick a number between 1 and 100 to start.</p>
             </div>
@@ -129,6 +131,7 @@
     </section>
 
     <script>
+        // ===== target ele =====
         let guessFormEle = document.getElementById('guessForm');
         let guessBoxEle = document.getElementById('guessBox');
         let attemptsCountEle = document.getElementById('attemptsCount');
@@ -142,12 +145,12 @@
 
         let guessingNumber = Math.ceil(Math.random() * 100);
 
+        // ===== store data =====
         function manageNumber(e) {
             e.preventDefault();
             
-            let data = Object.fromEntries(new FormData(guessFormEle));
-            
-            
+            let data = Object.fromEntries(new FormData(guessFormEle));    
+           
             const payload = {
                 ...data,
                 id: crypto.randomUUID(),
@@ -159,6 +162,7 @@
             showHint(guessArr, data);
         }
         
+        // ===== show output =====
         function showHint(guessArr, data) { 
             if (data.guessNum.length === 0) return;
             attemptsCount++;
@@ -178,6 +182,7 @@
             }
         }
 
+        // ===== new game =====
         function resetGame() {
             numberInputEle.disabled = false;
             guessBtnEle.disabled = false;

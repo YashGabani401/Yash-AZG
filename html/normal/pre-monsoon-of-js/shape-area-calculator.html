@@ -171,6 +171,7 @@
         let squareAreaFormulaEle = document.getElementById('squareAreaFormula');
         let rectangleAreaFormulaEle = document.getElementById('rectangleAreaFormula');
 
+        // ===== shape checker =====
         shapeSelectEle.addEventListener('change', function() {
             if (shapeSelectEle.value === 'square') {
                 inputDiv2Ele.classList.add('d-none');
@@ -197,6 +198,7 @@
             }
         })
 
+        // ===== shape area calc =====
         function calcArea() {
             if (shapeSelectEle.value === 'square') {
                 let squareArea = squareInputEle.value * squareInputEle.value;
