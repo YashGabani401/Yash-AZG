@@ -160,6 +160,11 @@
         let rectangleInput2Ele = document.getElementById('rectangleInput2');
         let rectangleAreaValEle = document.getElementById('rectangleAreaVal');
         inputDiv2Ele.classList.add('d-none');
+        
+        // ===== input labels =====
+        let label1Ele = document.getElementById('label1');
+        let label2Ele = document.getElementById('label2');
+        let label3Ele = document.getElementById('label3');
 
         let shapeSelectEle = document.getElementById('shapeSelect');
 
@@ -174,6 +179,12 @@
                 inputDiv1Ele.classList.add('d-none');
                 inputDiv2Ele.classList.remove('d-none');
                 rectangleAreaFormulaEle.innerText = 'length x width';
+            } else if (shapeSelectEle.value === 'triangle') {
+                inputDiv1Ele.classList.add('d-none');
+                inputDiv2Ele.classList.remove('d-none');
+                rectangleAreaFormulaEle.innerText = '(base x height) / 2';
+                label2Ele.innerText = 'base:';
+                label3Ele.innerText = 'height:'
             } else {
                 inputDiv1Ele.classList.add('d-none');
                 inputDiv2Ele.classList.add('d-none');
@@ -191,9 +202,10 @@
                 rectangleInputEle.value = '';
                 rectangleInput2Ele.value = '';
             } else if (shapeSelectEle.value === 'triangle') {
-                // let squareArea = squareInputEle.value * squareInputEle.value;
-                // squareAreaValEle.innerText = squareArea;
-                // squareInputEle.value = '';
+                let triangleArea = rectangleInputEle.value * rectangleInput2Ele.value / 2;
+                rectangleAreaValEle.innerText = triangleArea;
+                rectangleInputEle.value = '';
+                rectangleInput2Ele.value = '';
             } else if (shapeSelectEle.value === 'circle') {
                 // let squareArea = squareInputEle.value * squareInputEle.value;
                 // squareAreaValEle.innerText = squareArea;
