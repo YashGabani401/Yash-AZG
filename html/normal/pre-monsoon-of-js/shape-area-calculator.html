@@ -184,7 +184,12 @@
                 inputDiv2Ele.classList.remove('d-none');
                 rectangleAreaFormulaEle.innerText = '(base x height) / 2';
                 label2Ele.innerText = 'base:';
-                label3Ele.innerText = 'height:'
+                label3Ele.innerText = 'height:';
+            } else if (shapeSelectEle.value === 'circle') {
+                inputDiv2Ele.classList.add('d-none');
+                inputDiv1Ele.classList.remove('d-none');
+                label1Ele.innerText = 'radius:';
+                squareAreaFormulaEle.innerText = 'π x radius²';
             } else {
                 inputDiv1Ele.classList.add('d-none');
                 inputDiv2Ele.classList.add('d-none');
@@ -207,9 +212,9 @@
                 rectangleInputEle.value = '';
                 rectangleInput2Ele.value = '';
             } else if (shapeSelectEle.value === 'circle') {
-                // let squareArea = squareInputEle.value * squareInputEle.value;
-                // squareAreaValEle.innerText = squareArea;
-                // squareInputEle.value = '';
+                let circleArea = Math.PI * Math.pow(squareInputEle.value, 2);
+                squareAreaValEle.innerText = circleArea.toFixed(2);
+                squareInputEle.value = '';
             }
         }
     </script>
