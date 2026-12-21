@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guess Game</title>
+
+                                            <!-- ===== Custom Style Sheet ===== -->
+    <style>
+                            /* ===== root color/box-shadow variables ===== */
+        :root {
+            /* ===== color ===== */
+            --color-black: #0b0d10;
+            --color-white: #ffffff;
+
+            /* ===== box-shadow ===== */
+            --box-shadow-black: 0 18px 36px -10px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -24px 36px -24px rgba(0, 0, 0, 0.75);
+            --box-shadow-white: 0 18px 36px -10px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -24px 36px -24px rgba(15, 23, 42, 0.16);
+        }
+
+                            /* ===== common ===== */
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+
+        body {
+            font-size: 16px;
+            font-family: sans-serif;
+            text-transform: capitalize;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        input {
+            width: 83%;
+            height: 35px;
+            padding: 0 12px;
+        }
+
+        .d-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+                            /* ===== classes ===== */
+        /* ===== button ===== */
+        .btn {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            box-shadow: var(--box-shadow-white);
+            font-size: 16px;
+            font-weight: 600;
+            border: 1px solid var(--color-white);
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 10px 12px;
+            transition: 0.3s all ease-in-out;
+            text-transform: capitalize;
+        }
+
+        /* ===== hover/active effects ===== */
+        .btn:hover {
+            background-color: var(--color-white);
+            color: var(--color-black);
+            box-shadow: var(--box-shadow-black);
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* ===== guess-section ===== */
+        .guess-section {
+            text-align: center;
+        }
+
+        .guessCard {
+            width: 520px;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            box-shadow: var(--box-shadow-black);
+            border-radius: 10px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===== ids =====   */
+        #guessForm {
+            margin: 10px 0;
+        }
+
+        #guessBox {
+            margin-bottom: 10px;
+            text-transform: none;
+        }
+    </style>
+</head>
+<body>
+    <section class="guess-section">
+        <!-- ===== title ===== -->
+        <h1>9. number guess game</h1>
+
+        <!-- ===== guess card ===== -->
+        <div class="guessCard">
+            <div class="d-flex">
+                <h2>number guess</h2>
+                <p>attempts: <spand id="attemptsCount">0</span></p>
+            </div>
+
+            <form id="guessForm">
+                <input type="number" name="guessNum" id="numberInput" placeholder="Enter 1-100...">
+                <button class="btn" type="submit" id="guessBtn">guess</button>
+            </form>
+
+            <div id="guessBox">
+                <p>Pick a number between 1 and 100 to start.</p>
+            </div>
+            <button type="button" class="btn" onclick="resetGame()">new game</button>
+        </div>
+    </section>
+
+    <script>
+        let guessFormEle = document.getElementById('guessForm');
+        let guessBoxEle = document.getElementById('guessBox');
+        let attemptsCountEle = document.getElementById('attemptsCount');
+        let numberInputEle = document.getElementById('numberInput');
+        let guessBtnEle = document.getElementById('guessBtn');
+
+        guessFormEle.addEventListener('submit', (e) => manageNumber(e));
+
+        let guessArr = [];
+        let attemptsCount = 0;
+
+        let guessingNumber = Math.ceil(Math.random() * 100);
+
+        function manageNumber(e) {
+            e.preventDefault();
+            
+            let data = Object.fromEntries(new FormData(guessFormEle));
+            
+            
+            const payload = {
+                ...data,
+                id: crypto.randomUUID(),
+                createdAt: new Date().toLocaleString(),
+                updatedAt: new Date().toLocaleString(),
+            }
+            
+            guessArr.push(payload);
+            showHint(guessArr, data);
+        }
+        
+        function showHint(guessArr, data) { 
+            if (data.guessNum.length === 0) return;
+            attemptsCount++;
+            attemptsCountEle.innerText = attemptsCount;
+            if (data.guessNum < guessingNumber) {
+                guessFormEle.reset();
+                guessBoxEle.innerHTML = '<p>Too Low! Try a higher number.</p>';          
+            } else if (data.guessNum > guessingNumber) {
+                guessFormEle.reset();
+                guessBoxEle.innerHTML = '<p>Too High! Try a lower number.</p>';
+            } else {
+                guessBoxEle.innerHTML = `<p>${guessingNumber} is correct... You won in ${attemptsCount} attempts!</p>`;
+                guessingNumber = Math.ceil(Math.random() * 100);
+                attemptsCount = 0;
+                numberInputEle.disabled = true;
+                guessBtnEle.disabled = true;
+            }
+        }
+
+        function resetGame() {
+            numberInputEle.disabled = false;
+            guessBtnEle.disabled = false;
+            guessFormEle.reset();
+            attemptsCountEle.innerText = attemptsCount;
+            guessBoxEle.innerHTML = `<p>Pick a number between 1 and 100 to start.</p>`;
+        }
+    </script>
+</body>
+</html>
