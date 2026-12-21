@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basic Calculator</title>
+    <title>Notes App</title>
 
                                             <!-- ===== Custom Style Sheet ===== -->
     <style>
@@ -87,6 +87,10 @@
             text-transform: capitalize;
         }
 
+        .btn2 {
+            margin: 5px 0;
+        }
+
         /* ===== hover/active effects ===== */
         .btn:hover {
             background-color: var(--color-white);
@@ -115,6 +119,7 @@
 
         /* ===== ids ===== */
         #noteList {
+            width: 100%;
             color: var(--color-muted);
             padding: 35px;
             border: 1px solid var(--color-white);
@@ -132,24 +137,115 @@
         <div class="notesCard">
             <div class="d-flex">
                 <h2>notes app</h2>
-                <p><span>0</span> notes</p>
+                <p><span id="noteCount">0</span> notes</p>
             </div>
-
-            <input type="text" name="noteTitle" placeholder="Note title (optional)...">
-            <textarea name="noteDescription" placeholder="Write your note here..." rows="5"></textarea>
-
-            <div class="right">
-                <button class="btn">clear</button>
-                <button class="btn">+ save note</button>
-            </div>
+            
+            <form id="noteForm">
+                <input type="text" name="noteTitle" id="noteTitle" placeholder="Note title (optional)...">
+                <textarea name="noteDescription" id="noteDescription" placeholder="Write your note here..." rows="5" required></textarea>
+    
+                <div class="right">
+                    <button class="btn" type="button" onclick="clearNotes()">clear</button>
+                    <button class="btn" type="submit">+ save note</button>
+                </div>
+            </form>
 
             <input type="text" name="noteSearch" placeholder="Search notes by title or content...">
 
-            <div id="noteList">No notes yet. Write one above to get started.</div>
+            <table id="noteList" border="1">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Title</th>
+                        <th>Note</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="3">No notes yet. Write one above to get started.</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </section>
 
     <script>
+        let noteFormEle = document.getElementById('noteForm');
+        let noteListEle = document.getElementById('noteList');
+        let noteCountEle = document.getElementById('noteCount');
+        let noteCount = 0;
+        
+        let noteArr = JSON.parse(localStorage.getItem('_noteArr')) || [];
+        showNote(noteArr);
+        
+        noteFormEle.addEventListener('submit', (e) => saveNote(e));
+
+        function saveNote(e) {
+            e.preventDefault();
+
+            let data = Object.fromEntries(new FormData(noteFormEle));
+            let isValid = Object.values(data).includes('');
+
+
+            const payload = {
+                    ...data,
+                    id: crypto.randomUUID(),
+                    createdAt: new Date().toLocaleString(),
+                    updatedAt: new Date().toLocaleString()
+            }
+
+            noteCount++;
+            noteArr.push(payload);
+            localStorage.setItem('_noteArr', JSON.stringify(noteArr));
+            showNote(noteArr);
+        }
+
+        function showNote(noteArr) {
+            noteFormEle.reset();
+            const tbody = noteListEle.getElementsByTagName("tbody")[0];
+
+            noteCountEle.innerText = noteCount;
+            
+            if (noteArr.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="3">No notes yet. Write one above to get started.</td>
+                    </tr>`;
+                return;
+            }
+        
+            let html = '';
+            noteArr.forEach(note => {
+                html += `
+                    <tr>
+                        <td>${note.id}</td>
+                        <td>${note.noteTitle || ''}</td>
+                        <td>${note.noteDescription}</td>
+                        <td><button class='btn btn2' onclick="deleteNotes('${note.id}')">delete</button></td>
+                    </tr>`;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        function clearNotes() {
+            noteCount = 0;
+            localStorage.removeItem('_noteArr');
+            noteArr = [];
+            showNote(noteArr);
+        }
+
+        function deleteNotes(id) {
+
+            const noteIndex = noteArr.findIndex((s) => s.id === id);
+            if (noteIndex === -1) return alert("Note not found to delete");
+
+            noteArr.splice(noteIndex, 1);
+            localStorage.setItem('_noteArr', JSON.stringify(noteArr));
+            noteCount--;
+            showNote(noteArr);
+        };
     </script>
 </body>
 </html>
