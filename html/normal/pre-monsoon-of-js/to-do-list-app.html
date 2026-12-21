@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+
+                                            <!-- ===== Custom Style Sheet ===== -->
+    <style>
+                            /* ===== root color/box-shadow variables ===== */
+        :root {
+            /* ===== color ===== */
+            --color-black: #0b0d10;
+            --color-white: #ffffff;
+            --color-yellow: #facc15;
+            --color-muted: #94a3b8;
+
+            /* ===== box-shadow ===== */
+            --box-shadow-black: 0 18px 36px -10px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -24px 36px -24px rgba(0, 0, 0, 0.75);
+            --box-shadow-white: 0 18px 36px -10px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -24px 36px -24px rgba(15, 23, 42, 0.16);
+        }
+
+                            /* ===== common ===== */
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+
+        body {
+            font-size: 16px;
+            font-family: sans-serif;
+            text-transform: capitalize;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        input {
+            width: 77%;
+            height: 35px;
+            border-radius: 8px;
+            border: none;
+            padding: 0 16px;
+            font-size: 14px;
+        }
+
+        .d-none {
+            display: none;
+        }
+
+                            /* ===== classes ===== */
+        /* ===== button ===== */
+        .btn {
+            background-color: var(--color-yellow);
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            padding: 12px 24px;
+            transition: 0.3s all ease-in-out;
+            text-transform: capitalize;
+        }
+        
+        /* ===== hover/active effects ===== */
+        .btn:hover {
+            background-color: var(--color-white);
+            color: var(--color-black);
+            box-shadow: var(--box-shadow-black);
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* ===== toDo-section ===== */
+        .toDo-section {
+            text-align: center;
+        }
+
+        .toDoCard {
+            width: 520px;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            box-shadow: var(--box-shadow-black);
+            border-radius: 10px;
+            margin: 0 auto;
+            padding: 28px;
+        }
+
+        .div1,
+        .div2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .taskList {
+            border: 1px solid var(--color-muted);
+            width: 100%;
+            border-radius: 8px;
+            padding: 30px;
+            color: var(--color-muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <section class="toDo-section">
+        <!-- ===== title ===== -->
+        <h1>7. To-Do List App</h1>
+
+        <!-- ===== toDo card ===== -->
+        <div class="toDoCard">
+            <div class="div1">
+                <h2>to-do list</h2>
+                <p><span id="countTask">0</span> tasks</p>
+            </div>
+            
+            <div class="div2">
+                <input type="text" id="taskInput" placeholder="Write a new task...">
+                <button class="btn" onclick="addTask()">+ add</button>
+            </div>
+
+            <div class="taskList" id="taskList">
+                <p id="defaultTask">no tasks yet. add one above!</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let taskInputEle = document.getElementById('taskInput');
+        let taskListEle = document.getElementById('taskList');
+        let defaultTaskEle = document.getElementById('defaultTask');
+        let countTaskEle = document.getElementById('countTask');
+
+        let taskCount = 0;
+
+        function addTask() {
+            if (taskInputEle.value) {
+                taskCount++;
+
+                defaultTaskEle.classList.add('d-none');
+                let newpEle = document.createElement('p');
+
+                newpEle.textContent = (`${taskCount}. ${taskInputEle.value}`);
+                newpEle.style.textAlign = 'left';
+                newpEle.style.color = 'var(--color-white)';
+                newpEle.style.paddingBottom = '5px';
+                
+                taskInputEle.value = '';
+                countTaskEle.innerText = taskCount; 
+                taskListEle.append(newpEle);
+            }
+        }
+    </script>
+</body>
+</html>
