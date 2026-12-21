@@ -14,6 +14,8 @@
             --color-white: #ffffff;
             --color-yellow: #facc15;
             --color-muted: #94a3b8;
+            --color-red: #ef4444;
+            --color-light-red: #fca5a5;
 
             /* ===== box-shadow ===== */
             --box-shadow-black: 0 18px 36px -10px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -24px 36px -24px rgba(0, 0, 0, 0.75);
@@ -53,6 +55,16 @@
             display: none;
         }
 
+        .d-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        hr {
+            margin: 15px 0;
+        }
+
                             /* ===== classes ===== */
         /* ===== button ===== */
         .btn {
@@ -66,16 +78,49 @@
             transition: 0.3s all ease-in-out;
             text-transform: capitalize;
         }
-        
+
+        .btn2 {
+            background-color: var(--color-yellow);
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 6px 12px;
+            transition: 0.3s all ease-in-out;
+            text-transform: capitalize;
+        }
+
+        .btn3 {
+            background-color: var(--color-light-red);
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            padding: 9px 14px;
+            transition: 0.3s all ease-in-out;
+            text-transform: capitalize;
+        }
+
         /* ===== hover/active effects ===== */
-        .btn:hover {
+        .btn:hover,
+        .btn2:hover {
             background-color: var(--color-white);
             color: var(--color-black);
             box-shadow: var(--box-shadow-black);
             transform: translateY(-1px);
         }
 
-        .btn:active {
+        .btn3:hover {
+            background-color: var(--color-red);
+            color: var(--color-white);
+            box-shadow: var(--box-shadow-black);
+            transform: translateY(-1px);
+        }
+
+        .btn:active,
+        .btn2:active {
             transform: translateY(1px);
         }
 
@@ -95,7 +140,7 @@
         }
 
         .div1,
-        .div2 {
+        #taskForm {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -106,9 +151,40 @@
             border: 1px solid var(--color-muted);
             width: 100%;
             border-radius: 8px;
-            padding: 30px;
+            padding: 20px;
+            font-size: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+        
+        .task-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+                            /* ===== ids ===== */
+        .taskList,
+        #countTaskTitle {
             color: var(--color-muted);
+        }
+
+        #countTaskTitle {
+            text-transform: none;
             font-size: 14px;
+        }
+
+        #defaultTask {
+            text-transform: none;
         }
     </style>
 </head>
@@ -121,44 +197,129 @@
         <div class="toDoCard">
             <div class="div1">
                 <h2>to-do list</h2>
-                <p><span id="countTask">0</span> tasks</p>
+                <p id="countTaskTitle"><span id="countTask">0</span> tasks</p>
             </div>
             
-            <div class="div2">
-                <input type="text" id="taskInput" placeholder="Write a new task...">
-                <button class="btn" onclick="addTask()">+ add</button>
-            </div>
+            <!-- ===== input form ===== -->
+            <form id="taskForm">
+                <input type="hidden" name="taskEditId">
+                <input type="text" id="taskInput" name="taskName" placeholder="Write a new task..." required>
+                <button class="btn" type="submit">+ add</button>
+            </form>
 
+            <!-- ===== task list ==== -->
             <div class="taskList" id="taskList">
-                <p id="defaultTask">no tasks yet. add one above!</p>
-            </div>
+                <p id="defaultTask">No tasks yet. Add one above!</p>
+            </div><hr>
+
+            <button class="btn3" onclick="clearAllTask()">clear all</button>
         </div>
     </section>
 
     <script>
+        // ===== target ele =====
         let taskInputEle = document.getElementById('taskInput');
         let taskListEle = document.getElementById('taskList');
         let defaultTaskEle = document.getElementById('defaultTask');
         let countTaskEle = document.getElementById('countTask');
-
         let taskCount = 0;
+        
+        let taskFormEle = document.getElementById('taskForm');
+        let taskData = [];
 
-        function addTask() {
-            if (taskInputEle.value) {
+        taskFormEle.addEventListener('submit', (e) => manageTask(e));
+
+        // ===== manage task on submit =====
+        function manageTask(e) {
+            e.preventDefault();
+
+            const data = Object.fromEntries(new FormData(taskFormEle));
+            const isValid = Object.values(data).includes("");
+
+            if (data?.taskEditId) {
+                const updatedTask = taskData.map((s) => {
+                    if(s.id === data.taskEditId) {
+                        delete data.taskEditId;
+
+                        return { ...s, ...data, updatedAt: new Date().toLocaleString() }
+                    } else {
+                        return s
+                    }
+                });
+                taskData = updatedTask;
+                taskFormEle.elements['taskEditId'].value = '';
+            } else {
                 taskCount++;
 
-                defaultTaskEle.classList.add('d-none');
-                let newpEle = document.createElement('p');
+                delete data.taskEditId;
 
-                newpEle.textContent = (`${taskCount}. ${taskInputEle.value}`);
-                newpEle.style.textAlign = 'left';
-                newpEle.style.color = 'var(--color-white)';
-                newpEle.style.paddingBottom = '5px';
-                
-                taskInputEle.value = '';
-                countTaskEle.innerText = taskCount; 
-                taskListEle.append(newpEle);
+                const payload = {
+                    ...data,
+                    id: crypto.randomUUID(),
+                    createdAt: new Date().toLocaleString(),
+                    updatedAt: new Date().toLocaleString()
+                }
+
+                taskData.push(payload);
             }
+
+            showTask(taskData);
+            }
+
+        // ===== show task list =====
+        function showTask(taskData) {
+            if (!taskData || !Array.isArray(taskData)) return;
+
+            countTaskEle.innerText = taskCount;
+            taskFormEle.reset();
+            let html = '';
+
+            taskData.forEach(task => {
+                html += `
+                    <div class="task-item">
+                        <span>${task.taskName}</span>
+                        <div class="task-actions">
+                            <button type="button" class="btn2" onclick="updateTask('${task.id}')">Update</button>
+                            <button type="button" class="btn2" onclick="deleteTask('${task.id}')">Delete</button>
+                        </div>
+                    </div>`;
+            });
+
+            taskListEle.innerHTML = html;
+            taskListEle.style.color = 'var(--color-white)';
+
+            if (taskCount === 0) {
+                taskListEle.innerText = 'No tasks yet. Add one above!';
+                taskListEle.style.color = 'var(--color-muted)';
+                taskListEle.style.textTransform = 'none';
+            }
+        }
+
+        // ===== delete a task from list =====
+        function deleteTask(id) {
+
+            const taskIndex = taskData.findIndex((s) => s.id === id);
+            if (taskIndex === -1) return alert("Task not found to delete");
+
+            taskData.splice(taskIndex, 1);
+            taskCount--;
+            showTask(taskData);
+        }
+
+        // ===== clear all task at once =====
+        function clearAllTask(id) {
+            taskData = [];
+            taskCount = 0;
+            showTask(taskData);
+        }
+
+        // ===== update task =====
+        function updateTask(id) {
+            const task = taskData.find((s) => s.id === id);
+            if (!task) return alert("Task not found to update");
+
+            taskFormEle.elements["taskName"].value = task.taskName;
+            taskFormEle.elements["taskEditId"].value = task.id;
         }
     </script>
 </body>
