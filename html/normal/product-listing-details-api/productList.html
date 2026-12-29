@@ -33,17 +33,34 @@
 <body>
     <section class="py-5 text-capitalize">
         <div class="container">
-            <!-- ===== title ===== -->
-            <h1 class="pb-3">explore products</h1>
+            <div class="d-flex justify-content-between align-items-center">
+                <!-- ===== title ===== -->
+                <h1 class="pb-3">explore products</h1>
+                <p class="fw-bold">showing <span id="productLimit">0 </span>of <span id="productTotal">0 </span>products</p>
+            </div>
             <!-- ===== products list ===== -->
             <div class="display-products row row-cols-4 g-3"></div>
+            <div class="py-5">
+                <span>< prev</span>
+                <span>1</span>
+                <span>2</span>
+                <span>3</span>
+                <span>4</span>
+                <span>...</span>
+                <span>17</span>
+                <span onclick="productNext()">next ></span>
+            </div>
         </div>
     </section>
 
     <script>
-        let getProducts = async (limit = 12) => {
+        let limit = 12;
+        let skip = 0;
+        let totalProduct = limit;
+
+        let getProducts = async () => {
             try {
-                let res = await fetch(`https://dummyjson.com/products?limit=${limit}`)
+                let res = await fetch(`https://dummyjson.com/products?limit=${limit}&skip=${skip}`);
                 if (!res.ok) throw new Error('Request failed: ' + res.statusText);
 
                 let data = await res.json();
@@ -88,6 +105,14 @@
             });
 
             document.getElementsByClassName('display-products')[0].innerHTML = html;
+            document.getElementById('productLimit').innerText = `${skip + 1}/${limit} `;
+            document.getElementById('productTotal').innerText = `${data.total} `;
+        }
+
+        function productNext() {
+            skip += limit;
+            totalProduct * 2;
+            getProducts()
         }
     </script>
 </body>
