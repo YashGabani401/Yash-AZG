@@ -29,6 +29,7 @@
 
         .thumbnail {
             height: 181px;
+            width: 181px;
             margin: 0 auto;
         }
     </style>
@@ -37,7 +38,7 @@
     <header class="sticky-top">
         <nav class="navbar navbar-dark bg-dark py-3">
             <div class="container">
-                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="./productList.html">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
                     <span class="bg-primary text-white rounded-2 d-inline-flex justify-content-center align-items-center" style="width: 28px; height: 28px;">
                         <i class="fa-solid fa-bag-shopping small"></i>
                     </span>
@@ -144,11 +145,11 @@
             data.products.forEach(product => {
                 html += `<div class="col">
                         <div class="card shadow-sm pb-3 px-3 h-100">
-                            <div class="thumbnail">
-                                <a href="./productDetails.html?id=${product.id}">
+                            <a href="./productDetails.html?id=${product.id}">
+                                <div class="thumbnail">
                                     <img src="${product.thumbnail}" alt="${product.title}">
-                                </a>
-                            </div>
+                                </div>
+                            </a>
 
                             <div class="d-flex justify-content-between">
                                 <p class="text-uppercase">${product.category}</p>
