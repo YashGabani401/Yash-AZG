@@ -10,6 +10,9 @@
 
     <!-- ===== css ===== -->
     <link rel="stylesheet" href="./assets/css/common.css">
+
+    <!-- ===== font-awesome ===== -->
+    <link rel="stylesheet" href="./assets/plugins/fontawesome/css/all.min.css">
     <style>
         * {
            box-sizing: border-box;
@@ -47,6 +50,7 @@
                 <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext3()" id="btn3">3</span>
                 <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext4()" id="btn4">4</span>
                 <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext5()" id="btn5">5</span>
+                <span class="border rounded-3 shadow-sm px-3 py-2 pointer" id="btnDots">...</span>
                 <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext()" id="nextBtn">next ></span>
             </div>
         </div>
@@ -91,7 +95,7 @@
                             <p class="line-clamp-2">${product.description}</p>
                             <div class="d-flex justify-content-between">
                                 <p>$${product.price}</p>
-                                <p>${product.rating}</p>
+                                <p><i class="fa-solid fa-star text-warning"></i> ${product.rating}</p>
                             </div>
                             <div class="d-flex justify-content-between">
                                 <p>${product.availabilityStatus}</p>
@@ -118,10 +122,24 @@
                 document.getElementById('nextBtn').classList.remove('text-muted', 'pe-none', 'text-secondary', 'bg-body-secondary');
             }
 
-            if (skip === 24) {
-                document.getElementById('btn3').classList.add('pe-none', 'bg-primary', 'text-white');
-            } else {
-                document.getElementById('btn3').classList.remove('pe-none', 'bg-primary', 'text-white');
+            let currentPage = (skip / 12) + 1;
+            let btnDotsEle = document.getElementById('btnDots');
+            
+            for (let i = 1; i <= 5; i++) {
+                let btn = document.getElementById(`btn${i}`);
+            
+                if (i === currentPage) {
+                    btn.classList.remove('bg-white', 'text-dark', 'border');
+                    btn.classList.add('pe-none', 'bg-primary', 'text-white');
+                    btnDotsEle.classList.remove('pe-none', 'bg-primary', 'text-white');
+                } else {
+                    btn.classList.remove('pe-none', 'bg-primary', 'text-white');
+                    btn.classList.add('bg-white', 'text-dark', 'border');
+                }
+            }
+
+            if (currentPage > 5) {
+                btnDotsEle.classList.add('pe-none', 'bg-primary', 'text-white');
             }
         }
         
