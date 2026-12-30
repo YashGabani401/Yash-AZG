@@ -13,6 +13,9 @@
 
     <!-- ===== font-awesome ===== -->
     <link rel="stylesheet" href="./assets/plugins/fontawesome/css/all.min.css">
+
+    <!-- ===== wow ===== -->
+    <link rel="stylesheet" href="./assets/plugins/wow/css/animate.min.css">
     <style>
         * {
            box-sizing: border-box;
@@ -61,13 +64,13 @@
     <main>
         <section class="py-3 text-capitalize">
             <div class="container">
-                <div class="d-flex justify-content-between align-items-center py-3">
+                <div class="d-flex justify-content-between align-items-center py-3 wow animate__animated animate__fadeIn">
                     <!-- ===== title ===== -->
                     <h1>explore products</h1>
                     <p class="fw-semibold bg-white border rounded-3 shadow-sm px-3 py-1 mb-0">showing <span id="productLimit">0 </span>of <span id="productTotal">0 </span>products</p>
                 </div>
 
-                <div class="card shadow-sm border-0 rounded-3 p-3 mb-4 bg-white">
+                <div class="card shadow-sm border-0 rounded-3 p-3 mb-4 bg-white wow animate__animated animate__fadeIn">
                     <div class="row g-3 align-items-end">
                         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                             <label for="categoryBox" class="form-label small fw-semibold text-secondary mb-1">
@@ -93,13 +96,14 @@
                 </div>
     
                 <!-- ===== products list ===== -->
-                 <div id="loader" class="text-center py-5">
+                <div id="loader" class="text-center py-5">
                     <div class="spinner-border text-primary" role="status"></div>
                 </div>
                 <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
                 
-                <div class="display-products row row-cols-4 g-3"></div>
-                <div class="py-5 text-center">
+                <div class="display-products row row-cols-4 g-3 wow animate__animated animate__fadeInUp"></div>
+
+                <div class="py-5 text-center wow animate__animated animate__fadeInUp">
                     <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productPrev()" id="prevBtn">< prev</span>
                     <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext1()" id="btn1">1</span>
                     <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext2()" id="btn2">2</span>
@@ -112,6 +116,9 @@
             </div>
         </section>
     </main>
+    
+    <!-- ===== wow ===== -->
+    <script src="./assets/plugins/wow/js/wow.min.js"></script>
     
     <script>
         let btnDotsEle = document.getElementById('btnDots');
@@ -204,7 +211,7 @@
             }
 
             productsToDisplay.forEach(product => {
-                html += `<div class="col">
+                html += `<div class="col wow animate__animated animate__fadeInUp">
                         <div class="card shadow-sm pb-3 px-3 h-100">
                             <a href="./productDetails.html?id=${product.id}">
                                 <div class="thumbnail">
@@ -214,7 +221,7 @@
 
                             <div class="d-flex justify-content-between">
                                 <p class="text-uppercase">${product.category}</p>
-                                <p>${product.brand || 'general'}</p>
+                                <p>${product.brand || 'generic'}</p>
                             </div>
 
                             <h2 class="h6"><a href="./productDetails.html?id=${product.id}" class="text-decoration-none text-dark">${product.title}</a></h2>
@@ -368,7 +375,7 @@
 
         sortBoxEle.addEventListener('change', (e) => {
             showProducts(currentData);
-        })
+        });
         
         categoryBoxEle.addEventListener('change', async (e) => {
             skip = 0;
@@ -387,7 +394,14 @@
                 console.log(err.message);
             }
             showProducts(currentData);
-        })
+        });
+
+      document.addEventListener("DOMContentLoaded", function() {
+        // A. Run WOW Animations
+        try {
+          new WOW({ boxClass: 'wow', animateClass: 'animate__animated', offset: 60 }).init();
+        } catch(e) { console.error("WOW failed:", e); }
+      });
     </script>
 </body>
 </html>

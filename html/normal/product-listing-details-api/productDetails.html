@@ -13,6 +13,9 @@
 
     <!-- ===== font-awesome ===== -->
     <link rel="stylesheet" href="./assets/plugins/fontawesome/css/all.min.css">
+
+    <!-- ===== wow ===== -->
+    <link rel="stylesheet" href="./assets/plugins/wow/css/animate.min.css">
     <style>
         img {
             object-fit: cover;
@@ -48,22 +51,26 @@
     </header>
 
     <main>
-        <section class="text-capitalize">
+        <section class="py-3 text-capitalize">
             <div class="container">
-                <a href="./productList.html" class="my-4 btn btn-outline-dark d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2 fw-medium">
+                <a href="./productList.html" class="mb-4 mt-3 btn btn-outline-dark d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2 fw-medium wow animate__animated animate__fadeIn">
                     <i class="fa-solid fa-arrow-left"></i>
                     <span>Back to Products</span>
                 </a>
+
                 <!-- ===== product details ===== -->
                  <div id="loader" class="text-center py-5">
                     <div class="spinner-border text-primary" role="status"></div>
                 </div>
                 <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
                 
-                <div class="display-product"></div>
+                <div class="display-product wow animate__animated animate__fadeInUp"></div>
             </div>
         </section>
     </main>
+
+    <!-- ===== wow ===== -->
+    <script src="./assets/plugins/wow/js/wow.min.js"></script>
 
     <script>
         let id = new URLSearchParams(window.location.search).get('id');
@@ -118,7 +125,7 @@
 
             let html = '';
 
-            html = `<div class="card shadow-sm p-4 d-flex gap-4 flex-row">
+            html = `<div class="card shadow-sm p-4 d-flex gap-4 flex-row wow animate__animated animate__fadeInUp">
                         <div class="col-5">
                             <div class="d-flex justify-content-center align-items-center bg-light rounded-4" style="height:320px;">
                                 <img id="mainImg" src="${(data.images && data.images[0]) || data.thumbnail}" alt="${data.title}" style="max-height:100%;max-width:100%;">
@@ -132,7 +139,7 @@
                     
                         <div>
                             <span class="text-uppercase badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1">${data.category}</span>
-                            <span>brand: <span class="fw-bold">${data.brand || 'general'}</span></span>
+                            <span>brand: <span class="fw-bold">${data.brand || 'generic'}</span></span>
                             
                             <h2 class="my-2">${data.title}</h2>
 
@@ -179,27 +186,27 @@
                             <h2 class="h5 fw-bold"><i class="fa-solid fa-ruler-combined"></i> specifications</h2><hr>
 
                             <div class="pb-5 pt-2 small">
-                                <div class="d-flex justify-content-between px-2 py-2 mb-2 bg-light rounded-3 border">
+                                <div class="d-flex justify-content-between px-2 py-2 wow animate__animated animate__fadeInUp mb-2 bg-light rounded-3 border">
                                     <span>sku</span>
                                     <span class="fw-bold">${data.sku}</span>
                                 </div>
                             
-                                <div class="d-flex justify-content-between px-2 py-2 mb-2">
+                                <div class="d-flex justify-content-between px-2 py-2 wow animate__animated animate__fadeInUp mb-2">
                                     <span>weight</span>
                                     <span class="fw-bold">${data.weight}</span>
                                 </div>
                             
-                                <div class="d-flex justify-content-between px-2 py-2 mb-2 bg-light rounded-3 border">
+                                <div class="d-flex justify-content-between px-2 py-2 wow animate__animated animate__fadeInUp mb-2 bg-light rounded-3 border">
                                     <span>width</span>
                                     <span class="fw-bold">${data.dimensions.width}</span>
                                 </div>
                             
-                                <div class="d-flex justify-content-between px-2 py-2 mb-2">
+                                <div class="d-flex justify-content-between px-2 py-2 wow animate__animated animate__fadeInUp mb-2">
                                     <span>height</span>
                                     <span class="fw-bold">${data.dimensions.height}</span>
                                 </div>
                             
-                                <div class="d-flex justify-content-between px-2 py-2 mb-2 bg-light rounded-3 border">
+                                <div class="d-flex justify-content-between px-2 py-2 wow animate__animated animate__fadeInUp mb-2 bg-light rounded-3 border">
                                     <span>depth</span>
                                     <span class="fw-bold">${data.dimensions.depth}</span>
                                 </div>
@@ -210,52 +217,52 @@
                             <h2 class="h5 fw-bold"><i class="fa-solid fa-shield-halved"></i> shipping & policies</h2><hr>
 
                             <div class="py-2">
-                                <span class="text-muted"><i class="fa-solid fa-truck-fast"></i> shipping information</span><br>
-                                <span class="ps-4 fw-bold">${data.shippingInformation}</span><hr>
+                                <span class="text-muted wow animate__animated animate__fadeInUp"><i class="fa-solid fa-truck-fast"></i> shipping information</span><br>
+                                <span class="ps-4 fw-bold wow animate__animated animate__fadeInUp">${data.shippingInformation}</span><hr>
                             
-                                <span class="text-muted"><i class="fa-regular fa-circle-check"></i> warranty</span><br>
-                                <span class="ps-4 fw-bold">${data.warrantyInformation}</span><hr>
+                                <span class="text-muted wow animate__animated animate__fadeInUp"><i class="fa-regular fa-circle-check"></i> warranty</span><br>
+                                <span class="ps-4 fw-bold wow animate__animated animate__fadeInUp">${data.warrantyInformation}</span><hr>
                             
-                                <span class="text-muted"><i class="fa-solid fa-rotate-left"></i> return policy</span><br>
-                                <span class="ps-4 fw-bold">${data.returnPolicy}</span>
+                                <span class="text-muted wow animate__animated animate__fadeInUp"><i class="fa-solid fa-rotate-left"></i> return policy</span><br>
+                                <span class="ps-4 fw-bold wow animate__animated animate__fadeInUp">${data.returnPolicy}</span>
                             </div>
                         
-                            <div class="bg-light rounded-3 px-3 py-4 mt-3 mb-4 align-items-center border border-success-subtle d-flex justify-content-between">
+                            <div class="bg-light rounded-3 px-3 py-4 mt-3 mb-4 align-items-center border border-success-subtle d-flex justify-content-between wow animate__animated animate__fadeInUp">
                                 <div>
-                                    <span class="text-muted">verification barcode</span><br>
-                                    <span class="fw-bold">${data.meta.barcode}</span>
+                                    <span class="text-muted wow animate__animated animate__fadeInUp">verification barcode</span><br>
+                                    <span class="fw-bold wow animate__animated animate__fadeInUp">${data.meta.barcode}</span>
                                 </div>
                             
-                                <div>
+                                <div class="wow animate__animated animate__fadeInUp">
                                     <img src="${data.meta.qrCode}" class="qrCode" alt="qrCode">
                                 </div>
                             </div>
                         </div>
                     </div>`
 
-            html += `<div>
+            html += `<div class="wow animate__animated animate__fadeInUp">
                         <h2 class="h4 fw-bold">
                             <i class="fa-regular fa-comment-dots text-primary me-2"></i>Customer Reviews (${data.reviews.length})
                         </h2>
 
-                        <div class="my-1 row g-3">
+                        <div class="my-1 row g-3 wow animate__animated animate__fadeInUp">
                             ${data.reviews.map(review => `
                                 <div class="col-md-4">
                                     <div class="card shadow-sm h-100 px-4 py-3">
                                         <div class="d-flex justify-content-between">
-                                            <span class="fw-bold">${review.reviewerName}</span>
-                                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-1">
+                                            <span class="fw-bold wow animate__animated animate__fadeInUp">${review.reviewerName}</span>
+                                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-1 wow animate__animated animate__fadeInUp">
                                                 <i class="fa-solid fa-star text-warning me-1"></i>${review.rating}/5
                                             </span>
                                         </div>
                                     
-                                        <span>${new Date(review.date).toLocaleDateString()}</span>
+                                        <span class="wow animate__animated animate__fadeInUp">${new Date(review.date).toLocaleDateString()}</span>
                                     
-                                        <div class="d-inline-flex gap-1 my-2">
+                                        <div class="d-inline-flex gap-1 my-2 wow animate__animated animate__fadeInUp">
                                             ${getStars(review.rating)}
                                         </div>
                                     
-                                        <span class="text-muted">"${review.comment}"</span>
+                                        <span class="text-muted wow animate__animated animate__fadeInUp">"${review.comment}"</span>
                                     </div>
                                 </div>
                             `).join('')}
@@ -264,6 +271,13 @@
 
             document.getElementsByClassName('display-product')[0].innerHTML = html;
         }
+
+      document.addEventListener("DOMContentLoaded", function() {
+        // A. Run WOW Animations
+        try {
+          new WOW({ boxClass: 'wow', animateClass: 'animate__animated', offset: 60 }).init();
+        } catch(e) { console.error("WOW failed:", e); }
+      });
     </script>
 </body>
 </html>
