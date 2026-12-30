@@ -28,8 +28,10 @@
 </head>
 <body>
     <header class="sticky-top">
+        <!-- ===== navigation bar ===== -->
         <nav class="navbar navbar-dark bg-dark py-3">
             <div class="container">
+                <!-- ===== brand name ===== -->
                 <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
                     <span class="bg-primary text-white rounded-2 d-inline-flex justify-content-center align-items-center" style="width: 28px; height: 28px;">
                         <i class="fa-solid fa-bag-shopping small"></i>
@@ -37,6 +39,7 @@
                     <span>ShopEase</span>
                 </a>
             
+                <!-- ===== search box ==== -->
                 <form class="d-flex gap-2 ms-auto" role="search" id="searchForm">
                     <div class="input-group" style="width: 320px;">
                         <span class="input-group-text bg-white border-end-0 text-muted">
@@ -51,19 +54,22 @@
     </header>
 
     <main>
+        <!-- ===== single product ===== -->
         <section class="py-3 text-capitalize">
             <div class="container">
+                <!-- ===== navigation ===== -->
                 <a href="./productList.html" class="mb-4 mt-3 btn btn-outline-dark d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2 fw-medium wow animate__animated animate__fadeIn">
                     <i class="fa-solid fa-arrow-left"></i>
                     <span>Back to Products</span>
                 </a>
 
-                <!-- ===== product details ===== -->
-                 <div id="loader" class="text-center py-5">
+                <!-- ===== erorr spinner ===== -->
+                <div id="loader" class="text-center py-5">
                     <div class="spinner-border text-primary" role="status"></div>
                 </div>
                 <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
                 
+                <!-- ===== product details ===== -->
                 <div class="display-product wow animate__animated animate__fadeInUp"></div>
             </div>
         </section>
@@ -73,12 +79,15 @@
     <script src="./assets/plugins/wow/js/wow.min.js"></script>
 
     <script>
+                                                // ===== targeted ele =====
         let id = new URLSearchParams(window.location.search).get('id');
         let searchFormEle = document.getElementById('searchForm');
 
+        // ===== error spinner =====
         let loaderEle = document.getElementById('loader');
         let errorBoxEle = document.getElementById('errorBox');
 
+        // ===== get product data =====
         let getProduct = async (id) => {
             loaderEle.classList.remove('d-none');
             errorBoxEle.classList.add('d-none');
@@ -99,8 +108,7 @@
             }
         };
 
-        window.addEventListener('load', () => getProduct(id));
-
+        // ===== product searching =====
         searchFormEle.addEventListener('submit', async (e) => {
             e.preventDefault()
             let formData = Object.fromEntries(new FormData(searchFormEle))
@@ -108,7 +116,9 @@
             window.location.href = `productList.html?search=${formData.search}`;
         });
 
+        // ===== read product =====
         function showProduct(data) {
+            // ===== rating stars =====
             const getStars = (rating) => {
                             let stars = '';
                             for (let i = 1; i <= 5; i++) {
@@ -123,9 +133,10 @@
                             return stars;
                         };
 
-            let html = '';
-
-            html = `<div class="card shadow-sm p-4 d-flex gap-4 flex-row wow animate__animated animate__fadeInUp">
+                        let html = '';
+                        
+                        html = `<div class="card shadow-sm p-4 d-flex gap-4 flex-row wow animate__animated animate__fadeInUp">
+                        // ===== product image gallery =====
                         <div class="col-5">
                             <div class="d-flex justify-content-center align-items-center bg-light rounded-4" style="height:320px;">
                                 <img id="mainImg" src="${(data.images && data.images[0]) || data.thumbnail}" alt="${data.title}" style="max-height:100%;max-width:100%;">
@@ -136,7 +147,8 @@
                                 `).join('')}
                             </div>
                         </div>
-                    
+                        
+                        // ===== product info =====
                         <div>
                             <span class="text-uppercase badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1">${data.category}</span>
                             <span>brand: <span class="fw-bold">${data.brand || 'generic'}</span></span>
@@ -147,21 +159,22 @@
                                   ${getStars(data.rating)}
                                   <span class="fw-bold">${data.rating}/5<span class="text-muted fw-normal"> (${data.reviews.length} customer reviews)</span></span>
                             </div>
-
+                            
                             
                             <div class="d-flex gap-2 bg-light rounded-3 px-3 py-2 my-3 align-items-center border border-success-subtle">
                                 <p class="h1 fw-bold">$${data.price}</p>
                                 <p class="badge bg-success rounded-pill px-3 py-2">${data.discountPercentage}% off</p>
-                            </div>
-                            
-                            <p class="text-muted">${data.description}</p>
-
-                            <div class="d-flex flex-wrap gap-2 my-3">
+                                </div>
+                                
+                                <p class="text-muted">${data.description}</p>
+                                
+                                <div class="d-flex flex-wrap gap-2 my-3">
                                 ${(data.tags || []).map(tag => `
-                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary border text-lowercase fw-bold">#${tag}</span>
+                                <span class="badge rounded-pill bg-secondary-subtle text-secondary border text-lowercase fw-bold">#${tag}</span>
                                 `).join('')}
                             </div>
 
+                            // ===== product status =====
                             <div class="d-flex gap-2">
                                 <div class="bg-light rounded-3 px-3 py-2 align-items-center border border-success-subtle col-4">
                                     <p class="small text-muted mb-1">status</p>
@@ -171,17 +184,19 @@
                                 <div class="bg-light rounded-3 px-3 py-2 align-items-center border border-success-subtle col-4">
                                     <p class="small text-muted mb-1">available stock</p>
                                     <span class="text-lowercase fw-bold">${data.stock} units</span>
-                                </div>
-                            
+                                    </div>
+                                    
                                 <div class="bg-light rounded-3 px-3 py-2 align-items-center border border-success-subtle col-4">
                                     <p class="small text-muted mb-1">Min. Order Qty</p>
                                     <span class="text-lowercase fw-bold">${data.minimumOrderQuantity} units</span>
                                 </div>
-                            </div>
+                                </div>
                         </div>
                     </div>
                     
+                    // ===== product inside details =====
                     <div class="d-flex justify-content-between gap-4 py-4">
+                        // ===== product specifications =====
                         <div class="card shadow-sm col-6 px-4 py-3">
                             <h2 class="h5 fw-bold"><i class="fa-solid fa-ruler-combined"></i> specifications</h2><hr>
 
@@ -190,7 +205,7 @@
                                     <span>sku</span>
                                     <span class="fw-bold">${data.sku}</span>
                                 </div>
-                            
+                                
                                 <div class="d-flex justify-content-between px-2 py-2 wow animate__animated animate__fadeInUp mb-2">
                                     <span>weight</span>
                                     <span class="fw-bold">${data.weight}</span>
@@ -199,13 +214,13 @@
                                 <div class="d-flex justify-content-between px-2 py-2 wow animate__animated animate__fadeInUp mb-2 bg-light rounded-3 border">
                                     <span>width</span>
                                     <span class="fw-bold">${data.dimensions.width}</span>
-                                </div>
-                            
-                                <div class="d-flex justify-content-between px-2 py-2 wow animate__animated animate__fadeInUp mb-2">
-                                    <span>height</span>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between px-2 py-2 wow animate__animated animate__fadeInUp mb-2">
+                                        <span>height</span>
                                     <span class="fw-bold">${data.dimensions.height}</span>
-                                </div>
-                            
+                                    </div>
+                                    
                                 <div class="d-flex justify-content-between px-2 py-2 wow animate__animated animate__fadeInUp mb-2 bg-light rounded-3 border">
                                     <span>depth</span>
                                     <span class="fw-bold">${data.dimensions.depth}</span>
@@ -213,6 +228,7 @@
                             </div>
                         </div>
                         
+                        // ===== product shipping & policies =====
                         <div class="card shadow-sm col-6 px-4 pt-3">
                             <h2 class="h5 fw-bold"><i class="fa-solid fa-shield-halved"></i> shipping & policies</h2><hr>
 
@@ -232,19 +248,20 @@
                                     <span class="text-muted wow animate__animated animate__fadeInUp">verification barcode</span><br>
                                     <span class="fw-bold wow animate__animated animate__fadeInUp">${data.meta.barcode}</span>
                                 </div>
-                            
+                                
                                 <div class="wow animate__animated animate__fadeInUp">
                                     <img src="${data.meta.qrCode}" class="qrCode" alt="qrCode">
-                                </div>
-                            </div>
-                        </div>
-                    </div>`
-
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>`
+                                    
+            // ===== customer reviews =====
             html += `<div class="wow animate__animated animate__fadeInUp">
                         <h2 class="h4 fw-bold">
                             <i class="fa-regular fa-comment-dots text-primary me-2"></i>Customer Reviews (${data.reviews.length})
                         </h2>
-
+                        
                         <div class="my-1 row g-3 wow animate__animated animate__fadeInUp">
                             ${data.reviews.map(review => `
                                 <div class="col-md-4">
@@ -257,27 +274,31 @@
                                         </div>
                                     
                                         <span class="wow animate__animated animate__fadeInUp">${new Date(review.date).toLocaleDateString()}</span>
-                                    
+                                        
                                         <div class="d-inline-flex gap-1 my-2 wow animate__animated animate__fadeInUp">
                                             ${getStars(review.rating)}
                                         </div>
                                     
                                         <span class="text-muted wow animate__animated animate__fadeInUp">"${review.comment}"</span>
                                     </div>
-                                </div>
-                            `).join('')}
+                                    </div>
+                                    `).join('')}
                         </div>
-                    </div>`;
+                        </div>`;
 
-            document.getElementsByClassName('display-product')[0].innerHTML = html;
-        }
+                        document.getElementsByClassName('display-product')[0].innerHTML = html;
+                    }
 
-      document.addEventListener("DOMContentLoaded", function() {
-        // A. Run WOW Animations
-        try {
-          new WOW({ boxClass: 'wow', animateClass: 'animate__animated', offset: 60 }).init();
-        } catch(e) { console.error("WOW failed:", e); }
-      });
+        // ===== wow animation =====
+        document.addEventListener("DOMContentLoaded", function() {
+            // A. Run WOW Animations
+            try {
+              new WOW({ boxClass: 'wow', animateClass: 'animate__animated', offset: 60 }).init();
+            } catch(e) { console.error("WOW failed:", e); }
+        });
+    
+        // ===== on window load =====
+        window.addEventListener('load', () => getProduct(id));
     </script>
 </body>
 </html>
