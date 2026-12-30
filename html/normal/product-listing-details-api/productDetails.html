@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product List</title>
+    <title>Product Details</title>
     
     <!-- ===== bootstrap ===== -->
     <link rel="stylesheet" href="./assets/plugins/bootstrap/bootstrap.min.css">
@@ -195,7 +195,7 @@
                                         <span>${new Date(review.date).toLocaleDateString()}</span>
                                     
                                         <div class="d-inline-flex gap-1 my-2">
-                                            ${getStars(data.rating)}
+                                            ${getStars(review.rating)}
                                         </div>
                                     
                                         <span class="text-muted">"${review.comment}"</span>
