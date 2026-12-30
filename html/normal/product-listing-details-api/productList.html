@@ -67,16 +67,29 @@
                     <p class="fw-semibold bg-white border rounded-3 shadow-sm px-3 py-1 mb-0">showing <span id="productLimit">0 </span>of <span id="productTotal">0 </span>products</p>
                 </div>
 
-                <div class="pb-3">
-                    <span>sort by</span><br>
-                    <select id="sortBox">
-                        <option value="default">default</option>
-                        <option value="priceAscending">price: low to high</option>
-                        <option value="priceDescending">price: high to low</option>
-                        <option value="a-z">title: a-z</option>
-                        <option value="z-a">title: z-a</option>
-                        <option value="ratingDescending">rating: high to low</option>
-                    </select>
+                <div class="card shadow-sm border-0 rounded-3 p-3 mb-4 bg-white">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <label for="categoryBox" class="form-label small fw-semibold text-secondary mb-1">
+                                <i class="fa-solid fa-layer-group me-1"></i> Category
+                            </label>
+                            <select id="categoryBox" class="form-select shadow-none text-capitalize"></select>
+                        </div>
+                    
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <label for="sortBox" class="form-label small fw-semibold text-secondary mb-1">
+                                <i class="fa-solid fa-arrow-up-wide-short me-1"></i> Sort By
+                            </label>
+                            <select id="sortBox" class="form-select shadow-none text-capitalize">
+                                <option value="default">default</option>
+                                <option value="priceAscending">price: low to high</option>
+                                <option value="priceDescending">price: high to low</option>
+                                <option value="a-z">title: a-z</option>
+                                <option value="z-a">title: z-a</option>
+                                <option value="ratingDescending">rating: high to low</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
     
                 <!-- ===== products list ===== -->
@@ -100,11 +113,14 @@
         let searchFormEle = document.getElementById('searchForm');
         let searchParam = new URLSearchParams(window.location.search).get('search');
         let sortBoxEle = document.getElementById('sortBox');
+        let categoryBoxEle = document.getElementById('categoryBox');
 
         let currentData = null;
 
         let limit = 12;
         let skip = 0;
+
+        let baseUrl = 'https://dummyjson.com';
 
         let getProducts = async () => {
             try {
@@ -133,6 +149,7 @@
             } finally {
                 console.log('Request finished');
             }
+            categoryBoxEle.value = 'all';
         });
 
         function showProducts(data) {
@@ -267,6 +284,24 @@
             windowScroll();
         }
 
+        async function showAllCategory() {
+            try {
+                let res = await fetch(`${baseUrl}/products/category-list`);
+                if (!res.ok) throw new Error('Failed to fetch categories');
+                
+                let categories = await res.json();
+                let categoryOptions = '<option value="all">all categories</option>';
+                
+                categories.forEach(category => {
+                    categoryOptions += `<option value="${category}">${category}</option>`
+                });
+                
+                categoryBoxEle.innerHTML = categoryOptions;
+            } catch (err) {
+                console.log(err.message);
+            }
+        };
+
         window.addEventListener('load', async () => {
             if (searchParam) {
                 try {
@@ -284,9 +319,28 @@
             } else {
                 getProducts();
             }
+            showAllCategory();
         });
 
         sortBoxEle.addEventListener('change', (e) => {
+            showProducts(currentData);
+        })
+        
+        categoryBoxEle.addEventListener('change', async (e) => {
+            if (categoryBoxEle.value === 'all') {
+                getProducts();
+                return;
+            }
+
+            try {
+                let res = await fetch(`${baseUrl}/products/category/${encodeURIComponent(categoryBoxEle.value)}`);
+                if (!res.ok) throw new Error('Failed to fetch category products');
+                    
+                let data = await res.json();
+                showProducts(data);
+            } catch (err) {
+                console.log(err.message);
+            }
             showProducts(currentData);
         })
     </script>
