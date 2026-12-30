@@ -71,7 +71,7 @@
                     <div class="row g-3 align-items-end">
                         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                             <label for="categoryBox" class="form-label small fw-semibold text-secondary mb-1">
-                                <i class="fa-solid fa-layer-group me-1"></i> Category
+                                <i class="fa-solid fa-layer-group me-1"></i>category
                             </label>
                             <select id="categoryBox" class="form-select shadow-none text-capitalize"></select>
                         </div>
@@ -93,6 +93,11 @@
                 </div>
     
                 <!-- ===== products list ===== -->
+                 <div id="loader" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                </div>
+                <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+                
                 <div class="display-products row row-cols-4 g-3"></div>
                 <div class="py-5 text-center">
                     <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productPrev()" id="prevBtn">< prev</span>
@@ -115,6 +120,9 @@
         let sortBoxEle = document.getElementById('sortBox');
         let categoryBoxEle = document.getElementById('categoryBox');
 
+        let loaderEle = document.getElementById('loader');
+        let errorBoxEle = document.getElementById('errorBox');
+
         let currentData = null;
 
         let limit = 12;
@@ -123,6 +131,9 @@
         let baseUrl = 'https://dummyjson.com';
 
         let getProducts = async () => {
+            loaderEle.classList.remove('d-none');
+            errorBoxEle.classList.add('d-none');
+            document.querySelector('.display-products').innerHTML = '';
             try {
                 let res = await fetch(`https://dummyjson.com/products?limit=${limit}&skip=${skip}`);
                 if (!res.ok) throw new Error('Request failed: ' + res.statusText);
@@ -131,14 +142,21 @@
                 showProducts(data);
             } catch (err) {
                 console.log(err.message);
+                errorBoxEle.textContent = 'Could not load this product: ' + err.message;
+                errorBoxEle.classList.remove('d-none');
             } finally {
                 console.log('Request finished');
+                document.getElementById('loader').classList.add('d-none');
             }
         };
 
         searchFormEle.addEventListener('submit', async (e) => {
             e.preventDefault()
+            skip = 0;
             let formData = Object.fromEntries(new FormData(searchFormEle))
+            loaderEle.classList.remove('d-none');
+            errorBoxEle.classList.add('d-none');
+            document.querySelector('.display-products').innerHTML = '';
             try {
                 let res = await fetch(`https://dummyjson.com/products/search?q=${formData.search}`);
                 if (!res.ok) throw new Error('Request failed: ' + res.statusText)
@@ -146,8 +164,11 @@
                 showProducts(data);
             } catch (err) {
                 console.log(err.message);
+                errorBoxEle.textContent = 'Could not load this product: ' + err.message;
+                errorBoxEle.classList.remove('d-none');
             } finally {
                 console.log('Request finished');
+                document.getElementById('loader').classList.add('d-none');
             }
             categoryBoxEle.value = 'all';
         });
@@ -171,6 +192,17 @@
             
             let html = '';
 
+            if (!productsToDisplay.length) {
+                document.getElementsByClassName('display-products')[0].innerHTML =
+                    `<div class="col-12 text-center text-muted py-5">
+                        <i class="fa-solid fa-box-open fa-2x mb-3"></i>
+                        <p>No products match your search.</p>
+                     </div>`;
+                document.getElementById('productLimit').innerText = '0 ';
+                document.getElementById('productTotal').innerText = '0 ';
+                return;
+            }
+
             productsToDisplay.forEach(product => {
                 html += `<div class="col">
                         <div class="card shadow-sm pb-3 px-3 h-100">
@@ -185,11 +217,14 @@
                                 <p>${product.brand || 'general'}</p>
                             </div>
 
-                            <h2 class="h6">${product.title}</h2>
+                            <h2 class="h6"><a href="./productDetails.html?id=${product.id}" class="text-decoration-none text-dark">${product.title}</a></h2>
                             <p class="line-clamp-2">${product.description}</p>
                             
                             <div class="d-flex justify-content-between mt-auto">
-                                <p>$${product.price}</p>
+                                <div class="d-flex align-items-center gap-2">
+                                    <p class="mb-0">$${product.price}</p>
+                                    ${product.discountPercentage ? `<span class="badge bg-success rounded-pill">${Math.round(product.discountPercentage)}% off</span>` : ''}
+                                </div>
                                 <p><i class="fa-solid fa-star text-warning"></i> ${product.rating}</p>
                             </div>
 
@@ -197,7 +232,10 @@
                                 <p>${product.availabilityStatus}</p>
                                 <p class="text-lowercase">${product.stock} left</p>
                             </div>
-                            <a href="./productDetails.html?id=${product.id}" class="btn btn-primary w-100 text-capitalize">view details</a>
+                            <a href="./productDetails.html?id=${product.id}" class="btn btn-primary w-100 d-inline-flex justify-content-center align-items-center gap-2 fw-medium py-2">
+                                <span>view details</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>`
             });
@@ -303,6 +341,9 @@
         };
 
         window.addEventListener('load', async () => {
+            loaderEle.classList.remove('d-none');
+            errorBoxEle.classList.add('d-none');
+            document.querySelector('.display-products').innerHTML = '';
             if (searchParam) {
                 try {
                     searchFormEle.search.value = `${searchParam}`;
@@ -313,8 +354,11 @@
                     showProducts(data);
                 } catch (err) {
                     console.log(err.message);
+                    errorBoxEle.textContent = 'Could not load this product: ' + err.message;
+                    errorBoxEle.classList.remove('d-none');
                 } finally {
                     console.log('Request finished');
+                    document.getElementById('loader').classList.add('d-none');
                 }
             } else {
                 getProducts();
@@ -327,6 +371,7 @@
         })
         
         categoryBoxEle.addEventListener('change', async (e) => {
+            skip = 0;
             if (categoryBoxEle.value === 'all') {
                 getProducts();
                 return;

@@ -48,9 +48,18 @@
     </header>
 
     <main>
-        <section class="py-5 text-capitalize">
+        <section class="text-capitalize">
             <div class="container">
+                <a href="./productList.html" class="my-4 btn btn-outline-dark d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2 fw-medium">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Back to Products</span>
+                </a>
                 <!-- ===== product details ===== -->
+                 <div id="loader" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                </div>
+                <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+                
                 <div class="display-product"></div>
             </div>
         </section>
@@ -60,7 +69,13 @@
         let id = new URLSearchParams(window.location.search).get('id');
         let searchFormEle = document.getElementById('searchForm');
 
+        let loaderEle = document.getElementById('loader');
+        let errorBoxEle = document.getElementById('errorBox');
+
         let getProduct = async (id) => {
+            loaderEle.classList.remove('d-none');
+            errorBoxEle.classList.add('d-none');
+            document.querySelector('.display-product').innerHTML = '';
             try {
                 let res = await fetch(`https://dummyjson.com/products/${id}`)
                 if (!res.ok) throw new Error('Request failed: ' + res.statusText);
@@ -69,8 +84,11 @@
                 showProduct(data);
             } catch (err) {
                 console.log(err.message);
+                errorBoxEle.textContent = 'Could not load this product: ' + err.message;
+                errorBoxEle.classList.remove('d-none');
             } finally {
                 console.log('Request finished');
+                document.getElementById('loader').classList.add('d-none');
             }
         };
 
@@ -101,9 +119,14 @@
             let html = '';
 
             html = `<div class="card shadow-sm p-4 d-flex gap-4 flex-row">
-                        <div class="d-flex justify-content-center align-items-center bg-light rounded-4 col-5">
-                            <div class="thumbnail">
-                                <img src="${data.thumbnail}" alt="${data.title}">
+                        <div class="col-5">
+                            <div class="d-flex justify-content-center align-items-center bg-light rounded-4" style="height:320px;">
+                                <img id="mainImg" src="${(data.images && data.images[0]) || data.thumbnail}" alt="${data.title}" style="max-height:100%;max-width:100%;">
+                            </div>
+                            <div class="d-flex gap-2 mt-2 flex-wrap">
+                                ${(data.images || [data.thumbnail]).map(img => `
+                                    <img src="${img}" class="gallery-thumb rounded border" style="width:56px;height:56px;object-fit:cover;cursor:pointer;" onclick="document.getElementById('mainImg').src='${img}'">
+                                `).join('')}
                             </div>
                         </div>
                     
