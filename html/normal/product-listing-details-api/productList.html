@@ -39,8 +39,10 @@
 </head>
 <body>
     <header class="sticky-top">
+        <!-- ===== navigation bar ===== -->
         <nav class="navbar navbar-dark bg-dark py-3">
             <div class="container">
+                <!-- ===== brand name ===== -->
                 <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
                     <span class="bg-primary text-white rounded-2 d-inline-flex justify-content-center align-items-center" style="width: 28px; height: 28px;">
                         <i class="fa-solid fa-bag-shopping small"></i>
@@ -48,6 +50,7 @@
                     <span>ShopEase</span>
                 </a>
             
+                <!-- ===== search box ==== -->
                 <form class="d-flex gap-2 ms-auto" role="search" id="searchForm">
                     <div class="input-group" style="width: 320px;">
                         <span class="input-group-text bg-white border-end-0 text-muted">
@@ -62,16 +65,21 @@
     </header>
     
     <main>
+        <!-- ===== products grid ==== -->
         <section class="py-3 text-capitalize">
             <div class="container">
+                <!-- ===== info ===== -->
                 <div class="d-flex justify-content-between align-items-center py-3 wow animate__animated animate__fadeIn">
                     <!-- ===== title ===== -->
                     <h1>explore products</h1>
+                    <!-- ===== products counter ===== -->
                     <p class="fw-semibold bg-white border rounded-3 shadow-sm px-3 py-1 mb-0">showing <span id="productLimit">0 </span>of <span id="productTotal">0 </span>products</p>
                 </div>
 
+                <!-- ===== filtering & sorting ===== -->
                 <div class="card shadow-sm border-0 rounded-3 p-3 mb-4 bg-white wow animate__animated animate__fadeIn">
                     <div class="row g-3 align-items-end">
+                        <!-- ====== category filter ===== -->
                         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                             <label for="categoryBox" class="form-label small fw-semibold text-secondary mb-1">
                                 <i class="fa-solid fa-layer-group me-1"></i>category
@@ -79,6 +87,7 @@
                             <select id="categoryBox" class="form-select shadow-none text-capitalize"></select>
                         </div>
                     
+                        <!-- ===== sorting ===== -->
                         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                             <label for="sortBox" class="form-label small fw-semibold text-secondary mb-1">
                                 <i class="fa-solid fa-arrow-up-wide-short me-1"></i> Sort By
@@ -95,14 +104,16 @@
                     </div>
                 </div>
     
-                <!-- ===== products list ===== -->
+                <!-- ===== error spinner ===== -->
                 <div id="loader" class="text-center py-5">
                     <div class="spinner-border text-primary" role="status"></div>
                 </div>
                 <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
                 
+                <!-- ===== products list ===== -->
                 <div class="display-products row row-cols-4 g-3 wow animate__animated animate__fadeInUp"></div>
 
+                <!-- ===== pagination ===== -->
                 <div class="py-5 text-center wow animate__animated animate__fadeInUp">
                     <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productPrev()" id="prevBtn">< prev</span>
                     <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext1()" id="btn1">1</span>
@@ -121,22 +132,29 @@
     <script src="./assets/plugins/wow/js/wow.min.js"></script>
     
     <script>
-        let btnDotsEle = document.getElementById('btnDots');
+                                                // ===== targeted ele =====
+        // ===== search =====
         let searchFormEle = document.getElementById('searchForm');
         let searchParam = new URLSearchParams(window.location.search).get('search');
+
+        // ===== filter & sort =====
         let sortBoxEle = document.getElementById('sortBox');
         let categoryBoxEle = document.getElementById('categoryBox');
-
+        
+        // ===== error spinner =====
         let loaderEle = document.getElementById('loader');
         let errorBoxEle = document.getElementById('errorBox');
+        
+        // ===== pagination =====
+        let btnDotsEle = document.getElementById('btnDots');
 
+        // ===== data =====
         let currentData = null;
-
         let limit = 12;
         let skip = 0;
-
         let baseUrl = 'https://dummyjson.com';
 
+        // ===== products data get =====
         let getProducts = async () => {
             loaderEle.classList.remove('d-none');
             errorBoxEle.classList.add('d-none');
@@ -157,6 +175,7 @@
             }
         };
 
+        // ===== searching product ===== 
         searchFormEle.addEventListener('submit', async (e) => {
             e.preventDefault()
             skip = 0;
@@ -180,11 +199,13 @@
             categoryBoxEle.value = 'all';
         });
 
+        // ====== products read =====
         function showProducts(data) {
             currentData = data;
 
             let productsToDisplay = [...data.products];
 
+            // ===== sorting products =====
             if (sortBoxEle.value === 'priceAscending') {
                 productsToDisplay.sort((a, b) => a.price - b.price)
             } else if (sortBoxEle.value === 'priceDescending') {
@@ -199,6 +220,7 @@
             
             let html = '';
 
+            // ===== error on no product match =====
             if (!productsToDisplay.length) {
                 document.getElementsByClassName('display-products')[0].innerHTML =
                     `<div class="col-12 text-center text-muted py-5">
@@ -210,23 +232,28 @@
                 return;
             }
 
+            // ===== display products card =====
             productsToDisplay.forEach(product => {
                 html += `<div class="col wow animate__animated animate__fadeInUp">
                         <div class="card shadow-sm pb-3 px-3 h-100">
+                            // ===== product image =====
                             <a href="./productDetails.html?id=${product.id}">
                                 <div class="thumbnail">
                                     <img src="${product.thumbnail}" alt="${product.title}">
                                 </div>
                             </a>
 
+                            // ===== product info ======
                             <div class="d-flex justify-content-between">
                                 <p class="text-uppercase">${product.category}</p>
                                 <p>${product.brand || 'generic'}</p>
                             </div>
 
+                            // ===== product title & description ======
                             <h2 class="h6"><a href="./productDetails.html?id=${product.id}" class="text-decoration-none text-dark">${product.title}</a></h2>
                             <p class="line-clamp-2">${product.description}</p>
                             
+                            // ===== product price, discount & rating =====
                             <div class="d-flex justify-content-between mt-auto">
                                 <div class="d-flex align-items-center gap-2">
                                     <p class="mb-0">$${product.price}</p>
@@ -235,10 +262,13 @@
                                 <p><i class="fa-solid fa-star text-warning"></i> ${product.rating}</p>
                             </div>
 
+                            // ===== stock status =====
                             <div class="d-flex justify-content-between">
                                 <p>${product.availabilityStatus}</p>
                                 <p class="text-lowercase">${product.stock} left</p>
                             </div>
+
+                            // ===== product details btn =====
                             <a href="./productDetails.html?id=${product.id}" class="btn btn-primary w-100 d-inline-flex justify-content-center align-items-center gap-2 fw-medium py-2">
                                 <span>view details</span>
                                 <i class="fa-solid fa-arrow-right"></i>
@@ -247,10 +277,12 @@
                     </div>`
             });
 
+            // ===== dom manipulation =====
             document.getElementsByClassName('display-products')[0].innerHTML = html;
             document.getElementById('productLimit').innerText = `${skip + 1}/${skip + data.products.length} `;
             document.getElementById('productTotal').innerText = `${data.total} `;
 
+            // ===== pagination btn styling =====
             if (skip <= 0) {
                 document.getElementById('prevBtn').classList.add('text-muted', 'pe-none', 'text-secondary', 'bg-body-secondary');
             } else {
@@ -283,10 +315,12 @@
             }
         }
         
+        // ===== scrolling window ======
         function windowScroll() {
             window.scrollTo({ top: 0, behavior: 'instant' })
         }
 
+        // ===== pagination | product list change =====
         function productNext() {
             skip += limit;
             getProducts()
@@ -329,6 +363,7 @@
             windowScroll();
         }
 
+        // ===== category filtering =====
         async function showAllCategory() {
             try {
                 let res = await fetch(`${baseUrl}/products/category-list`);
@@ -347,6 +382,7 @@
             }
         };
 
+        // ===== on window loading =====
         window.addEventListener('load', async () => {
             loaderEle.classList.remove('d-none');
             errorBoxEle.classList.add('d-none');
@@ -373,6 +409,7 @@
             showAllCategory();
         });
 
+        // ===== sorting & filtering =====
         sortBoxEle.addEventListener('change', (e) => {
             showProducts(currentData);
         });
@@ -396,12 +433,13 @@
             showProducts(currentData);
         });
 
-      document.addEventListener("DOMContentLoaded", function() {
-        // A. Run WOW Animations
-        try {
-          new WOW({ boxClass: 'wow', animateClass: 'animate__animated', offset: 60 }).init();
-        } catch(e) { console.error("WOW failed:", e); }
-      });
+        // ===== wow animation =====
+        document.addEventListener("DOMContentLoaded", function() {
+          // A. Run WOW Animations
+          try {
+            new WOW({ boxClass: 'wow', animateClass: 'animate__animated', offset: 60 }).init();
+          } catch(e) { console.error("WOW failed:", e); }
+        });
     </script>
 </body>
 </html>
