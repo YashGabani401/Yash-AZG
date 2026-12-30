@@ -236,24 +236,20 @@
             productsToDisplay.forEach(product => {
                 html += `<div class="col wow animate__animated animate__fadeInUp">
                         <div class="card shadow-sm pb-3 px-3 h-100">
-                            // ===== product image =====
                             <a href="./productDetails.html?id=${product.id}">
                                 <div class="thumbnail">
                                     <img src="${product.thumbnail}" alt="${product.title}">
                                 </div>
                             </a>
 
-                            // ===== product info ======
                             <div class="d-flex justify-content-between">
                                 <p class="text-uppercase">${product.category}</p>
                                 <p>${product.brand || 'generic'}</p>
                             </div>
 
-                            // ===== product title & description ======
                             <h2 class="h6"><a href="./productDetails.html?id=${product.id}" class="text-decoration-none text-dark">${product.title}</a></h2>
                             <p class="line-clamp-2">${product.description}</p>
-                            
-                            // ===== product price, discount & rating =====
+
                             <div class="d-flex justify-content-between mt-auto">
                                 <div class="d-flex align-items-center gap-2">
                                     <p class="mb-0">$${product.price}</p>
@@ -262,13 +258,11 @@
                                 <p><i class="fa-solid fa-star text-warning"></i> ${product.rating}</p>
                             </div>
 
-                            // ===== stock status =====
                             <div class="d-flex justify-content-between">
                                 <p>${product.availabilityStatus}</p>
                                 <p class="text-lowercase">${product.stock} left</p>
                             </div>
 
-                            // ===== product details btn =====
                             <a href="./productDetails.html?id=${product.id}" class="btn btn-primary w-100 d-inline-flex justify-content-center align-items-center gap-2 fw-medium py-2">
                                 <span>view details</span>
                                 <i class="fa-solid fa-arrow-right"></i>
