@@ -24,15 +24,41 @@
     </style>
 </head>
 <body>
-    <section class="py-5 text-capitalize">
-        <div class="container">
-            <!-- ===== product details ===== -->
-            <div class="display-product"></div>
-        </div>
-    </section>
+    <header class="sticky-top">
+        <nav class="navbar navbar-dark bg-dark py-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="./productList.html">
+                    <span class="bg-primary text-white rounded-2 d-inline-flex justify-content-center align-items-center" style="width: 28px; height: 28px;">
+                        <i class="fa-solid fa-bag-shopping small"></i>
+                    </span>
+                    <span>ShopEase</span>
+                </a>
+            
+                <form class="d-flex gap-2 ms-auto" role="search" id="searchForm">
+                    <div class="input-group" style="width: 320px;">
+                        <span class="input-group-text bg-white border-end-0 text-muted">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0 ps-0 shadow-none" name="search" placeholder="Search products (e.g. phone, perfume)..">
+                    </div>
+                    <button type="submit" class="btn btn-primary px-3 fw-medium">Search</button>
+                </form>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="py-5 text-capitalize">
+            <div class="container">
+                <!-- ===== product details ===== -->
+                <div class="display-product"></div>
+            </div>
+        </section>
+    </main>
 
     <script>
         let id = new URLSearchParams(window.location.search).get('id');
+        let searchFormEle = document.getElementById('searchForm');
 
         let getProduct = async (id) => {
             try {
@@ -49,6 +75,13 @@
         };
 
         window.addEventListener('load', () => getProduct(id));
+
+        searchFormEle.addEventListener('submit', async (e) => {
+            e.preventDefault()
+            let formData = Object.fromEntries(new FormData(searchFormEle))
+
+            window.location.href = `productList.html?search=${formData.search}`;
+        });
 
         function showProduct(data) {
             const getStars = (rating) => {

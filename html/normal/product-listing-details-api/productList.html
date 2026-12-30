@@ -81,10 +81,11 @@
             </div>
         </section>
     </main>
-
+    
     <script>
         let btnDotsEle = document.getElementById('btnDots');
         let searchFormEle = document.getElementById('searchForm');
+        let searchParam = new URLSearchParams(window.location.search).get('search');
 
         let limit = 12;
         let skip = 0;
@@ -103,17 +104,31 @@
             }
         };
 
-        window.addEventListener('load', () => getProducts());
+        window.addEventListener('load', async () => {
+            if (searchParam) {
+                try {
+                    searchFormEle.search.value = `${searchParam}`;
+                    let res = await fetch(`https://dummyjson.com/products/search?q=${encodeURIComponent(searchParam)}`);
+                    if (!res.ok) throw new Error('Request failed: ' + res.statusText);
+
+                    let data = await res.json();
+                    showProducts(data);
+                } catch (err) {
+                    console.log(err.message);
+                } finally {
+                    console.log('Request finished');
+                }
+            } else {
+                getProducts();
+            }
+        });
 
         searchFormEle.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            let formData = Object.fromEntries(new FormData(searchFormEle));
-
+            e.preventDefault()
+            let formData = Object.fromEntries(new FormData(searchFormEle))
             try {
                 let res = await fetch(`https://dummyjson.com/products/search?q=${formData.search}`);
-                if (!res.ok) throw new Error('Request failed: ' + res.statusText);
-
+                if (!res.ok) throw new Error('Request failed: ' + res.statusText)
                 let data = await res.json();
                 showProducts(data);
             } catch (err) {
@@ -121,7 +136,7 @@
             } finally {
                 console.log('Request finished');
             }
-        })
+        });
 
         function showProducts(data) {
             let html = '';
