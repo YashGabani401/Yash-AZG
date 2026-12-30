@@ -28,35 +28,64 @@
         }
 
         .thumbnail {
-            height: 205px;
+            height: 181px;
             margin: 0 auto;
         }
     </style>
 </head>
 <body>
-    <section class="py-5 text-capitalize">
-        <div class="container">
-            <div class="d-flex justify-content-between align-items-center">
-                <!-- ===== title ===== -->
-                <h1 class="pb-3">explore products</h1>
-                <p class="fw-semibold bg-white border rounded-3 shadow-sm px-3 py-1 mb-0">showing <span id="productLimit">0 </span>of <span id="productTotal">0 </span>products</p>
+    <header class="sticky-top">
+        <nav class="navbar navbar-dark bg-dark py-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="./productList.html">
+                    <span class="bg-primary text-white rounded-2 d-inline-flex justify-content-center align-items-center" style="width: 28px; height: 28px;">
+                        <i class="fa-solid fa-bag-shopping small"></i>
+                    </span>
+                    <span>ShopEase</span>
+                </a>
+            
+                <form class="d-flex gap-2 ms-auto" role="search" id="searchForm">
+                    <div class="input-group" style="width: 320px;">
+                        <span class="input-group-text bg-white border-end-0 text-muted">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0 ps-0 shadow-none" name="search" placeholder="Search products (e.g. phone, perfume)..">
+                    </div>
+                    <button type="submit" class="btn btn-primary px-3 fw-medium">Search</button>
+                </form>
             </div>
-            <!-- ===== products list ===== -->
-            <div class="display-products row row-cols-4 g-3"></div>
-            <div class="py-5 text-center">
-                <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productPrev()" id="prevBtn">< prev</span>
-                <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext1()" id="btn1">1</span>
-                <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext2()" id="btn2">2</span>
-                <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext3()" id="btn3">3</span>
-                <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext4()" id="btn4">4</span>
-                <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext5()" id="btn5">5</span>
-                <span class="border rounded-3 shadow-sm px-3 py-2 pointer" id="btnDots">...</span>
-                <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext()" id="nextBtn">next ></span>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="py-3 text-capitalize">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center py-3">
+                    <!-- ===== title ===== -->
+                    <h1>explore products</h1>
+                    <p class="fw-semibold bg-white border rounded-3 shadow-sm px-3 py-1 mb-0">showing <span id="productLimit">0 </span>of <span id="productTotal">0 </span>products</p>
+                </div>
+    
+                <!-- ===== products list ===== -->
+                <div class="display-products row row-cols-4 g-3"></div>
+                <div class="py-5 text-center">
+                    <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productPrev()" id="prevBtn">< prev</span>
+                    <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext1()" id="btn1">1</span>
+                    <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext2()" id="btn2">2</span>
+                    <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext3()" id="btn3">3</span>
+                    <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext4()" id="btn4">4</span>
+                    <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext5()" id="btn5">5</span>
+                    <span class="border rounded-3 shadow-sm px-3 py-2 pointer" id="btnDots">...</span>
+                    <span class="border rounded-3 shadow-sm px-3 py-2 pointer" role="button" onclick="productNext()" id="nextBtn">next ></span>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <script>
+        let btnDotsEle = document.getElementById('btnDots');
+        let searchFormEle = document.getElementById('searchForm');
+
         let limit = 12;
         let skip = 0;
 
@@ -76,27 +105,49 @@
 
         window.addEventListener('load', () => getProducts());
 
+        searchFormEle.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            let formData = Object.fromEntries(new FormData(searchFormEle));
+
+            try {
+                let res = await fetch(`https://dummyjson.com/products/search?q=${formData.search}`);
+                if (!res.ok) throw new Error('Request failed: ' + res.statusText);
+
+                let data = await res.json();
+                showProducts(data);
+            } catch (err) {
+                console.log(err.message);
+            } finally {
+                console.log('Request finished');
+            }
+        })
+
         function showProducts(data) {
             let html = '';
 
             data.products.forEach(product => {
                 html += `<div class="col">
-                        <div class="card shadow-sm pb-3 px-3">
+                        <div class="card shadow-sm pb-3 px-3 h-100">
                             <div class="thumbnail">
                                 <a href="./productDetails.html?id=${product.id}">
                                     <img src="${product.thumbnail}" alt="${product.title}">
                                 </a>
                             </div>
+
                             <div class="d-flex justify-content-between">
                                 <p class="text-uppercase">${product.category}</p>
                                 <p>${product.brand || 'general'}</p>
                             </div>
+
                             <h2 class="h6">${product.title}</h2>
                             <p class="line-clamp-2">${product.description}</p>
-                            <div class="d-flex justify-content-between">
+                            
+                            <div class="d-flex justify-content-between mt-auto">
                                 <p>$${product.price}</p>
                                 <p><i class="fa-solid fa-star text-warning"></i> ${product.rating}</p>
                             </div>
+
                             <div class="d-flex justify-content-between">
                                 <p>${product.availabilityStatus}</p>
                                 <p class="text-lowercase">${product.stock} left</p>
@@ -123,7 +174,6 @@
             }
 
             let currentPage = (skip / 12) + 1;
-            let btnDotsEle = document.getElementById('btnDots');
             
             for (let i = 1; i <= 5; i++) {
                 let btn = document.getElementById(`btn${i}`);
