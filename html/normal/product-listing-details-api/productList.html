@@ -66,6 +66,18 @@
                     <h1>explore products</h1>
                     <p class="fw-semibold bg-white border rounded-3 shadow-sm px-3 py-1 mb-0">showing <span id="productLimit">0 </span>of <span id="productTotal">0 </span>products</p>
                 </div>
+
+                <div class="pb-3">
+                    <span>sort by</span><br>
+                    <select id="sortBox">
+                        <option value="default">default</option>
+                        <option value="priceAscending">price: low to high</option>
+                        <option value="priceDescending">price: high to low</option>
+                        <option value="a-z">title: a-z</option>
+                        <option value="z-a">title: z-a</option>
+                        <option value="ratingDescending">rating: high to low</option>
+                    </select>
+                </div>
     
                 <!-- ===== products list ===== -->
                 <div class="display-products row row-cols-4 g-3"></div>
@@ -87,6 +99,9 @@
         let btnDotsEle = document.getElementById('btnDots');
         let searchFormEle = document.getElementById('searchForm');
         let searchParam = new URLSearchParams(window.location.search).get('search');
+        let sortBoxEle = document.getElementById('sortBox');
+
+        let currentData = null;
 
         let limit = 12;
         let skip = 0;
@@ -105,25 +120,6 @@
             }
         };
 
-        window.addEventListener('load', async () => {
-            if (searchParam) {
-                try {
-                    searchFormEle.search.value = `${searchParam}`;
-                    let res = await fetch(`https://dummyjson.com/products/search?q=${encodeURIComponent(searchParam)}`);
-                    if (!res.ok) throw new Error('Request failed: ' + res.statusText);
-
-                    let data = await res.json();
-                    showProducts(data);
-                } catch (err) {
-                    console.log(err.message);
-                } finally {
-                    console.log('Request finished');
-                }
-            } else {
-                getProducts();
-            }
-        });
-
         searchFormEle.addEventListener('submit', async (e) => {
             e.preventDefault()
             let formData = Object.fromEntries(new FormData(searchFormEle))
@@ -140,9 +136,25 @@
         });
 
         function showProducts(data) {
+            currentData = data;
+
+            let productsToDisplay = [...data.products];
+
+            if (sortBoxEle.value === 'priceAscending') {
+                productsToDisplay.sort((a, b) => a.price - b.price)
+            } else if (sortBoxEle.value === 'priceDescending') {
+                productsToDisplay.sort((a, b) => b.price - a.price)
+            } else if (sortBoxEle.value === 'a-z') {
+                productsToDisplay.sort((a, b) => a.title.localeCompare(b.title))
+            } else if (sortBoxEle.value === 'z-a') {
+                productsToDisplay.sort((a, b) => b.title.localeCompare(a.title))
+            } else if (sortBoxEle.value === 'ratingDescending') {
+                productsToDisplay.sort((a, b) => b.rating - a.rating)
+            }
+            
             let html = '';
 
-            data.products.forEach(product => {
+            productsToDisplay.forEach(product => {
                 html += `<div class="col">
                         <div class="card shadow-sm pb-3 px-3 h-100">
                             <a href="./productDetails.html?id=${product.id}">
@@ -254,6 +266,29 @@
             getProducts()
             windowScroll();
         }
+
+        window.addEventListener('load', async () => {
+            if (searchParam) {
+                try {
+                    searchFormEle.search.value = `${searchParam}`;
+                    let res = await fetch(`https://dummyjson.com/products/search?q=${encodeURIComponent(searchParam)}`);
+                    if (!res.ok) throw new Error('Request failed: ' + res.statusText);
+
+                    let data = await res.json();
+                    showProducts(data);
+                } catch (err) {
+                    console.log(err.message);
+                } finally {
+                    console.log('Request finished');
+                }
+            } else {
+                getProducts();
+            }
+        });
+
+        sortBoxEle.addEventListener('change', (e) => {
+            showProducts(currentData);
+        })
     </script>
 </body>
 </html>
